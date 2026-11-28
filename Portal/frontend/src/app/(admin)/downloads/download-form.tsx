@@ -6,16 +6,21 @@ import type {
   DownloadFile,
   LocalizedText,
   PublishStatus,
+  SeoMeta,
+  ImageAsset,
   WithStatus,
 } from "@portal/shared";
 import { DOWNLOAD_CATEGORIES, DOWNLOAD_CATEGORY_LABELS } from "@portal/shared";
 import { FileIcon } from "lucide-react";
+import { DocumentPreview } from "./document-preview";
+import { RecordingPreview } from "./recording-preview";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
+import { SeoFields, seoPayload } from "@/components/admin/seo-fields";
 import { LocalizedField } from "@/components/admin/localized-field";
-import { MediaLibraryDialog } from "@/components/admin/media-picker";
+import { ImagePicker, MediaLibraryDialog } from "@/components/admin/media-picker";
 import { PageHeader } from "@/components/admin/page-header";
 import {
   ApprovalNotice,
@@ -40,6 +45,14 @@ interface FileRef {
   size: string;
 }
 
+/** The categories as the Tamil site names them - for the recording preview's badge. */
+const CATEGORY_LABELS_TA: Record<DownloadCategory, string> = {
+  bulletin: "அறிக்கை",
+  form: "படிவம்",
+  document: "ஆவணம்",
+  sermon: "பிரசங்கம்",
+};
+
 export function DownloadForm({
   id,
   presetCategory,
@@ -62,6 +75,9 @@ export function DownloadForm({
   const revision = (data as { revision?: ContentRevision } | undefined)?.revision ?? null;
   const { create, update, rejectRevision } = useResourceMutations("/admin/downloads", "Download");
 
+  const [coverImage, setCoverImage] = useState<ImageAsset>();
+  const [albumArtwork, setAlbumArtwork] = useState<ImageAsset>();
+  const [seo, setSeo] = useState<SeoMeta | null>(null);
   const [title, setTitle] = useState<LocalizedText>({ en: "", ta: "" });
   const [description, setDescription] = useState<LocalizedText>({ en: "", ta: "" });
   const [category, setCategory] = useState<DownloadCategory>(presetCategory ?? "bulletin");
@@ -78,6 +94,9 @@ export function DownloadForm({
       ...data,
       ...((data as { revision?: ContentRevision }).revision?.changes ?? {}),
     } as typeof data;
+    setCoverImage(record.coverImage ?? undefined);
+    setAlbumArtwork(record.albumArtwork ?? undefined);
+    setSeo(record.seo ?? null);
     setTitle(record.title);
     setDescription(record.description ?? { en: "", ta: "" });
     setCategory(record.category);
@@ -87,6 +106,7 @@ export function DownloadForm({
     setFile({ fileUrl: record.fileUrl, format: record.format, size: record.size });
   }, [data]);
 
+  const isRecording = category === "sermon";
   const busy = create.isPending || update.isPending;
 
   /** Saves; `asStatus` overrides the chosen status (Approve publishes). */
@@ -100,6 +120,7 @@ export function DownloadForm({
       description: description.en || description.ta ? description : undefined,
       category,
       ...file,
+      ...(isRecording ? { seo: seoPayload(seo), coverImage: coverImage ?? null, albumArtwork: albumArtwork ?? null } : {}),
       publishedAt: new Date(publishedAt).toISOString(),
       fellowshipSlug: fellowshipSlug || undefined,
       status: asStatus ?? status,
@@ -133,7 +154,7 @@ export function DownloadForm({
       holds,
       hasRevision: !!revision,
       canPublish,
-      createLabel: "Create download",
+      createLabel: isRecording ? "Create recording" : "Create download",
     }),
     busy: busy || rejectRevision.isPending,
     disabled: locked,
@@ -142,7 +163,7 @@ export function DownloadForm({
     <div className="max-w-6xl">
       <PageHeader
         eyebrow={isEdit ? "Editing" : "Creating"}
-        title={isEdit ? "Edit download" : "New download"}
+        title={`${isEdit ? "Edit" : "New"} ${isRecording ? "recording" : "download"}`}
         actions={<FormActions {...actionProps} />}
       />
       {isEdit && data ? (
@@ -166,6 +187,46 @@ export function DownloadForm({
               onChange={setDescription}
               multiline
             />
+            {!isRecording && file?.fileUrl && (
+              <DocumentPreview key={file.fileUrl} src={file.fileUrl} format={file.format}
+                title={title.en.trim() || title.ta.trim() || fileNameOf(file.fileUrl)} />
+            )}
+            {isRecording && file?.fileUrl && (
+              <RecordingPreview
+                key={file.fileUrl}
+                src={file.fileUrl}
+                // Both languages, as the congregation will read them; the
+                // file name stands in until a title is typed.
+                title={title.en.trim() || title.ta.trim() ? title : { en: fileNameOf(file.fileUrl) }}
+                artwork={albumArtwork?.url}
+                background={coverImage?.url}
+                category={{ en: DOWNLOAD_CATEGORY_LABELS[category], ta: CATEGORY_LABELS_TA[category] }}
+                subtitle={{
+                  en: "Sermons · CSI St. Mark's Church, Madipakkam",
+                  ta: "பிரசங்கங்கள் · சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்",
+                }}
+                description={description}
+              />
+            )}
+            {isRecording && (
+              <div className="grid gap-4 sm:grid-cols-2">
+                <ImagePicker label="Player background (cover image)" value={coverImage} onChange={setCoverImage} />
+                <ImagePicker label="Album artwork" value={albumArtwork} onChange={setAlbumArtwork} />
+              </div>
+            )}
+            {isRecording && (
+              <section className="space-y-4 border-t pt-6">
+                <h2 className="text-base font-semibold">Search engine optimization</h2>
+                <SeoFields
+                  value={seo}
+                  onChange={setSeo}
+                  urlPath={`/listen-online/${data?.slug || "recording"}`}
+                  fallbackImage={coverImage ?? albumArtwork}
+                  fallbackTitle={title}
+                  fallbackDescription={description}
+                />
+              </section>
+            )}
           </CardContent>
         </Card>
 
@@ -234,10 +295,11 @@ export function DownloadForm({
                   Category <span className="text-destructive">*</span>
                 </Label>
                 <Select
+                  disabled={isRecording}
                   value={category}
                   onChange={(event) => setCategory(event.target.value as DownloadCategory)}
                 >
-                  {DOWNLOAD_CATEGORIES.map((value) => (
+                  {DOWNLOAD_CATEGORIES.filter((value) => (value === "sermon") === isRecording).map((value) => (
                     <option key={value} value={value}>
                       {DOWNLOAD_CATEGORY_LABELS[value]}
                     </option>

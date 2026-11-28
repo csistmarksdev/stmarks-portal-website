@@ -7,11 +7,12 @@ import { InjectModel } from "@nestjs/mongoose";
 import type {
   FellowshipSlug,
   GalleryAlbum,
+  LocalizedText,
   Paginated,
   PublishStatus,
   WithSchedule,
 } from "@portal/shared";
-import { ADMIN_ONLY_FIELDS } from "@portal/shared";
+import { ADMIN_ONLY_FIELDS, albumPhotoAlt } from "@portal/shared";
 import { randomUUID } from "node:crypto";
 import { Model } from "mongoose";
 import type { FilterQuery } from "mongoose";
@@ -184,7 +185,7 @@ export class GalleryService {
     // The album's photos and videos can come with it, so it is created whole
     // in one step rather than empty and filled in afterwards.
     const { photos: requested, ...fields } = dto;
-    const photos = this.toItems(requested ?? []);
+    const photos = this.toItems(requested ?? [], dto.title);
     if ((dto.status ?? "draft") === "published") {
       this.assertPublishable({ slug, title: dto.title, photos });
     }
@@ -256,7 +257,7 @@ export class GalleryService {
     const { photos: sentPhotos, ...fields } = dto;
     const approvingPhotos =
       sentPhotos !== undefined && existing.revision?.changes?.photos !== undefined;
-    const photos = approvingPhotos ? this.toItems(sentPhotos) : undefined;
+    const photos = approvingPhotos ? this.toItems(sentPhotos, dto.title ?? existing.title) : undefined;
 
     if ((dto.status ?? existing.status) === "published") {
       this.assertPublishable({
@@ -320,10 +321,19 @@ export class GalleryService {
   /* ----------------------------- Photo handling ---------------------------- */
 
   /** Request items → stored items: ids assigned, video links checked. */
-  private toItems(photos: Array<AddPhotoDto & { id?: string }>) {
+  private toItems(photos: Array<AddPhotoDto & { id?: string }>, title: LocalizedText, photoCount = 0) {
     return photos.map((photo) => {
       if (!photo.video) {
-        return { id: photo.id ?? randomUUID(), image: photo.image, caption: photo.caption };
+        const fallback = albumPhotoAlt(title, ++photoCount);
+        const alt = photo.image.alt;
+        const image = {
+          ...photo.image,
+          alt: {
+            en: alt?.en?.trim() ? alt.en : fallback.en,
+            ta: alt?.ta?.trim() ? alt.ta : fallback.ta,
+          },
+        };
+        return { id: photo.id ?? randomUUID(), image, caption: photo.caption };
       }
       const provider = photo.video.provider ?? inferVideoProvider(photo.video.url);
       // Caught here rather than on the live site, where an unparseable link
@@ -347,8 +357,8 @@ export class GalleryService {
     dto: AddPhotosDto,
     actor: AuthenticatedUser,
   ): Promise<WithSchedule<GalleryAlbum>> {
-    const additions = this.toItems(dto.photos);
     const album = await this.repo.findByIdOrThrow(id);
+    const additions = this.toItems(dto.photos, album.title, album.photos.filter((item) => !item.video).length);
     assertMayWrite(actor, undefined, album.status);
     if (album.status === "published") {
       this.assertPublishable({ slug: album.slug, title: album.title, photos: additions });

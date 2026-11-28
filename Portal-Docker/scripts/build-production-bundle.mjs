@@ -236,11 +236,20 @@ cpSync(join(ROOT, "shared", "package.json"), join(sharedTarget, "package.json"))
 
 /* ------------------------------------------------------- initial data set */
 
+/*
+ * Both optional. The church's content and media travel in `snapshot/` (below).
+ * `seed-assets/` is no longer carried: it held only the old hero-animation
+ * frames, which were copied into every installation's uploads on each boot.
+ */
 step("Bundling the initial data set");
 for (const dir of ["seed-data", "seed-assets"]) {
   const from = join(ROOT, "backend", dir);
   if (!existsSync(from)) {
-    console.warn(`  ! ${dir}/ is missing - run backend/scripts/export-demo-data.mjs first`);
+    console.log(
+      existsSync(join(ROOT, "snapshot", "db"))
+        ? `  · no ${dir}/ - the snapshot provides the content`
+        : `  ! ${dir}/ is missing - run backend/scripts/export-demo-data.mjs first`,
+    );
     continue;
   }
   cpSync(from, join(OUT, "backend", dir), { recursive: true });

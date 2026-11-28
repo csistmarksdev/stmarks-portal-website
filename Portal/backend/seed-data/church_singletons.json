@@ -1,55 +1,5 @@
 [
   {
-    "key": "profile",
-    "data": {
-      "name": {
-        "en": "CSI St. Mark's Church, Madipakkam",
-        "ta": "சி.எஸ்.ஐ புனித மாற்கு ஆலயம், மடிப்பாக்கம்"
-      },
-      "address": {
-        "lines": {
-          "en": "St. Mark's Street, Madipakkam",
-          "ta": "புனித மாற்கு தெரு, மடிப்பாக்கம்"
-        },
-        "city": {
-          "en": "Chennai",
-          "ta": "சென்னை"
-        },
-        "state": {
-          "en": "Tamil Nadu",
-          "ta": "தமிழ்நாடு"
-        },
-        "postalCode": "600091",
-        "country": {
-          "en": "India",
-          "ta": "இந்தியா"
-        },
-        "mapsUrl": "https://maps.google.com/?q=Madipakkam+Chennai",
-        "embedUrl": "https://www.google.com/maps/embed?pb=",
-        "latitude": 12.9622,
-        "longitude": 80.1987
-      },
-      "phone": [
-        "+91 44 0000 0000"
-      ],
-      "email": [
-        "office@csistmarksmadipakkam.org"
-      ],
-      "officeHours": {
-        "en": "Mon–Sat, 9:00 AM – 5:00 PM",
-        "ta": "திங்கள்–சனி, காலை 9:00 – மாலை 5:00"
-      },
-      "socials": [
-        {
-          "platform": "youtube",
-          "url": "https://youtube.com/@example"
-        }
-      ]
-    },
-    "createdAt": "2026-07-23T15:05:05.011Z",
-    "updatedAt": "2026-07-23T17:22:14.465Z"
-  },
-  {
     "key": "service-timings",
     "data": [
       {
@@ -273,89 +223,6 @@
     "updatedAt": "2026-11-28T07:57:29.019Z"
   },
   {
-    "key": "history",
-    "data": {
-      "intro": {
-        "en": "Intro paragraph.",
-        "ta": "அறிமுக பத்தி."
-      },
-      "body": [
-        {
-          "en": "History body.",
-          "ta": "வரலாறு."
-        }
-      ],
-      "milestones": [
-        {
-          "id": "d6597158-eff9-4b97-bc1b-d055735f169d",
-          "year": "1978",
-          "title": {
-            "en": "Founded",
-            "ta": "நிறுவப்பட்டது"
-          },
-          "description": {
-            "en": "The congregation began.",
-            "ta": "சபை தொடங்கியது."
-          }
-        }
-      ],
-      "image": null
-    },
-    "createdAt": "2026-07-23T15:05:05.025Z",
-    "updatedAt": "2026-07-23T17:22:14.811Z"
-  },
-  {
-    "key": "vision-mission",
-    "data": {
-      "vision": {
-        "en": "Vision text.",
-        "ta": "நோக்கு."
-      },
-      "mission": {
-        "en": "Mission text.",
-        "ta": "பணி."
-      },
-      "values": [
-        {
-          "id": "cb9d6701-22ab-4aeb-98cc-87e34b9b639a",
-          "title": {
-            "en": "Faith",
-            "ta": "விசுவாசம்"
-          },
-          "description": {
-            "en": "Rooted in the Word.",
-            "ta": "வார்த்தையில் வேரூன்றியது."
-          }
-        }
-      ]
-    },
-    "createdAt": "2026-07-23T15:05:05.033Z",
-    "updatedAt": "2026-07-23T17:22:14.969Z"
-  },
-  {
-    "key": "diocese",
-    "data": {
-      "name": {
-        "en": "CSI Diocese of Madras",
-        "ta": "சி.எஸ்.ஐ சென்னை திருமண்டலம்"
-      },
-      "description": [
-        {
-          "en": "About the diocese.",
-          "ta": "திருமண்டலம் பற்றி."
-        }
-      ],
-      "bishop": {
-        "en": "The Rt. Rev. Bishop",
-        "ta": "பேராயர்"
-      },
-      "websiteUrl": "https://www.csimadrasdiocese.org",
-      "image": null
-    },
-    "createdAt": "2026-07-23T15:05:05.038Z",
-    "updatedAt": "2026-07-23T17:22:15.138Z"
-  },
-  {
     "key": "pastor-message",
     "data": {
       "authorName": {
@@ -400,32 +267,5 @@
     },
     "createdAt": "2026-07-23T15:05:05.053Z",
     "updatedAt": "2026-11-28T07:49:01.806Z"
-  },
-  {
-    "key": "hero-slides",
-    "data": {
-      "about": [
-        {
-          "url": "{{MEDIA}}/images/placeholder.jpg",
-          "alt": {
-            "en": "Sample image",
-            "ta": "மாதிரி படம்"
-          },
-          "width": 1600,
-          "height": 900,
-          "blurDataURL": null
-        }
-      ],
-      "leadership": [],
-      "fellowships": [],
-      "events": [],
-      "blog": [],
-      "gallery": [],
-      "announcements": [],
-      "downloads": [],
-      "contact": []
-    },
-    "createdAt": "2026-07-23T15:05:05.059Z",
-    "updatedAt": "2026-07-23T17:22:15.576Z"
   }
 ]

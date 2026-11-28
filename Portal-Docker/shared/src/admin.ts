@@ -306,11 +306,12 @@ export interface AuditLogEntry {
 /* Media library                                                              */
 /* -------------------------------------------------------------------------- */
 
-export type MediaKind = "image" | "video" | "pdf" | "document";
+export type MediaKind = "image" | "video" | "audio" | "pdf" | "document";
 
 export const MEDIA_KINDS: readonly MediaKind[] = [
   "image",
   "video",
+  "audio",
   "pdf",
   "document",
 ] as const;

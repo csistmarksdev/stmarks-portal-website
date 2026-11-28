@@ -1,399 +1,793 @@
 [
   {
     "_id": {
-      "$oid": "6a622da1ad952d26e9d58ec4"
+      "$oid": "6b0a8c86e3523612b6d19878"
     },
-    "slug": "sample-harvest-festival",
+    "slug": "ash-wednesday-2018",
+    "previousSlugs": [],
+    "status": "published",
+    "title": {
+      "en": "Ash Wednesday Service",
+      "ta": "சாம்பல் புதன் ஆராதனை"
+    },
+    "summary": {
+      "en": "An early-morning service at the start of Lent.",
+      "ta": "தவக்காலத் தொடக்கத்தில் அதிகாலை ஆராதனை."
+    },
+    "description": [
+      {
+        "en": "The congregation gathered at dawn on Ash Wednesday to begin the season of Lent together.",
+        "ta": "தவக்காலத்தை ஒன்றாகத் தொடங்க, சாம்பல் புதனன்று அதிகாலையில் சபை கூடியது."
+      }
+    ],
+    "startDate": {
+      "$date": {
+        "$numberLong": "1518570000000"
+      }
+    },
+    "endDate": {
+      "$date": {
+        "$numberLong": "1518573600000"
+      }
+    },
+    "location": {
+      "en": "CSI St. Mark's Church, Madipakkam",
+      "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
+    },
+    "featured": false,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795853446101"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795863127206"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "image": {
+      "url": "{{MEDIA}}/images/lent-2016-photo-1.jpg",
+      "alt": {
+        "en": "Lent 2016 - photo 1",
+        "ta": "தவக்காலம் 2016 - புகைப்படம் 1"
+      },
+      "width": {
+        "$numberInt": "1611"
+      },
+      "height": {
+        "$numberInt": "1224"
+      },
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAMABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABgME/8QAIBAAAgEEAwADAAAAAAAAAAAAAQIDAAQRIQUGEhMiQf/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAFhEBAQEAAAAAAAAAAAAAAAAAAAES/9oADAMBAAIRAxEAPwBe8pSNmA9EDQH6anx9091aJLLH8bNnVA27HyUqeXm1nOhitVp2PkpblEaYeWO/oKnmwn//2Q=="
+    },
+    "seo": {
+      "title": {
+        "en": "Ash Wednesday Service 2018 | CSI St. Mark’s, Madipakkam",
+        "ta": "சாம்பல் புதன் ஆராதனை 2018 | தூய மாற்கு ஆலயம்"
+      },
+      "description": {
+        "en": "The dawn Ash Wednesday service that began Lent at CSI St. Mark’s Church, Madipakkam on 14 February 2018.",
+        "ta": "2018 பிப்ரவரி 14 அன்று மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் தவக்காலத்தைத் தொடங்கிய சாம்பல் புதன் அதிகாலை ஆராதனை."
+      },
+      "keywords": [
+        "ash wednesday service",
+        "lent",
+        "சாம்பல் புதன்",
+        "தவக்காலம்",
+        "csi st. mark’s church madipakkam",
+        "church in madipakkam",
+        "csi church chennai",
+        "church of south india",
+        "csi diocese of madras",
+        "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+        "மடிப்பாக்கம் தேவாலயம்"
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0a8c86e3523612b6d1988a"
+    },
+    "slug": "maundy-thursday-2018",
+    "previousSlugs": [],
+    "status": "published",
+    "title": {
+      "en": "Maundy Thursday Service",
+      "ta": "பெரிய வியாழன் ஆராதனை"
+    },
+    "summary": {
+      "en": "An evening service remembering the Last Supper.",
+      "ta": "இயேசுவின் கடைசி இராப்போஜனத்தை நினைவுகூரும் மாலை ஆராதனை."
+    },
+    "description": [
+      {
+        "en": "On the Thursday of Holy Week the congregation gathered in the evening to remember the Lord's Supper.",
+        "ta": "பரிசுத்த வாரத்தின் வியாழக்கிழமை மாலை, கர்த்தருடைய இராப்போஜனத்தை நினைவுகூர சபை கூடியது."
+      }
+    ],
+    "startDate": {
+      "$date": {
+        "$numberLong": "1522330200000"
+      }
+    },
+    "endDate": {
+      "$date": {
+        "$numberLong": "1522335600000"
+      }
+    },
+    "location": {
+      "en": "CSI St. Mark's Church, Madipakkam",
+      "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
+    },
+    "featured": false,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795853446170"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795863127189"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "image": {
+      "url": "{{MEDIA}}/images/csi-st-marks-church-2023-photo-1.jpg",
+      "alt": {
+        "en": "CSI St. Mark's Church, 2023 - photo 1",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், 2023 - புகைப்படம் 1"
+      },
+      "width": {
+        "$numberInt": "1024"
+      },
+      "height": {
+        "$numberInt": "768"
+      },
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAMABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAMEBf/EAB8QAAICAgIDAQAAAAAAAAAAAAECBBEAAxJRE3HRYf/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAFhEAAwAAAAAAAAAAAAAAAAAAAAES/9oADAMBAAIRAxEAPwCiZvirLXUdgQKoZmAvl+YQ5kUS/GdisrmlLCqPvrM7bHBYgu1eh8xLa+BpSavofMFMpKP/2Q=="
+    },
+    "seo": {
+      "title": {
+        "en": "Maundy Thursday Service 2018 | CSI St. Mark’s, Madipakkam",
+        "ta": "பெரிய வியாழன் ஆராதனை 2018 | தூய மாற்கு ஆலயம்"
+      },
+      "description": {
+        "en": "An evening service remembering the Last Supper, held in Holy Week on 29 March 2018 at CSI St. Mark’s Church, Madipakkam.",
+        "ta": "2018 மார்ச் 29 பரிசுத்த வாரத்தில் மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் கர்த்தருடைய இராப்போஜனத்தை நினைவுகூர்ந்த மாலை ஆராதனை."
+      },
+      "keywords": [
+        "maundy thursday",
+        "holy week",
+        "last supper",
+        "பெரிய வியாழன்",
+        "பரிசுத்த வாரம்",
+        "csi st. mark’s church madipakkam",
+        "church in madipakkam",
+        "csi church chennai",
+        "church of south india",
+        "csi diocese of madras",
+        "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+        "மடிப்பாக்கம் தேவாலயம்"
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0a8c86e3523612b6d1989c"
+    },
+    "slug": "good-friday-2018",
+    "previousSlugs": [],
+    "status": "published",
+    "title": {
+      "en": "Good Friday Service",
+      "ta": "புனித வெள்ளி ஆராதனை"
+    },
+    "summary": {
+      "en": "The three-hour service of the Passion.",
+      "ta": "இயேசுவின் பாடுகளை நினைவுகூரும் மூன்று மணி நேர ஆராதனை."
+    },
+    "description": [
+      {
+        "en": "From late morning into the afternoon the congregation kept the hours of the Cross on Good Friday.",
+        "ta": "புனித வெள்ளியன்று முற்பகல் முதல் பிற்பகல் வரை சபை சிலுவையின் நேரங்களை அனுசரித்தது."
+      }
+    ],
+    "startDate": {
+      "$date": {
+        "$numberLong": "1522389600000"
+      }
+    },
+    "endDate": {
+      "$date": {
+        "$numberLong": "1522402200000"
+      }
+    },
+    "location": {
+      "en": "CSI St. Mark's Church, Madipakkam",
+      "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
+    },
+    "featured": false,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795853446228"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795863127169"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "image": {
+      "url": "{{MEDIA}}/images/lent-2016-photo-2.jpg",
+      "alt": {
+        "en": "Lent 2016 - photo 2",
+        "ta": "தவக்காலம் 2016 - புகைப்படம் 2"
+      },
+      "width": {
+        "$numberInt": "1967"
+      },
+      "height": {
+        "$numberInt": "1475"
+      },
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAMABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAwQFB//EACMQAAIBBAIABwAAAAAAAAAAAAECAwAEERIhMQUGEyJBUWH/xAAUAQEAAAAAAAAAAAAAAAAAAAAC/8QAFhEBAQEAAAAAAAAAAAAAAAAAABJR/9oADAMBAAIRAxEAPwCjZ+ZpZZHD26nEfqEJKG1GeuPmn08aWVVaOP3Mm2rsFwfo1m1rNJEtxo5XKdg4PYo0lxMIQwlk2JbJ3PPB/aM4b//Z"
+    },
+    "seo": {
+      "title": {
+        "en": "Good Friday Service 2018 | CSI St. Mark’s, Madipakkam",
+        "ta": "புனித வெள்ளி ஆராதனை 2018 | தூய மாற்கு ஆலயம்"
+      },
+      "description": {
+        "en": "The three-hour Good Friday service of the Passion at CSI St. Mark’s Church, Madipakkam on 30 March 2018.",
+        "ta": "2018 மார்ச் 30 அன்று மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் இயேசுவின் பாடுகளை நினைவுகூர்ந்த மூன்று மணி நேர புனித வெள்ளி ஆராதனை."
+      },
+      "keywords": [
+        "good friday service",
+        "three hours service",
+        "passion of christ",
+        "புனித வெள்ளி",
+        "சிலுவை",
+        "csi st. mark’s church madipakkam",
+        "church in madipakkam",
+        "csi church chennai",
+        "church of south india",
+        "csi diocese of madras",
+        "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+        "மடிப்பாக்கம் தேவாலயம்"
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0a8c86e3523612b6d198ae"
+    },
+    "slug": "easter-dawn-service-2018",
+    "previousSlugs": [],
+    "status": "published",
+    "title": {
+      "en": "Easter Dawn Service",
+      "ta": "ஈஸ்டர் அதிகாலை ஆராதனை"
+    },
+    "summary": {
+      "en": "Celebrating the Resurrection before sunrise.",
+      "ta": "சூரிய உதயத்திற்கு முன் உயிர்த்தெழுதலைக் கொண்டாடுதல்."
+    },
+    "description": [
+      {
+        "en": "The congregation gathered before dawn on Easter Day to celebrate the Resurrection of our Lord.",
+        "ta": "ஈஸ்டர் திருநாளன்று அதிகாலையில் நம் ஆண்டவரின் உயிர்த்தெழுதலைக் கொண்டாட சபை கூடியது."
+      }
+    ],
+    "startDate": {
+      "$date": {
+        "$numberLong": "1522537200000"
+      }
+    },
+    "endDate": {
+      "$date": {
+        "$numberLong": "1522546200000"
+      }
+    },
+    "location": {
+      "en": "CSI St. Mark's Church, Madipakkam",
+      "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
+    },
+    "featured": false,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795853446273"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795863127151"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "image": {
+      "url": "{{MEDIA}}/images/csi-st-marks-church-2023-photo-11.jpg",
+      "alt": {
+        "en": "CSI St. Mark's Church, 2023 - photo 11",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், 2023 - புகைப்படம் 11"
+      },
+      "width": {
+        "$numberInt": "2560"
+      },
+      "height": {
+        "$numberInt": "1323"
+      },
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAIABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAIE/8QAIBAAAQMEAgMAAAAAAAAAAAAAAgABAwQREjEFIUFRYf/EABQBAQAAAAAAAAAAAAAAAAAAAAL/xAAYEQACAwAAAAAAAAAAAAAAAAAAARExUf/aAAwDAQACEQMRAD8Aoz5GQBEwmeNtkw7s3nr2sNLXVceEhyS4HoRFr3f4iIvBKpP/2Q=="
+    },
+    "seo": {
+      "title": {
+        "en": "Easter Dawn Service 2018 | CSI St. Mark’s, Madipakkam",
+        "ta": "ஈஸ்டர் அதிகாலை ஆராதனை 2018 | தூய மாற்கு ஆலயம்"
+      },
+      "description": {
+        "en": "Celebrating the Resurrection before sunrise on Easter Day, 1 April 2018, at CSI St. Mark’s Church, Madipakkam.",
+        "ta": "2018 ஏப்ரல் 1 ஈஸ்டர் திருநாளன்று மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் சூரிய உதயத்திற்கு முன் உயிர்த்தெழுதலைக் கொண்டாடிய ஆராதனை."
+      },
+      "keywords": [
+        "easter service",
+        "easter dawn service",
+        "resurrection",
+        "ஈஸ்டர்",
+        "உயிர்த்தெழுதல்",
+        "csi st. mark’s church madipakkam",
+        "church in madipakkam",
+        "csi church chennai",
+        "church of south india",
+        "csi diocese of madras",
+        "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+        "மடிப்பாக்கம் தேவாலயம்"
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0a8c86e3523612b6d198c0"
+    },
+    "slug": "easter-prayer-walk-2018",
+    "previousSlugs": [],
+    "status": "published",
+    "title": {
+      "en": "Easter Prayer Walk",
+      "ta": "ஈஸ்டர் ஜெப நடை"
+    },
+    "summary": {
+      "en": "An afternoon prayer walk on Easter Day.",
+      "ta": "ஈஸ்டர் திருநாள் பிற்பகல் ஜெப நடை."
+    },
+    "description": [
+      {
+        "en": "On the afternoon of Easter Day members walked together through the neighbourhood in prayer.",
+        "ta": "ஈஸ்டர் திருநாள் பிற்பகலில் உறுப்பினர்கள் ஒன்றாகச் சுற்றுப்புறம் முழுவதும் ஜெபத்துடன் நடந்தனர்."
+      }
+    ],
+    "startDate": {
+      "$date": {
+        "$numberLong": "1522575000000"
+      }
+    },
+    "endDate": {
+      "$date": {
+        "$numberLong": "1522582200000"
+      }
+    },
+    "location": {
+      "en": "CSI St. Mark's Church, Madipakkam",
+      "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
+    },
+    "featured": false,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795853446322"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795863127133"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "image": {
+      "url": "{{MEDIA}}/images/palm-sunday-2019-photo-1.jpg",
+      "alt": {
+        "en": "Palm Sunday 2019 - photo 1",
+        "ta": "குருத்தோலை ஞாயிறு 2019 - புகைப்படம் 1"
+      },
+      "width": {
+        "$numberInt": "1024"
+      },
+      "height": {
+        "$numberInt": "768"
+      },
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAMABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAgEF/8QAIhABAAIBAgYDAAAAAAAAAAAAAQIDEQAEBRITITFhFEGh/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAYEQEBAAMAAAAAAAAAAAAAAAABAAIREv/aAAwDAQACEQMRAD8Ale52pZKHLyBhOmMsr3f3S+bsWWLlB8ko4x61kcLtnbuoRlN7qLn1nS4rdZVfXGubEQfB96owV1HRf//Z"
+    },
+    "seo": {
+      "title": {
+        "en": "Easter Prayer Walk 2018 | CSI St. Mark’s, Madipakkam",
+        "ta": "ஈஸ்டர் ஜெப நடை 2018 | தூய மாற்கு ஆலயம்"
+      },
+      "description": {
+        "en": "Members walked the Madipakkam neighbourhood together in prayer on the afternoon of Easter Day, 1 April 2018.",
+        "ta": "2018 ஏப்ரல் 1 ஈஸ்டர் திருநாள் பிற்பகலில் உறுப்பினர்கள் மடிப்பாக்கம் சுற்றுப்புறம் முழுவதும் ஒன்றாக ஜெபத்துடன் நடந்தனர்."
+      },
+      "keywords": [
+        "easter prayer walk",
+        "prayer walk",
+        "ஈஸ்டர் ஜெப நடை",
+        "ஜெபம்",
+        "csi st. mark’s church madipakkam",
+        "church in madipakkam",
+        "csi church chennai",
+        "church of south india",
+        "csi diocese of madras",
+        "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+        "மடிப்பாக்கம் தேவாலயம்"
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0a8c86e3523612b6d198d2"
+    },
+    "slug": "church-anniversary-2018",
+    "previousSlugs": [],
+    "status": "published",
+    "title": {
+      "en": "Church Anniversary",
+      "ta": "ஆலய ஆண்டு விழா"
+    },
+    "summary": {
+      "en": "Celebrating the founding of St. Mark's on St. Mark's Day, 1993.",
+      "ta": "1993 தூய மாற்கு திருநாளன்று தொடங்கிய ஆலயத்தின் ஆண்டு விழா."
+    },
+    "description": [
+      {
+        "en": "The congregation celebrated the anniversary of its first service, held on St. Mark's Day, 25 April 1993.",
+        "ta": "1993 ஏப்ரல் 25 தூய மாற்கு திருநாளன்று நடைபெற்ற முதல் ஆராதனையின் ஆண்டு நிறைவைச் சபை கொண்டாடியது."
+      }
+    ],
+    "startDate": {
+      "$date": {
+        "$numberLong": "1524364200000"
+      }
+    },
+    "endDate": {
+      "$date": {
+        "$numberLong": "1524382200000"
+      }
+    },
+    "location": {
+      "en": "CSI St. Mark's Church, Madipakkam",
+      "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
+    },
+    "featured": false,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795853446374"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795863127114"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "image": {
+      "url": "{{MEDIA}}/images/csi-st-marks-church-2023-photo-10.jpg",
+      "alt": {
+        "en": "CSI St. Mark's Church, 2023 - photo 10",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், 2023 - புகைப்படம் 10"
+      },
+      "width": {
+        "$numberInt": "816"
+      },
+      "height": {
+        "$numberInt": "698"
+      },
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAOABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQMG/8QAIhAAAgEEAgEFAAAAAAAAAAAAAQMCAAQFERIxIRMyQXHw/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAL/xAAVEQEBAAAAAAAAAAAAAAAAAAAAAf/aAAwDAQACEQMRAD8ALsnTW6Eox2FkHzv9qtJhsqzIucJrXArA9vZoO6gqymfSSOS4hhkZnyOtaqSMgwwncJhBUknoEnlsjv6+KmD/2Q=="
+    },
+    "seo": {
+      "title": {
+        "en": "Church Anniversary 2018 | CSI St. Mark’s, Madipakkam",
+        "ta": "ஆலய ஆண்டு விழா 2018 | தூய மாற்கு ஆலயம்"
+      },
+      "description": {
+        "en": "CSI St. Mark’s Church, Madipakkam celebrates the anniversary of its first service on St. Mark’s Day, 25 April 1993.",
+        "ta": "1993 ஏப்ரல் 25 தூய மாற்கு திருநாளன்று நடைபெற்ற முதல் ஆராதனையின் ஆண்டு நிறைவை மடிப்பாக்கம் தூய மாற்கு ஆலயம் கொண்டாடுகிறது."
+      },
+      "keywords": [
+        "church anniversary",
+        "st. mark’s day",
+        "ஆலய ஆண்டு விழா",
+        "தூய மாற்கு திருநாள்",
+        "csi st. mark’s church madipakkam",
+        "church in madipakkam",
+        "csi church chennai",
+        "church of south india",
+        "csi diocese of madras",
+        "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+        "மடிப்பாக்கம் தேவாலயம்"
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0a8c86e3523612b6d198e4"
+    },
+    "slug": "vacation-bible-school-2018",
+    "previousSlugs": [],
+    "status": "published",
+    "title": {
+      "en": "Vacation Bible School 2018",
+      "ta": "விடுமுறை வேதாகமப் பள்ளி 2018"
+    },
+    "summary": {
+      "en": "Ten mornings of Bible stories, songs and activities for the children of Madipakkam.",
+      "ta": "மடிப்பாக்கக் குழந்தைகளுக்கான பத்து நாள் காலை வேதாகமக் கதைகள், பாடல்கள், செயல்பாடுகள்."
+    },
+    "description": [
+      {
+        "en": "Every May the church runs a Vacation Bible School as an outreach to the children in and around Madipakkam; children of all faiths take part. In 2018 it ran each morning from 3 to 12 May.",
+        "ta": "ஒவ்வொரு மே மாதமும் மடிப்பாக்கத்தையும் சுற்றுவட்டாரத்தையும் சேர்ந்த குழந்தைகளுக்காக ஆலயம் விடுமுறை வேதாகமப் பள்ளி நடத்துகிறது; எல்லா மதத்தையும் சேர்ந்த குழந்தைகள் பங்கேற்கின்றனர். 2018-இல் மே 3 முதல் 12 வரை ஒவ்வொரு காலையும் நடைபெற்றது."
+      }
+    ],
+    "startDate": {
+      "$date": {
+        "$numberLong": "1525316400000"
+      }
+    },
+    "endDate": {
+      "$date": {
+        "$numberLong": "1526104800000"
+      }
+    },
+    "location": {
+      "en": "CSI St. Mark's Church, Madipakkam",
+      "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
+    },
+    "fellowshipSlug": "sunday-school",
+    "featured": false,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795853446420"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795863127098"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "image": {
+      "url": "{{MEDIA}}/images/vacation-bible-school-2015-photo-1.jpg",
+      "alt": {
+        "en": "Vacation Bible School 2015 - photo 1",
+        "ta": "விடுமுறை வேதாகமப் பள்ளி 2015 - புகைப்படம் 1"
+      },
+      "width": {
+        "$numberInt": "816"
+      },
+      "height": {
+        "$numberInt": "612"
+      },
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAMABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAIF/8QAIxAAAgEDAwQDAAAAAAAAAAAAAQMCAAQREiEiBQYTUTJBgf/EABQBAQAAAAAAAAAAAAAAAAAAAAP/xAAYEQACAwAAAAAAAAAAAAAAAAAAARESQf/aAAwDAQACEQMRAD8Ah/UWxXK544JMVgnaQzsf2iW3dLLcxk1cGEuJMc/GOBgD1WIlzXp8c5nQvlED2TR7gY0n7OSaOqFyT//Z"
+    },
+    "seo": {
+      "title": {
+        "en": "Vacation Bible School 2018 | CSI St. Mark’s, Madipakkam",
+        "ta": "விடுமுறை வேதாகமப் பள்ளி 2018 | தூய மாற்கு ஆலயம்"
+      },
+      "description": {
+        "en": "Ten mornings of Bible stories, songs and activities for the children of Madipakkam, 3–12 May 2018, at CSI St. Mark’s Church.",
+        "ta": "2018 மே 3–12 வரை மடிப்பாக்கக் குழந்தைகளுக்காக தூய மாற்கு ஆலயத்தில் நடைபெற்ற பத்து நாள் வேதாகமக் கதைகள், பாடல்கள், செயல்பாடுகள்."
+      },
+      "keywords": [
+        "vacation bible school",
+        "vbs",
+        "vbs madipakkam",
+        "sunday school",
+        "children’s ministry",
+        "விடுமுறை வேதாகமப் பள்ளி",
+        "csi st. mark’s church madipakkam",
+        "church in madipakkam",
+        "csi church chennai",
+        "church of south india",
+        "csi diocese of madras",
+        "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+        "மடிப்பாக்கம் தேவாலயம்"
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0a8c86e3523612b6d198f6"
+    },
+    "slug": "mission-festival-2018",
+    "previousSlugs": [],
+    "status": "published",
+    "title": {
+      "en": "Mission Festival and Sales",
+      "ta": "மிஷன் பண்டிகையும் விற்பனையும்"
+    },
+    "summary": {
+      "en": "Holy Communion, followed by stalls raising funds for the Diocese's missions.",
+      "ta": "திருவிருந்து ஆராதனையும், பேராயத்தின் மிஷன் பணிகளுக்கு நிதி திரட்டும் கடைகளும்."
+    },
+    "description": [
+      {
+        "en": "A Holy Communion service, followed by the fellowships' stalls and sales in aid of the missions of the CSI Diocese of Madras.",
+        "ta": "திருவிருந்து ஆராதனையைத் தொடர்ந்து, சி.எஸ்.ஐ. சென்னைப் பேராயத்தின் மிஷன் பணிகளுக்காக ஐக்கியங்களின் கடைகளும் விற்பனையும் நடைபெற்றன."
+      }
+    ],
+    "startDate": {
+      "$date": {
+        "$numberLong": "1531018800000"
+      }
+    },
+    "endDate": {
+      "$date": {
+        "$numberLong": "1531033200000"
+      }
+    },
+    "location": {
+      "en": "CSI St. Mark's Church, Madipakkam",
+      "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
+    },
+    "featured": false,
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795853446477"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795863127082"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "image": {
+      "url": "{{MEDIA}}/images/church-life-in-2013-photo-43.jpg",
+      "alt": {
+        "en": "Church life in 2013 - photo 43",
+        "ta": "2013-இல் ஆலய வாழ்வு - புகைப்படம் 43"
+      },
+      "width": {
+        "$numberInt": "968"
+      },
+      "height": {
+        "$numberInt": "648"
+      },
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAALABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAMEBv/EACMQAAEDAwMFAQAAAAAAAAAAAAECAxEABBIFE1EhIjFBYbL/xAAVAQEBAAAAAAAAAAAAAAAAAAABAv/EABgRAAIDAAAAAAAAAAAAAAAAAAABAiEx/9oADAMBAAIRAxEAPwC69v0P2xdsrhspViRCZjmQeazrTgXqm6ch5ASfXSjTiU6Y7iYhY/VPV3pbeUBuZEZR8NTO0K0//9k="
+    },
+    "seo": {
+      "title": {
+        "en": "Mission Festival and Sales 2018 | CSI St. Mark’s, Madipakkam",
+        "ta": "மிஷன் பண்டிகை 2018 | தூய மாற்கு ஆலயம்"
+      },
+      "description": {
+        "en": "Holy Communion and the fellowships’ stalls and sales raising funds for the missions of the CSI Diocese of Madras, 8 July 2018.",
+        "ta": "2018 ஜூலை 8 அன்று திருவிருந்து ஆராதனையும், சி.எஸ்.ஐ. சென்னைப் பேராயத்தின் மிஷன் பணிகளுக்காக ஐக்கியங்களின் கடைகளும் விற்பனையும்."
+      },
+      "keywords": [
+        "mission festival",
+        "mission sunday",
+        "church sales",
+        "மிஷன் பண்டிகை",
+        "திருவிருந்து",
+        "csi st. mark’s church madipakkam",
+        "church in madipakkam",
+        "csi church chennai",
+        "church of south india",
+        "csi diocese of madras",
+        "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+        "மடிப்பாக்கம் தேவாலயம்"
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0a8c86e3523612b6d19908"
+    },
+    "slug": "harvest-festival-2018",
+    "previousSlugs": [],
     "status": "published",
     "title": {
       "en": "Harvest Festival",
-      "ta": "அறுவடை திருவிழா"
+      "ta": "அறுப்பின் பண்டிகை"
     },
     "summary": {
-      "en": "Annual harvest festival and thanksgiving.",
-      "ta": "வருடாந்திர அறுவடை திருவிழா மற்றும் நன்றி செலுத்துதல்."
+      "en": "Thanksgiving for the year's blessings, with stalls and the auction.",
+      "ta": "ஆண்டின் ஆசீர்வாதங்களுக்கான ஸ்தோத்திரப் பண்டிகை, கடைகளும் ஏலமும்."
     },
     "description": [
       {
-        "en": "Join us for the annual harvest festival.",
-        "ta": "வருடாந்திர அறுவடை திருவிழாவில் கலந்து கொள்ளுங்கள்."
+        "en": "The congregation's thanksgiving for the year's blessings: worship, the offering of first fruits, and the fellowships' stalls and auction.",
+        "ta": "ஆண்டின் ஆசீர்வாதங்களுக்காக சபையின் ஸ்தோத்திரப் பண்டிகை: ஆராதனை, முதற்பலன் காணிக்கை, ஐக்கியங்களின் கடைகளும் ஏலமும்."
       }
     ],
     "startDate": {
       "$date": {
-        "$numberLong": "1786028700000"
-      }
-    },
-    "location": {
-      "en": "Church premises",
-      "ta": "ஆலய வளாகம்"
-    },
-    "featured": true,
-    "createdAt": {
-      "$date": {
-        "$numberLong": "1784819105069"
-      }
-    },
-    "updatedAt": {
-      "$date": {
-        "$numberLong": "1785136411185"
-      }
-    },
-    "__v": {
-      "$numberInt": "0"
-    },
-    "image": {
-      "url": "{{MEDIA}}/images/young-couples-gathering.jpg",
-      "alt": {
-        "en": "Young couples gathering",
-        "ta": "இளம் தம்பதியர் கூட்டம்"
-      },
-      "width": {
-        "$numberInt": "1920"
-      },
-      "height": {
-        "$numberInt": "1080"
-      },
-      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAJABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAIF/8QAIxAAAgECBQUBAAAAAAAAAAAAAQMCAAQGEiE0chEiMUFxwf/EABUBAQEAAAAAAAAAAAAAAAAAAAAB/8QAFhEBAQEAAAAAAAAAAAAAAAAAABEB/9oADAMBAAIRAxEAPwBxxPai1LFiRZHUrkMpHwnzUtxIpdjFw6zYzuyE6RBPsisBu2PEflHOznyFS7B//9k="
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6a66146e99d8cc5931504a73"
-    },
-    "slug": "youth-retreat-2026",
-    "status": "published",
-    "title": {
-      "en": "Youth Retreat",
-      "ta": "இளைஞர் தியான முகாம்"
-    },
-    "summary": {
-      "en": "Two days away for worship, teaching and rest, open to all youth members.",
-      "ta": "ஆராதனை, போதனை, ஓய்வுக்காக இரண்டு நாட்கள் - அனைத்து இளைஞர் உறுப்பினர்களுக்கும் திறந்தது."
-    },
-    "description": [
-      {
-        "en": "A weekend retreat outside the city with sessions on faith and vocation, small group discussion, games and an evening of worship around the fire.",
-        "ta": "நகருக்கு வெளியே ஒரு வார இறுதி முகாம் - விசுவாசம் மற்றும் அழைப்பு குறித்த அமர்வுகள், சிறு குழு கலந்துரையாடல், விளையாட்டுகள், நெருப்பைச் சுற்றி மாலை ஆராதனை."
-      }
-    ],
-    "startDate": {
-      "$date": {
-        "$numberLong": "1788571800000"
+        "$numberLong": "1536460200000"
       }
     },
     "endDate": {
       "$date": {
-        "$numberLong": "1788697800000"
+        "$numberLong": "1536478200000"
       }
     },
     "location": {
-      "en": "Mahabalipuram Retreat Centre",
-      "ta": "மாமல்லபுரம் தியான மையம்"
-    },
-    "image": {
-      "url": "{{MEDIA}}/images/youth-retreat.jpg",
-      "alt": {
-        "en": "Youth retreat",
-        "ta": "இளைஞர் தியான முகாம்"
-      },
-      "width": {
-        "$numberInt": "1920"
-      },
-      "height": {
-        "$numberInt": "1080"
-      },
-      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAJABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAgQFBv/EACUQAAECBAQHAAAAAAAAAAAAAAECAwAEBRESFHGxISIzNUFygf/EABQBAQAAAAAAAAAAAAAAAAAAAAH/xAAVEQEBAAAAAAAAAAAAAAAAAAAAAf/aAAwDAQACEQMRAD8AbZrQWngUJBFyFOAYdYB6q5Jkv4S6l0gcqr28fYycv0Jr1TvFVHYJfRW8Eof/2Q=="
-    },
-    "fellowshipSlug": "youth-fellowship",
-    "organiser": {
-      "en": "Youth Fellowship",
-      "ta": "இளைஞர் ஐக்கியம்"
-    },
-    "featured": true,
-    "createdAt": {
-      "$date": {
-        "$numberLong": "1785074798035"
-      }
-    },
-    "updatedAt": {
-      "$date": {
-        "$numberLong": "1785086656413"
-      }
-    },
-    "__v": {
-      "$numberInt": "0"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6a66146e99d8cc5931504a88"
-    },
-    "slug": "womens-fellowship-day-2026",
-    "status": "published",
-    "title": {
-      "en": "Women's Fellowship Day",
-      "ta": "மகளிர் ஐக்கிய தினம்"
-    },
-    "summary": {
-      "en": "A day of worship, testimony and fellowship led by the women of the church.",
-      "ta": "திருச்சபை மகளிரால் வழிநடத்தப்படும் ஆராதனை, சாட்சி, ஐக்கிய நாள்."
-    },
-    "description": [
-      {
-        "en": "The women's fellowship leads the morning service, followed by a special programme of testimony, song and a shared meal.",
-        "ta": "மகளிர் ஐக்கியம் காலை ஆராதனையை வழிநடத்துகிறது, தொடர்ந்து சாட்சி, பாடல், பகிர்ந்த உணவுடன் கூடிய சிறப்பு நிகழ்ச்சி."
-      }
-    ],
-    "startDate": {
-      "$date": {
-        "$numberLong": "1791685800000"
-      }
-    },
-    "endDate": {
-      "$date": {
-        "$numberLong": "1791703800000"
-      }
-    },
-    "location": {
-      "en": "Main Sanctuary",
-      "ta": "பிரதான ஆலயம்"
-    },
-    "image": {
-      "url": "{{MEDIA}}/images/womens-fellowship-day.jpg",
-      "alt": {
-        "en": "Women's fellowship day",
-        "ta": "மகளிர் ஐக்கிய தினம்"
-      },
-      "width": {
-        "$numberInt": "1920"
-      },
-      "height": {
-        "$numberInt": "1080"
-      },
-      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAJABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAEDBf/EAB0QAAICAwADAAAAAAAAAAAAAAECAwQAETRxgYL/xAAUAQEAAAAAAAAAAAAAAAAAAAAC/8QAFxEBAAMAAAAAAAAAAAAAAAAAAAERIf/aAAwDAQACEQMRAD8AyxYDSqFjlcMw0yrrB7ASUho5UCsdll3r3l6XJX+cV/mseTgwrl//2Q=="
-    },
-    "fellowshipSlug": "womens-fellowship",
-    "organiser": {
-      "en": "Women's Fellowship",
-      "ta": "மகளிர் ஐக்கியம்"
+      "en": "CSI St. Mark's Church, Madipakkam",
+      "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
     },
     "featured": false,
     "createdAt": {
       "$date": {
-        "$numberLong": "1785074798167"
+        "$numberLong": "1795853446531"
       }
     },
     "updatedAt": {
       "$date": {
-        "$numberLong": "1785086656413"
+        "$numberLong": "1795863127065"
       }
     },
     "__v": {
       "$numberInt": "0"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6a66146e99d8cc5931504a9d"
-    },
-    "slug": "christmas-carol-service-2026",
-    "status": "published",
-    "title": {
-      "en": "Christmas Carol Service",
-      "ta": "கிறிஸ்துமஸ் கீர்த்தனை ஆராதனை"
-    },
-    "summary": {
-      "en": "An evening of lessons and carols to welcome the Christmas season.",
-      "ta": "கிறிஸ்துமஸ் பருவத்தை வரவேற்கும் வேத வாசிப்பு மற்றும் கீர்த்தனை மாலை."
-    },
-    "description": [
-      {
-        "en": "Nine lessons and carols sung by the choir and congregation, with candles, readings and the children's nativity.",
-        "ta": "கீர்த்தனைக் குழுவும் சபையும் பாடும் ஒன்பது வேத வாசிப்புகளும் கீர்த்தனைகளும், மெழுகுவர்த்திகள், வாசிப்புகள், குழந்தைகளின் கிறிஸ்து பிறப்பு நாடகத்துடன்."
-      }
-    ],
-    "startDate": {
-      "$date": {
-        "$numberLong": "1797769800000"
-      }
-    },
-    "endDate": {
-      "$date": {
-        "$numberLong": "1797777000000"
-      }
-    },
-    "location": {
-      "en": "Main Sanctuary",
-      "ta": "பிரதான ஆலயம்"
     },
     "image": {
-      "url": "{{MEDIA}}/images/carol-service-by-candlelight.jpg",
+      "url": "{{MEDIA}}/images/harvest-festival-2014-photo-1.jpg",
       "alt": {
-        "en": "Carol service by candlelight",
-        "ta": "மெழுகுவர்த்தி வெளிச்சத்தில் கீர்த்தனை ஆராதனை"
+        "en": "Harvest Festival 2014 - photo 1",
+        "ta": "அறுப்பின் பண்டிகை 2014 - புகைப்படம் 1"
       },
       "width": {
-        "$numberInt": "1920"
+        "$numberInt": "2576"
       },
       "height": {
-        "$numberInt": "1080"
+        "$numberInt": "1932"
       },
-      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAJABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQAB/8QAIRAAAQMCBwEAAAAAAAAAAAAAAgABAwURBBIhMTVygVH/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAf/EABcRAAMBAAAAAAAAAAAAAAAAAAABERL/2gAMAwEAAhEDEQA/ADIalCWIjAcxE72Zg+6W39Wz1OFsQYm5gTPZ87X18RlK5KLsqr8nP2dMKwu3Kf/Z"
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAMABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAwQG/8QAIhAAAgEDBAIDAAAAAAAAAAAAAQIDAAQFERMhYSIxQXHR/8QAFAEBAAAAAAAAAAAAAAAAAAAAAv/EABcRAQADAAAAAAAAAAAAAAAAAAABAhL/2gAMAwEAAhEDEQA/AFx+RmsrLcmdXSRV5ReqVMpaW0DxmbwlYyc86da/Hr1We33FgkROqBF4P0fwVO8Svi0nOokIYkjo0dHFX//Z"
     },
-    "fellowshipSlug": "choir",
-    "organiser": {
-      "en": "Choir",
-      "ta": "கீர்த்தனைக் குழு"
-    },
-    "featured": true,
-    "createdAt": {
-      "$date": {
-        "$numberLong": "1785074798302"
-      }
-    },
-    "updatedAt": {
-      "$date": {
-        "$numberLong": "1785086656412"
-      }
-    },
-    "__v": {
-      "$numberInt": "0"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6a66146e99d8cc5931504ab2"
-    },
-    "slug": "easter-sunrise-service-2026",
-    "status": "published",
-    "title": {
-      "en": "Easter Sunrise Service",
-      "ta": "உயிர்த்தெழுதல் விடியற்கால ஆராதனை"
-    },
-    "summary": {
-      "en": "We gathered before dawn to celebrate the resurrection.",
-      "ta": "உயிர்த்தெழுதலைக் கொண்டாட விடியலுக்கு முன் கூடினோம்."
-    },
-    "description": [
-      {
-        "en": "The congregation gathered in the churchyard at first light for a service of resurrection, followed by breakfast together.",
-        "ta": "சபையினர் விடியற்காலையில் ஆலய முற்றத்தில் உயிர்த்தெழுதல் ஆராதனைக்காகக் கூடினர், தொடர்ந்து ஒன்றாக காலை உணவு."
-      }
-    ],
-    "startDate": {
-      "$date": {
-        "$numberLong": "1775347200000"
-      }
-    },
-    "endDate": {
-      "$date": {
-        "$numberLong": "1775356200000"
-      }
-    },
-    "location": {
-      "en": "Church Grounds",
-      "ta": "ஆலய வளாகம்"
-    },
-    "image": {
-      "url": "{{MEDIA}}/images/sunrise-over-the-church.jpg",
-      "alt": {
-        "en": "Sunrise over the church",
-        "ta": "ஆலயத்தின் மேல் சூரிய உதயம்"
+    "seo": {
+      "title": {
+        "en": "Harvest Festival 2018 | CSI St. Mark’s, Madipakkam",
+        "ta": "அறுப்பின் பண்டிகை 2018 | தூய மாற்கு ஆலயம்"
       },
-      "width": {
-        "$numberInt": "1920"
+      "description": {
+        "en": "Thanksgiving for the year’s blessings with worship, first-fruit offerings, stalls and the auction at CSI St. Mark’s Church, 9 September 2018.",
+        "ta": "2018 செப்டம்பர் 9 அன்று ஆராதனை, முதற்பலன் காணிக்கை, கடைகள், ஏலத்துடன் தூய மாற்கு ஆலயத்தின் அறுப்பின் ஸ்தோத்திரப் பண்டிகை."
       },
-      "height": {
-        "$numberInt": "1080"
-      },
-      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAJABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAwQFBv/EACgQAAECBAENAAAAAAAAAAAAAAECAwAEBhESBRMhIjE1NkFRc4Oxsv/EABUBAQEAAAAAAAAAAAAAAAAAAAAC/8QAFREBAQAAAAAAAAAAAAAAAAAAAQD/2gAMAwEAAhEDEQA/AHJeoEuJ1WiRbYFi508usEcqNEo7mHGXCpBwFeIWJjFyO9JTuj3FrKfEPkHzEiy//9k="
-    },
-    "organiser": {
-      "en": "Church Committee",
-      "ta": "திருச்சபைக் குழு"
-    },
-    "featured": false,
-    "createdAt": {
-      "$date": {
-        "$numberLong": "1785074798434"
-      }
-    },
-    "updatedAt": {
-      "$date": {
-        "$numberLong": "1785086656417"
-      }
-    },
-    "__v": {
-      "$numberInt": "0"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6a66146e99d8cc5931504ac7"
-    },
-    "slug": "sunday-school-annual-day-2026",
-    "status": "published",
-    "title": {
-      "en": "Sunday School Annual Day",
-      "ta": "ஞாயிறு பள்ளி ஆண்டு விழா"
-    },
-    "summary": {
-      "en": "Our children presented songs, skits and prizes were awarded.",
-      "ta": "எங்கள் குழந்தைகள் பாடல்கள், நாடகங்கள் வழங்கினர், பரிசுகள் அளிக்கப்பட்டன."
-    },
-    "description": [
-      {
-        "en": "A joyful afternoon of performances by the Sunday school children, with prizes for attendance, memory verses and craft.",
-        "ta": "ஞாயிறு பள்ளிக் குழந்தைகளின் நிகழ்ச்சிகளுடன் ஒரு மகிழ்ச்சியான மதியம், வருகை, மனனப் பாடல்கள், கைவினைக்கான பரிசுகளுடன்."
-      }
-    ],
-    "startDate": {
-      "$date": {
-        "$numberLong": "1773570600000"
-      }
-    },
-    "endDate": {
-      "$date": {
-        "$numberLong": "1773581400000"
-      }
-    },
-    "location": {
-      "en": "Parish Hall",
-      "ta": "சபை மண்டபம்"
-    },
-    "image": {
-      "url": "{{MEDIA}}/images/sunday-school-annual-day.jpg",
-      "alt": {
-        "en": "Sunday school annual day",
-        "ta": "ஞாயிறு பள்ளி ஆண்டு விழா"
-      },
-      "width": {
-        "$numberInt": "1920"
-      },
-      "height": {
-        "$numberInt": "1080"
-      },
-      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAJABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAgQFBv/EAB8QAAEEAgMBAQAAAAAAAAAAAAECAwQRABIFMnExUf/EABUBAQEAAAAAAAAAAAAAAAAAAAAB/8QAFhEBAQEAAAAAAAAAAAAAAAAAABES/9oADAMBAAIRAxEAPwClF5uMljd11tDutqaSsGiPzCHNNGEuU6VIZUNhabNfKrM1O6uejGJXRXgxpI//2Q=="
-    },
-    "fellowshipSlug": "sunday-school",
-    "organiser": {
-      "en": "Sunday School",
-      "ta": "ஞாயிறு பள்ளி"
-    },
-    "featured": false,
-    "createdAt": {
-      "$date": {
-        "$numberLong": "1785074798551"
-      }
-    },
-    "updatedAt": {
-      "$date": {
-        "$numberLong": "1785086656418"
-      }
-    },
-    "__v": {
-      "$numberInt": "0"
+      "keywords": [
+        "harvest festival",
+        "harvest thanksgiving",
+        "church auction",
+        "அறுப்பின் பண்டிகை",
+        "ஸ்தோத்திரப் பண்டிகை",
+        "csi st. mark’s church madipakkam",
+        "church in madipakkam",
+        "csi church chennai",
+        "church of south india",
+        "csi diocese of madras",
+        "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+        "மடிப்பாக்கம் தேவாலயம்"
+      ]
     }
   }
 ]

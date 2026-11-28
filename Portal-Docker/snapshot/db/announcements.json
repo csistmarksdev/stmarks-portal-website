@@ -1,32 +1,32 @@
 [
   {
     "_id": {
-      "$oid": "6a6613ac99d8cc59315049e1"
+      "$oid": "6b0ab4d286abe1d563579828"
     },
-    "slug": "harvest-festival-offerings-now-open",
+    "slug": "sermons-now-online",
     "status": "published",
     "title": {
-      "en": "Harvest Festival offerings now open",
-      "ta": "அறுவடைத் திருவிழா காணிக்கை தொடங்கியது"
+      "en": "Sermons now online",
+      "ta": "பிரசங்கங்கள் இப்போது இணையத்தில்"
     },
     "body": {
-      "en": "Families wishing to contribute towards this year's harvest festival may hand their offerings to the church office or any committee member. Contributions support the church's outreach work through the coming year.",
-      "ta": "இந்த ஆண்டு அறுவடைத் திருவிழாவிற்குப் பங்களிக்க விரும்பும் குடும்பங்கள் தங்கள் காணிக்கைகளை திருச்சபை அலுவலகத்திலோ அல்லது எந்தக் குழு உறுப்பினரிடமோ ஒப்படைக்கலாம். பங்களிப்புகள் வரும் ஆண்டு முழுவதும் திருச்சபையின் சேவைப் பணிகளுக்கு உதவுகின்றன."
+      "en": "Six Sunday messages from October and November 2017 can now be heard on the website, under Downloads → Sermons. Each has its own player - press play to listen, or download it to hear later.",
+      "ta": "2017 அக்டோபர், நவம்பர் மாதங்களின் ஆறு ஞாயிறு செய்திகளை இப்போது இணையதளத்தில் பதிவிறக்கங்கள் → பிரசங்கங்கள் பகுதியில் கேட்கலாம். ஒவ்வொன்றிற்கும் தனி இயக்கி உள்ளது - இயக்கிக் கேளுங்கள், அல்லது பின்னர் கேட்கப் பதிவிறக்குங்கள்."
     },
     "publishedAt": {
       "$date": {
-        "$numberLong": "1783814400000"
+        "$numberLong": "1795824000000"
       }
     },
     "pinned": true,
     "createdAt": {
       "$date": {
-        "$numberLong": "1785074604956"
+        "$numberLong": "1795863762742"
       }
     },
     "updatedAt": {
       "$date": {
-        "$numberLong": "1785137286666"
+        "$numberLong": "1795863762776"
       }
     },
     "__v": {
@@ -35,33 +35,32 @@
   },
   {
     "_id": {
-      "$oid": "6a6613ad99d8cc59315049eb"
+      "$oid": "6b0ab4d286abe1d56357983a"
     },
-    "slug": "youth-retreat-registration-closes-25-august",
+    "slug": "become-a-member",
     "status": "published",
     "title": {
-      "en": "Youth Retreat registration closes 25 August",
-      "ta": "இளைஞர் முகாம் பதிவு ஆகஸ்ட் 25 உடன் முடிகிறது"
+      "en": "Become a member of St. Mark's",
+      "ta": "தூய மாற்கு ஆலயத்தில் உறுப்பினராகுங்கள்"
     },
     "body": {
-      "en": "Registration forms for the September youth retreat are available at the church office and from the fellowship committee. Places are limited, so please register early.",
-      "ta": "செப்டம்பர் இளைஞர் முகாமிற்கான பதிவு படிவங்கள் திருச்சபை அலுவலகத்திலும் ஐக்கியக் குழுவிடமும் கிடைக்கின்றன. இடங்கள் குறைவு, எனவே விரைவில் பதிவு செய்யுங்கள்."
+      "en": "Would you like to be a member of this church? Download the family membership form, in English or Tamil, from Downloads → Forms, fill it in and hand it to the church office.",
+      "ta": "இந்த ஆலயத்தில் உறுப்பினராக விரும்புகிறீர்களா? குடும்ப உறுப்பினர் படிவத்தை ஆங்கிலத்திலோ தமிழிலோ பதிவிறக்கங்கள் → படிவங்கள் பகுதியிலிருந்து பதிவிறக்கி, நிரப்பி ஆலய அலுவலகத்தில் ஒப்படையுங்கள்."
     },
     "publishedAt": {
       "$date": {
-        "$numberLong": "1783468800000"
+        "$numberLong": "1795824000000"
       }
     },
     "pinned": false,
-    "fellowshipSlug": "youth-fellowship",
     "createdAt": {
       "$date": {
-        "$numberLong": "1785074605001"
+        "$numberLong": "1795863762834"
       }
     },
     "updatedAt": {
       "$date": {
-        "$numberLong": "1785074605030"
+        "$numberLong": "1795863762863"
       }
     },
     "__v": {
@@ -70,33 +69,33 @@
   },
   {
     "_id": {
-      "$oid": "6a6613ad99d8cc59315049f5"
+      "$oid": "6b0ab4d286abe1d563579851"
     },
-    "slug": "choir-welcoming-new-members",
+    "slug": "join-the-choir",
     "status": "published",
     "title": {
-      "en": "Choir welcoming new members",
-      "ta": "கீர்த்தனைக் குழு புதிய உறுப்பினர்களை வரவேற்கிறது"
+      "en": "Join the choir",
+      "ta": "பாடகர் குழுவில் இணையுங்கள்"
     },
     "body": {
-      "en": "The choir is welcoming new voices ahead of the Christmas season. No audition is required - practice is every Saturday at 5:00 PM in the parish hall.",
-      "ta": "கிறிஸ்துமஸ் பருவத்தை முன்னிட்டு கீர்த்தனைக் குழு புதிய குரல்களை வரவேற்கிறது. தேர்வு தேவையில்லை - ஒவ்வொரு சனிக்கிழமையும் மாலை 5:00 மணிக்கு சபை மண்டபத்தில் பயிற்சி."
+      "en": "The choir practises every Saturday at 7 PM in the church, preparing special numbers in Tamil and English for the services and festivals. Would you like to sing with them? Please speak to the church office.",
+      "ta": "ஆராதனைகளுக்கும் பண்டிகைகளுக்கும் தமிழிலும் ஆங்கிலத்திலும் சிறப்புப் பாடல்களைத் தயாரிக்கப் பாடகர் குழு ஒவ்வொரு சனிக்கிழமையும் மாலை 7 மணிக்கு ஆலயத்தில் பயிற்சி செய்கிறது. அவர்களுடன் பாட விரும்புகிறீர்களா? ஆலய அலுவலகத்தைத் தொடர்புகொள்ளுங்கள்."
     },
     "publishedAt": {
       "$date": {
-        "$numberLong": "1783209600000"
+        "$numberLong": "1795824000000"
       }
     },
     "pinned": false,
     "fellowshipSlug": "choir",
     "createdAt": {
       "$date": {
-        "$numberLong": "1785074605047"
+        "$numberLong": "1795863762955"
       }
     },
     "updatedAt": {
       "$date": {
-        "$numberLong": "1785074605071"
+        "$numberLong": "1795863762987"
       }
     },
     "__v": {
@@ -105,32 +104,33 @@
   },
   {
     "_id": {
-      "$oid": "6a6613ad99d8cc59315049ff"
+      "$oid": "6b0ab4d386abe1d563579863"
     },
-    "slug": "church-office-hours-updated",
+    "slug": "prayer-during-the-week",
     "status": "published",
     "title": {
-      "en": "Church office hours updated",
-      "ta": "திருச்சபை அலுவலக நேரம் புதுப்பிக்கப்பட்டது"
+      "en": "Prayer during the week",
+      "ta": "வாரநாள் ஜெபக் கூட்டங்கள்"
     },
     "body": {
-      "en": "From this month, the church office will be open Monday to Saturday, 9:00 AM to 5:00 PM. For urgent pastoral needs outside these hours, please call the presbyter directly.",
-      "ta": "இந்த மாதம் முதல், திருச்சபை அலுவலகம் திங்கள் முதல் சனி வரை காலை 9:00 முதல் மாலை 5:00 வரை திறந்திருக்கும். இந்த நேரத்திற்கு வெளியே அவசர மேய்ப்புத் தேவைகளுக்கு, தயவுசெய்து போதகரை நேரடியாக அழைக்கவும்."
+      "en": "Campus Prayer is held every Wednesday at 7 PM, and the Monthly Fasting Prayer on the second Saturday of every month at 10 AM, both in the church. All are welcome.",
+      "ta": "ஒவ்வொரு புதன்கிழமையும் மாலை 7 மணிக்கு வளாக ஜெபமும், ஒவ்வொரு மாதமும் இரண்டாம் சனிக்கிழமை காலை 10 மணிக்கு மாதாந்திர உபவாச ஜெபமும் ஆலயத்தில் நடைபெறுகின்றன. அனைவரும் வரவேற்கப்படுகிறார்கள்."
     },
     "publishedAt": {
       "$date": {
-        "$numberLong": "1782864000000"
+        "$numberLong": "1795824000000"
       }
     },
     "pinned": false,
+    "fellowshipSlug": "prayer-fellowship",
     "createdAt": {
       "$date": {
-        "$numberLong": "1785074605101"
+        "$numberLong": "1795863763050"
       }
     },
     "updatedAt": {
       "$date": {
-        "$numberLong": "1785074605129"
+        "$numberLong": "1795863763080"
       }
     },
     "__v": {
@@ -139,33 +139,33 @@
   },
   {
     "_id": {
-      "$oid": "6a6613ad99d8cc5931504a09"
+      "$oid": "6b0ab4d386abe1d563579875"
     },
-    "slug": "sunday-school-reopens-after-the-break",
+    "slug": "sunday-school-every-sunday",
     "status": "published",
     "title": {
-      "en": "Sunday School reopens after the break",
-      "ta": "விடுமுறைக்குப் பின் ஞாயிறு பள்ளி மீண்டும் தொடங்குகிறது"
+      "en": "Sunday School every Sunday",
+      "ta": "ஒவ்வொரு ஞாயிறும் ஞாயிறு பள்ளி"
     },
     "body": {
-      "en": "Sunday school classes resume from the first Sunday of next month. New children may be enrolled with the superintendent before or after the morning service.",
-      "ta": "அடுத்த மாதத்தின் முதல் ஞாயிறு முதல் ஞாயிறு பள்ளி வகுப்புகள் மீண்டும் தொடங்கும். புதிய குழந்தைகளை காலை ஆராதனைக்கு முன்போ பின்போ கண்காணிப்பாளரிடம் சேர்க்கலாம்."
+      "en": "Sunday School meets every Sunday at 9 AM, during the sermon, so that while the adults study the Word the children do the same in their own way. Would your child like to join? Please speak to the church office.",
+      "ta": "ஞாயிறு பள்ளி ஒவ்வொரு ஞாயிறும் காலை 9 மணிக்கு, பிரசங்க நேரத்தில் நடைபெறுகிறது - பெரியவர்கள் வசனத்தைக் கற்கும்போது குழந்தைகளும் தங்கள் வழியில் அதையே செய்கின்றனர். உங்கள் பிள்ளை இணைய விரும்புகிறதா? ஆலய அலுவலகத்தைத் தொடர்புகொள்ளுங்கள்."
     },
     "publishedAt": {
       "$date": {
-        "$numberLong": "1782259200000"
+        "$numberLong": "1795824000000"
       }
     },
     "pinned": false,
     "fellowshipSlug": "sunday-school",
     "createdAt": {
       "$date": {
-        "$numberLong": "1785074605150"
+        "$numberLong": "1795863763138"
       }
     },
     "updatedAt": {
       "$date": {
-        "$numberLong": "1785074605165"
+        "$numberLong": "1795863763164"
       }
     },
     "__v": {
@@ -174,32 +174,67 @@
   },
   {
     "_id": {
-      "$oid": "6a66fa7ff23e413984ab8779"
+      "$oid": "6b0ab4d386abe1d563579887"
     },
-    "slug": "sample",
+    "slug": "womens-fellowship-welcomes-all-women",
     "status": "published",
     "title": {
-      "en": "Sample",
-      "ta": "மாதிரி"
+      "en": "The Women's Fellowship welcomes every woman",
+      "ta": "பெண்கள் ஐக்கியம் எல்லாப் பெண்களையும் வரவேற்கிறது"
     },
     "body": {
-      "en": "Sample ",
-      "ta": "மாதிரி"
+      "en": "The Women's Fellowship meets every Sunday after the morning service for singing, testimonies and Bible study, and a team prays in the church every Friday. Registration is open to all women - please do join.",
+      "ta": "பெண்கள் ஐக்கியம் ஒவ்வொரு ஞாயிறும் காலை ஆராதனைக்குப் பின் பாடல், சாட்சிகள், வேதாகம வகுப்புக்காகக் கூடுகிறது; ஒவ்வொரு வெள்ளிக்கிழமையும் ஒரு குழுவினர் ஆலயத்தில் ஜெபிக்கின்றனர். எல்லாப் பெண்களும் பதிவு செய்யலாம் - எங்களுடன் இணையுங்கள்."
     },
     "publishedAt": {
       "$date": {
-        "$numberLong": "1785110400000"
+        "$numberLong": "1795824000000"
+      }
+    },
+    "pinned": false,
+    "fellowshipSlug": "womens-fellowship",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795863763224"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795863763249"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0ab4d386abe1d563579899"
+    },
+    "slug": "photos-and-videos-from-the-archive",
+    "status": "published",
+    "title": {
+      "en": "Photos and videos from the church's archive",
+      "ta": "ஆலயக் காப்பகத்திலிருந்து படங்களும் வீடியோக்களும்"
+    },
+    "body": {
+      "en": "Sixteen albums from 2011 to 2023 are now in the gallery: the building of the new church, Christmas, the Harvest Festival, Vacation Bible School, Palm Sunday, Confirmation 2022 and more, with videos of special songs and the dedication of the main door.",
+      "ta": "2011 முதல் 2023 வரையிலான பதினாறு ஆல்பங்கள் இப்போது படங்கள் பகுதியில் உள்ளன: புதிய ஆலயக் கட்டுமானம், கிறிஸ்துமஸ், அறுப்பின் பண்டிகை, விடுமுறை வேதாகமப் பள்ளி, குருத்தோலை ஞாயிறு, 2022 திடப்படுத்தல் மற்றும் பல; சிறப்புப் பாடல்களின் வீடியோக்களும் பிரதான வாசல் அர்ப்பணிப்பும் உடன் உள்ளன."
+    },
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1795824000000"
       }
     },
     "pinned": false,
     "createdAt": {
       "$date": {
-        "$numberLong": "1785133695056"
+        "$numberLong": "1795863763313"
       }
     },
     "updatedAt": {
       "$date": {
-        "$numberLong": "1785137286654"
+        "$numberLong": "1795863763344"
       }
     },
     "__v": {

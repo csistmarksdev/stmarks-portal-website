@@ -7,10 +7,12 @@ import {
   type FellowshipSlug,
   type LocalizedText,
   type PublishStatus,
+  type SeoMeta,
+  type ImageAsset,
 } from "@portal/shared";
 import { HydratedDocument } from "mongoose";
 
-import { LocalizedTextSchema } from "../../../common/schemas/sub-schemas";
+import { ImageAssetSchema, LocalizedTextSchema, SeoSchema } from "../../../common/schemas/sub-schemas";
 import {
   REVISION_PROP,
   SUBMITTER_PROP,
@@ -43,6 +45,15 @@ export class DownloadEntity {
 
   @Prop({ required: true, enum: DOWNLOAD_CATEGORIES, index: true })
   category: DownloadCategory;
+
+  @Prop({ type: ImageAssetSchema })
+  coverImage?: ImageAsset | null;
+
+  @Prop({ type: ImageAssetSchema })
+  albumArtwork?: ImageAsset | null;
+
+  @Prop({ type: SeoSchema })
+  seo?: SeoMeta;
 
   /** Direct public URL of the file (media library asset). */
   @Prop({ required: true })

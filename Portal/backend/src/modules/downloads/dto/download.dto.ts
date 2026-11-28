@@ -17,9 +17,30 @@ import {
   ValidateNested,
 } from "class-validator";
 
+import { ImageAssetDto } from "../../../common/dto/image-asset.dto";
 import { LocalizedTextDto } from "../../../common/dto/localized-text.dto";
 
+import { SeoDto } from "../../../common/dto/seo.dto";
+
 export class CreateDownloadDto {
+  @ApiPropertyOptional({ type: ImageAssetDto, nullable: true })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => ImageAssetDto)
+  coverImage?: ImageAssetDto | null;
+
+  @ApiPropertyOptional({ type: ImageAssetDto, nullable: true })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => ImageAssetDto)
+  albumArtwork?: ImageAssetDto | null;
+
+  @ApiPropertyOptional({ type: SeoDto })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => SeoDto)
+  seo?: SeoDto;
+
   @ApiProperty({ type: LocalizedTextDto })
   @ValidateNested()
   @Type(() => LocalizedTextDto)

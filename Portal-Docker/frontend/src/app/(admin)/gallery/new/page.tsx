@@ -38,8 +38,9 @@ export default function NewAlbumPage() {
       createExtras={() =>
         items.length > 0 ? { photos: items.map(({ image, video }) => ({ image, video })) } : {}
       }
-      belowWriting={
+      belowWriting={(albumTitle) => (
         <AlbumItemsEditor
+          albumTitle={albumTitle}
           items={items}
           hint={items.length > 0 ? "Saved with the album when you create it." : undefined}
           onAdd={(added) => {
@@ -52,7 +53,7 @@ export default function NewAlbumPage() {
           onRemove={(index) => setItems((current) => current.filter((_, i) => i !== index))}
           onMove={move}
         />
-      }
+      )}
     />
   );
 }

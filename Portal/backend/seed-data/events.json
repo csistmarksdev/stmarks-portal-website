@@ -25,7 +25,17 @@
     },
     "featured": false,
     "createdAt": "2026-11-28T07:49:01.640Z",
-    "updatedAt": "2026-11-28T07:49:01.647Z"
+    "updatedAt": "2026-11-28T07:49:01.647Z",
+    "image": {
+      "url": "{{MEDIA}}/images/lent-2016-photo-1.jpg",
+      "alt": {
+        "en": "Lent 2016 - photo 1",
+        "ta": "தவக்காலம் 2016 - புகைப்படம் 1"
+      },
+      "width": 1611,
+      "height": 1224,
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAMABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABgME/8QAIBAAAgEEAwADAAAAAAAAAAAAAQIDAAQRIQUGEhMiQf/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAFhEBAQEAAAAAAAAAAAAAAAAAAAES/9oADAMBAAIRAxEAPwBe8pSNmA9EDQH6anx9091aJLLH8bNnVA27HyUqeXm1nOhitVp2PkpblEaYeWO/oKnmwn//2Q=="
+    }
   },
   {
     "slug": "maundy-thursday-2018",
@@ -53,7 +63,17 @@
     },
     "featured": false,
     "createdAt": "2026-11-28T07:49:01.656Z",
-    "updatedAt": "2026-11-28T07:49:01.663Z"
+    "updatedAt": "2026-11-28T07:49:01.663Z",
+    "image": {
+      "url": "{{MEDIA}}/images/csi-st-marks-church-2023-photo-1.jpg",
+      "alt": {
+        "en": "CSI St. Mark's Church, 2023 - photo 1",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், 2023 - புகைப்படம் 1"
+      },
+      "width": 1024,
+      "height": 768,
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAMABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAMEBf/EAB8QAAICAgIDAQAAAAAAAAAAAAECBBEAAxJRE3HRYf/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAFhEAAwAAAAAAAAAAAAAAAAAAAAES/9oADAMBAAIRAxEAPwCiZvirLXUdgQKoZmAvl+YQ5kUS/GdisrmlLCqPvrM7bHBYgu1eh8xLa+BpSavofMFMpKP/2Q=="
+    }
   },
   {
     "slug": "good-friday-2018",
@@ -81,7 +101,17 @@
     },
     "featured": false,
     "createdAt": "2026-11-28T07:49:01.673Z",
-    "updatedAt": "2026-11-28T07:49:01.679Z"
+    "updatedAt": "2026-11-28T07:49:01.679Z",
+    "image": {
+      "url": "{{MEDIA}}/images/lent-2016-photo-2.jpg",
+      "alt": {
+        "en": "Lent 2016 - photo 2",
+        "ta": "தவக்காலம் 2016 - புகைப்படம் 2"
+      },
+      "width": 1967,
+      "height": 1475,
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAMABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAwQFB//EACMQAAIBBAIABwAAAAAAAAAAAAECAwAEERIhMQUGEyJBUWH/xAAUAQEAAAAAAAAAAAAAAAAAAAAC/8QAFhEBAQEAAAAAAAAAAAAAAAAAABJR/9oADAMBAAIRAxEAPwCjZ+ZpZZHD26nEfqEJKG1GeuPmn08aWVVaOP3Mm2rsFwfo1m1rNJEtxo5XKdg4PYo0lxMIQwlk2JbJ3PPB/aM4b//Z"
+    }
   },
   {
     "slug": "easter-dawn-service-2018",
@@ -109,7 +139,17 @@
     },
     "featured": false,
     "createdAt": "2026-11-28T07:49:01.689Z",
-    "updatedAt": "2026-11-28T07:49:01.695Z"
+    "updatedAt": "2026-11-28T07:49:01.695Z",
+    "image": {
+      "url": "{{MEDIA}}/images/csi-st-marks-church-2023-photo-11.jpg",
+      "alt": {
+        "en": "CSI St. Mark's Church, 2023 - photo 11",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், 2023 - புகைப்படம் 11"
+      },
+      "width": 2560,
+      "height": 1323,
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAIABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAIE/8QAIBAAAQMEAgMAAAAAAAAAAAAAAgABAwQREjEFIUFRYf/EABQBAQAAAAAAAAAAAAAAAAAAAAL/xAAYEQACAwAAAAAAAAAAAAAAAAAAARExUf/aAAwDAQACEQMRAD8Aoz5GQBEwmeNtkw7s3nr2sNLXVceEhyS4HoRFr3f4iIvBKpP/2Q=="
+    }
   },
   {
     "slug": "easter-prayer-walk-2018",
@@ -137,7 +177,17 @@
     },
     "featured": false,
     "createdAt": "2026-11-28T07:49:01.707Z",
-    "updatedAt": "2026-11-28T07:49:01.720Z"
+    "updatedAt": "2026-11-28T07:49:01.720Z",
+    "image": {
+      "url": "{{MEDIA}}/images/palm-sunday-2019-photo-1.jpg",
+      "alt": {
+        "en": "Palm Sunday 2019 - photo 1",
+        "ta": "குருத்தோலை ஞாயிறு 2019 - புகைப்படம் 1"
+      },
+      "width": 1024,
+      "height": 768,
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAMABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAgEF/8QAIhABAAIBAgYDAAAAAAAAAAAAAQIDEQAEBRITITFhFEGh/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAYEQEBAAMAAAAAAAAAAAAAAAABAAIREv/aAAwDAQACEQMRAD8Ale52pZKHLyBhOmMsr3f3S+bsWWLlB8ko4x61kcLtnbuoRlN7qLn1nS4rdZVfXGubEQfB96owV1HRf//Z"
+    }
   },
   {
     "slug": "church-anniversary-2018",
@@ -165,7 +215,17 @@
     },
     "featured": false,
     "createdAt": "2026-11-28T07:49:01.735Z",
-    "updatedAt": "2026-11-28T07:49:01.744Z"
+    "updatedAt": "2026-11-28T07:49:01.744Z",
+    "image": {
+      "url": "{{MEDIA}}/images/csi-st-marks-church-2023-photo-10.jpg",
+      "alt": {
+        "en": "CSI St. Mark's Church, 2023 - photo 10",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், 2023 - புகைப்படம் 10"
+      },
+      "width": 816,
+      "height": 698,
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAOABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQMG/8QAIhAAAgEEAgEFAAAAAAAAAAAAAQMCAAQFERIxIRMyQXHw/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAL/xAAVEQEBAAAAAAAAAAAAAAAAAAAAAf/aAAwDAQACEQMRAD8ALsnTW6Eox2FkHzv9qtJhsqzIucJrXArA9vZoO6gqymfSSOS4hhkZnyOtaqSMgwwncJhBUknoEnlsjv6+KmD/2Q=="
+    }
   },
   {
     "slug": "vacation-bible-school-2018",
@@ -194,7 +254,17 @@
     "fellowshipSlug": "sunday-school",
     "featured": false,
     "createdAt": "2026-11-28T07:49:01.759Z",
-    "updatedAt": "2026-11-28T07:49:01.765Z"
+    "updatedAt": "2026-11-28T07:49:01.765Z",
+    "image": {
+      "url": "{{MEDIA}}/images/vacation-bible-school-2015-photo-1.jpg",
+      "alt": {
+        "en": "Vacation Bible School 2015 - photo 1",
+        "ta": "விடுமுறை வேதாகமப் பள்ளி 2015 - புகைப்படம் 1"
+      },
+      "width": 816,
+      "height": 612,
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAMABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAIF/8QAIxAAAgEDAwQDAAAAAAAAAAAAAQMCAAQREiEiBQYTUTJBgf/EABQBAQAAAAAAAAAAAAAAAAAAAAP/xAAYEQACAwAAAAAAAAAAAAAAAAAAARESQf/aAAwDAQACEQMRAD8Ah/UWxXK544JMVgnaQzsf2iW3dLLcxk1cGEuJMc/GOBgD1WIlzXp8c5nQvlED2TR7gY0n7OSaOqFyT//Z"
+    }
   },
   {
     "slug": "mission-festival-2018",
@@ -222,7 +292,17 @@
     },
     "featured": false,
     "createdAt": "2026-11-28T07:49:01.776Z",
-    "updatedAt": "2026-11-28T07:49:01.782Z"
+    "updatedAt": "2026-11-28T07:49:01.782Z",
+    "image": {
+      "url": "{{MEDIA}}/images/church-life-in-2013-photo-43.jpg",
+      "alt": {
+        "en": "Church life in 2013 - photo 43",
+        "ta": "2013-இல் ஆலய வாழ்வு - புகைப்படம் 43"
+      },
+      "width": 968,
+      "height": 648,
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAALABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAMEBv/EACMQAAEDAwMFAQAAAAAAAAAAAAECAxEABBIFE1EhIjFBYbL/xAAVAQEBAAAAAAAAAAAAAAAAAAABAv/EABgRAAIDAAAAAAAAAAAAAAAAAAABAiEx/9oADAMBAAIRAxEAPwC69v0P2xdsrhspViRCZjmQeazrTgXqm6ch5ASfXSjTiU6Y7iYhY/VPV3pbeUBuZEZR8NTO0K0//9k="
+    }
   },
   {
     "slug": "harvest-festival-2018",
@@ -250,6 +330,16 @@
     },
     "featured": false,
     "createdAt": "2026-11-28T07:49:01.792Z",
-    "updatedAt": "2026-11-28T07:49:01.798Z"
+    "updatedAt": "2026-11-28T07:49:01.798Z",
+    "image": {
+      "url": "{{MEDIA}}/images/harvest-festival-2014-photo-1.jpg",
+      "alt": {
+        "en": "Harvest Festival 2014 - photo 1",
+        "ta": "அறுப்பின் பண்டிகை 2014 - புகைப்படம் 1"
+      },
+      "width": 2576,
+      "height": 1932,
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAMABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAwQG/8QAIhAAAgEDBAIDAAAAAAAAAAAAAQIDAAQFERMhYSIxQXHR/8QAFAEBAAAAAAAAAAAAAAAAAAAAAv/EABcRAQADAAAAAAAAAAAAAAAAAAABAhL/2gAMAwEAAhEDEQA/AFx+RmsrLcmdXSRV5ReqVMpaW0DxmbwlYyc86da/Hr1We33FgkROqBF4P0fwVO8Svi0nOokIYkjo0dHFX//Z"
+    }
   }
 ]

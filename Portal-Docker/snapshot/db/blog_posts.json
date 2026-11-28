@@ -1,44 +1,101 @@
 [
   {
     "_id": {
-      "$oid": "6a624d77e3588b623bca2af9"
+      "$oid": "6b0ab4d186abe1d5635797b9"
     },
-    "slug": "postman-test-post",
-    "status": "draft",
+    "slug": "from-a-thatched-shed-to-a-new-church",
+    "seo": {
+      "title": {
+        "en": "How St. Mark's began | CSI St. Mark’s, Madipakkam",
+        "ta": "ஓலைக் கொட்டகையிலிருந்து புதிய ஆலயம் | தூய மாற்கு ஆலயம்"
+      },
+      "description": {
+        "en": "The story of CSI St. Mark's Church, Madipakkam: six families in a thatched shed in 1993, the first church in 1997, and the new church on stilts.",
+        "ta": "மடிப்பாக்கம் தூய மாற்கு ஆலயத்தின் கதை: 1993-இல் ஓலைக் கொட்டகையில் ஆறு குடும்பங்கள், 1997-இல் முதல் ஆலயம், புதிய ஆலயம்."
+      },
+      "keywords": [
+        "church history",
+        "st. mark’s church history",
+        "new church building",
+        "ஆலய வரலாறு",
+        "புதிய ஆலயம்",
+        "csi st. mark’s church madipakkam",
+        "church in madipakkam",
+        "csi church chennai",
+        "church of south india",
+        "csi diocese of madras",
+        "தூய மாற்கு ஆலயம் மடிப்பாக்கம்"
+      ]
+    },
+    "status": "published",
     "title": {
-      "en": "Postman Test Post",
-      "ta": "போஸ்ட்மேன் சோதனை பதிவு"
+      "en": "From a thatched shed to a new church",
+      "ta": "ஓலைக் கொட்டகையிலிருந்து புதிய ஆலயம் வரை"
     },
     "excerpt": {
-      "en": "A short excerpt.",
-      "ta": "சுருக்கமான பகுதி."
+      "en": "How six families meeting in a thatched shed on a Madipakkam terrace became the church of St. Mark's - the story from 1993 to the new building.",
+      "ta": "மடிப்பாக்கத்தில் ஒரு மொட்டை மாடி ஓலைக் கொட்டகையில் கூடிய ஆறு குடும்பங்கள் தூய மாற்கு ஆலயமாக வளர்ந்த கதை - 1993 முதல் புதிய கட்டடம் வரை."
     },
     "body": [
       {
-        "en": "Body paragraph one.",
-        "ta": "உடல் பத்தி ஒன்று."
+        "en": "St. Mark's began in early 1993 with six families. The church at Moovarasampet was then working towards pastorate status, and the Rt. Rev. Dr. M. Azariah, Bishop in Madras, advised it to start new congregations nearby, in Madipakkam and Keelkattalai. Six families in Madipakkam came forward and put up a thatched shed on the terrace of Mr. Paulkanthan's house.",
+        "ta": "1993-இன் தொடக்கத்தில் ஆறு குடும்பங்களுடன் தூய மாற்கு ஆலயம் தொடங்கியது. அப்போது மூவரசம்பேட்டை ஆலயம் சேகரத் தகுதி பெற முயன்று வந்தது; அருகிலுள்ள மடிப்பாக்கத்திலும் கீழ்க்கட்டளையிலும் புதிய சபைகளைத் தொடங்குமாறு சென்னைப் பேராயர் பேரருள்திரு. முனைவர் எம். அசரியா அவர்கள் ஆலோசனை வழங்கினார். மடிப்பாக்கத்தைச் சேர்ந்த ஆறு குடும்பங்கள் முன்வந்து, திரு. பால்காந்தன் அவர்களின் வீட்டு மொட்டை மாடியில் ஓலைக் கொட்டகை அமைத்தனர்."
+      },
+      {
+        "en": "The first service held there, on 25 April 1993, was a Holy Communion. It was St. Mark's Day, and the congregation took his name.",
+        "ta": "அங்கு 1993 ஏப்ரல் 25 அன்று நடைபெற்ற முதல் ஆராதனை திருவிருந்து ஆராதனை. அன்று தூய மாற்கு திருநாள்; அதனால் சபைக்கு அவருடைய பெயர் சூட்டப்பட்டது."
+      },
+      {
+        "en": "As the congregation grew, five and a half grounds of land were bought at the present site on 9 April 1995. A semi-permanent church with a thatched roof followed, dedicated on 8 February 1997 by Bishop Azariah; the thatch was later replaced with a stronger asbestos roof.",
+        "ta": "சபை பெருகியதால் 1995 ஏப்ரல் 9 அன்று தற்போதைய இடத்தில் ஐந்தரை கிரவுண்ட் நிலம் வாங்கப்பட்டது. அதைத் தொடர்ந்து ஓலைக் கூரையுடன் கூடிய ஓர் அரை நிரந்தர ஆலயம் கட்டப்பட்டு, 1997 பிப்ரவரி 8 அன்று பேராயர் அசரியா அவர்களால் பிரதிஷ்டை செய்யப்பட்டது; பின்னர் ஓலைக் கூரைக்குப் பதிலாக உறுதியான ஆஸ்பெஸ்டாஸ் கூரை அமைக்கப்பட்டது."
+      },
+      {
+        "en": "The first Confirmation Service in the church was held on 19 September 2006 by the Rt. Rev. Dr. V. Devasahayam, when sixteen members were confirmed. Another one and a half grounds of adjoining land were bought on 25 January 2007, and through the efforts of Rev. D. Mohan Raj, then Presbyter-in-charge, St. Mark's became a Unit from 1 April 2007.",
+        "ta": "2006 செப்டம்பர் 19 அன்று பேரருள்திரு. முனைவர் வி. தேவசகாயம் அவர்களால் ஆலயத்தின் முதல் திடப்படுத்தல் ஆராதனை நடைபெற்று, பதினாறு உறுப்பினர்கள் திடப்படுத்தப்பட்டனர். 2007 ஜனவரி 25 அன்று அருகிலுள்ள ஒன்றரை கிரவுண்ட் நிலம் கூடுதலாக வாங்கப்பட்டது; அப்போதைய பொறுப்பு போதகர் அருள்திரு. டி. மோகன் ராஜ் அவர்களின் முயற்சியால் 2007 ஏப்ரல் 1 முதல் தூய மாற்கு ஆலயம் யூனிட் தகுதி பெற்றது."
+      },
+      {
+        "en": "In time the small church could no longer hold the congregation, and a new church was planned on stilts, with covered parking underneath. The gallery holds the photographs of its building, stage by stage - from the first breaking of the ground to the concrete of the stilt floor and the frame rising above it. The main door of the new church was dedicated on 23 October 2016.",
+        "ta": "காலப்போக்கில் அந்தச் சிறிய ஆலயம் சபை முழுவதையும் கொள்ள முடியாமல் போனது; அதனால் தரைத்தளத்தில் வாகன நிறுத்துமிடத்துடன் தூண்களின் மேல் புதிய ஆலயம் கட்டத் திட்டமிடப்பட்டது. முதல் மண்வெட்டு முதல் தூண் தளத்தின் கான்கிரீட், அதன் மேல் எழுந்த கட்டமைப்பு வரை - அதன் கட்டுமானப் புகைப்படங்கள் நிலை நிலையாகப் படங்கள் பகுதியில் உள்ளன. புதிய ஆலயத்தின் பிரதான வாசல் 2016 அக்டோபர் 23 அன்று அர்ப்பணிக்கப்பட்டது."
+      },
+      {
+        "en": "From six families in a thatched shed, St. Mark's has grown to more than 190 families. In the words of the church's own history, the Lord has blessed it abundantly from its very beginning.",
+        "ta": "ஓலைக் கொட்டகையில் கூடிய ஆறு குடும்பங்களிலிருந்து, தூய மாற்கு ஆலயம் இன்று 190-க்கும் மேற்பட்ட குடும்பங்களாக வளர்ந்துள்ளது. ஆலயத்தின் வரலாறு சொல்வது போல, தொடக்கம் முதலே கர்த்தர் இச்சபையை நிறைவாக ஆசீர்வதித்து வருகிறார்."
       }
     ],
     "publishedAt": {
       "$date": {
-        "$numberLong": "1784505600000"
+        "$numberLong": "1795824000000"
       }
     },
     "author": {
-      "en": "Church Office",
-      "ta": "ஆலய அலுவலகம்"
+      "en": "CSI St. Mark's Church",
+      "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம்"
+    },
+    "coverImage": {
+      "url": "{{MEDIA}}/images/construction-of-the-new-church-photo-107.jpg",
+      "alt": {
+        "en": "From a thatched shed to a new church",
+        "ta": "ஓலைக் கொட்டகையிலிருந்து புதிய ஆலயம் வரை"
+      },
+      "width": {
+        "$numberInt": "968"
+      },
+      "height": {
+        "$numberInt": "648"
+      },
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAALABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABgME/8QAJBAAAgEDAwMFAAAAAAAAAAAAAQIDAAURBBMiEhUhMUFRsdH/xAAVAQEBAAAAAAAAAAAAAAAAAAABAv/EABYRAQEBAAAAAAAAAAAAAAAAAAECAP/aAAwDAQACEQMRAD8Akt+uWneF89cQBBRl4sM49fmkOguumuURKNtyKMtG5wR+iiMYHb1Puc1vtkax7cijkVIyfP3Uls4ZK3//2Q=="
     },
     "readingMinutes": {
       "$numberInt": "1"
     },
     "createdAt": {
       "$date": {
-        "$numberLong": "1784827255380"
+        "$numberLong": "1795863761966"
       }
     },
     "updatedAt": {
       "$date": {
-        "$numberLong": "1786214450700"
+        "$numberLong": "1795863762004"
       }
     },
     "__v": {
@@ -47,133 +104,96 @@
   },
   {
     "_id": {
-      "$oid": "6a66146f99d8cc5931504bbb"
+      "$oid": "6b0ab4d286abe1d5635797d0"
     },
-    "slug": "easter-sunrise-2026-reflection",
+    "slug": "confirmation-day-and-foundation-stone-2022",
+    "seo": {
+      "title": {
+        "en": "Confirmation Day 2022 | CSI St. Mark’s, Madipakkam",
+        "ta": "திடப்படுத்தல் தினம், அடிக்கல் 2022 | தூய மாற்கு ஆலயம்"
+      },
+      "description": {
+        "en": "On 25 April 2022, the 29th anniversary of CSI St. Mark's Church, Madipakkam, young members were confirmed and a foundation stone was laid.",
+        "ta": "2022 ஏப்ரல் 25, மடிப்பாக்கம் தூய மாற்கு ஆலயத்தின் 29-ஆம் ஆண்டு விழா: திடப்படுத்தலும் ஞாயிறு பள்ளிக் கட்டட அடிக்கல்லும்."
+      },
+      "keywords": [
+        "confirmation day",
+        "foundation stone",
+        "sunday school building",
+        "church anniversary",
+        "bishop j. george stephen",
+        "திடப்படுத்தல்",
+        "அடிக்கல்",
+        "csi st. mark’s church madipakkam",
+        "church in madipakkam",
+        "csi church chennai",
+        "church of south india",
+        "csi diocese of madras",
+        "தூய மாற்கு ஆலயம் மடிப்பாக்கம்"
+      ]
+    },
     "status": "published",
     "title": {
-      "en": "Before the light: notes from the Easter sunrise service",
-      "ta": "வெளிச்சத்திற்கு முன்: உயிர்த்தெழுதல் விடியற்கால ஆராதனையின் குறிப்புகள்"
+      "en": "Confirmation Day and a foundation stone: 25 April 2022",
+      "ta": "திடப்படுத்தல் தினமும் அடிக்கல்லும்: 25 ஏப்ரல் 2022"
     },
     "excerpt": {
-      "en": "We gathered in the churchyard while it was still dark, and watched the morning arrive together.",
-      "ta": "இருட்டாக இருக்கும்போதே ஆலய முற்றத்தில் கூடி, காலை வருவதை ஒன்றாகக் கண்டோம்."
+      "en": "On St. Mark's Day 2022, the church's 29th anniversary, young members were confirmed and the Bishop laid the foundation stone of the Sunday School building.",
+      "ta": "2022 தூய மாற்கு திருநாள் - ஆலயத்தின் 29-ஆம் ஆண்டு விழா - அன்று இளைஞர்கள் திடப்படுத்தப்பட்டனர்; ஞாயிறு பள்ளிக் கட்டடத்திற்குப் பேராயர் அடிக்கல் நாட்டினார்."
     },
     "body": [
       {
-        "en": "By half past five the churchyard was already full. Families came with folding chairs and flasks of coffee, children half asleep on shoulders, and we stood together in the dark waiting for a sunrise none of us could hurry.",
-        "ta": "ஐந்தரை மணிக்கே ஆலய முற்றம் நிரம்பியிருந்தது. குடும்பங்கள் மடக்கு நாற்காலிகளுடனும் காபி குடுவைகளுடனும் வந்தன, குழந்தைகள் தோள்களில் பாதி உறக்கத்தில் இருந்தனர், யாராலும் விரைவுபடுத்த முடியாத ஒரு சூரிய உதயத்திற்காக நாங்கள் இருட்டில் ஒன்றாக நின்றோம்."
+        "en": "25 April 2022 was St. Mark's Day and the 29th anniversary of the church, and it was a day to remember twice over.",
+        "ta": "2022 ஏப்ரல் 25 - தூய மாற்கு திருநாளும் ஆலயத்தின் 29-ஆம் ஆண்டு விழாவும் - இரண்டு காரணங்களுக்காக நினைவுகூரத்தக்க நாள்."
       },
       {
-        "en": "There is something in waiting together that a service indoors cannot quite reproduce. The first hymn began before anyone could read the words. By the third, the sky behind the cross had turned the colour of weak tea, and the reading from the gospel landed differently than it does at ten in the morning.",
-        "ta": "உள்ளே நடக்கும் ஆராதனையால் முழுமையாக மீட்டுருவாக்க முடியாத ஒன்று ஒன்றாகக் காத்திருப்பதில் உள்ளது. யாரும் வார்த்தைகளைப் படிக்க முடியாத நிலையிலேயே முதல் பாடல் தொடங்கியது. மூன்றாவது பாடலுக்குள், சிலுவைக்குப் பின்னால் வானம் இளம் தேநீரின் நிறமாக மாறியிருந்தது, சுவிசேஷ வாசகம் காலை பத்து மணிக்கு விழுவதைவிட வேறுவிதமாக விழுந்தது."
+        "en": "It was Confirmation Day for the young members of the congregation, who were confirmed and gathered afterwards with the clergy in the church for the photograph that marks the day.",
+        "ta": "சபையின் இளம் உறுப்பினர்களுக்கு அது திடப்படுத்தல் தினம்; திடப்படுத்தப்பட்ட பின் அவர்கள் ஆலயத்தில் குருமார்களுடன் சேர்ந்து அந்நாளின் நினைவுப் புகைப்படத்திற்காகக் கூடினர்."
       },
       {
-        "en": "Afterwards there was breakfast in the parish hall - idli, sambar, and more conversation than the tables could hold. Several people said the same thing on the way out: that they had not expected to be moved, and were.",
-        "ta": "பின்னர் சபை மண்டபத்தில் காலை உணவு - இட்லி, சாம்பார், மேசைகள் தாங்க முடியாத அளவு உரையாடல். வெளியே செல்லும் வழியில் பலரும் ஒரே விஷயத்தைச் சொன்னார்கள்: தாங்கள் நெகிழ்வார்கள் என எதிர்பார்க்கவில்லை, ஆனால் நெகிழ்ந்தார்கள்."
+        "en": "On the same day the Rt. Rev. Dr. J. George Stephen, Bishop in Madras, laid the foundation stone of the Sunday School building. The stone records Rev. M. John Christopher, Presbyter and Chairman of the Advisory Committee, with Mr. Prakash P. N., Secretary, and Mr. Delphin P. Stanley, Treasurer, together with the members of the Advisory Committee and the congregation.",
+        "ta": "அதே நாளில் சென்னைப் பேராயர் பேரருள்திரு. முனைவர் ஜெ. ஜார்ஜ் ஸ்டீபன் அவர்கள் ஞாயிறு பள்ளிக் கட்டடத்திற்கு அடிக்கல் நாட்டினார். அந்த அடிக்கல்லில் ஆயரும் ஆலோசனைக் குழுத் தலைவருமான அருள்திரு. எம். ஜான் கிறிஸ்டோபர், செயலர் திரு. பிரகாஷ் பி. என்., பொருளர் திரு. டெல்பின் பி. ஸ்டான்லி, ஆலோசனைக் குழு உறுப்பினர்கள், திருச்சபை மக்கள் ஆகியோர் நினைவுகூரப்பட்டுள்ளனர்."
+      },
+      {
+        "en": "The Sunday School teaches more than fifty children every Sunday, and the building gives that work a home of its own.",
+        "ta": "ஒவ்வொரு ஞாயிறும் ஐம்பதுக்கும் மேற்பட்ட குழந்தைகளுக்கு ஞாயிறு பள்ளி கற்பிக்கிறது; அந்தப் பணிக்கு இந்தக் கட்டடம் தனக்கென ஓர் இல்லத்தைத் தருகிறது."
       }
     ],
     "publishedAt": {
       "$date": {
-        "$numberLong": "1775520000000"
+        "$numberLong": "1650844800000"
       }
     },
     "author": {
-      "en": "Rev. John Samuel",
-      "ta": "பணி. ஜான் சாமுவேல்"
+      "en": "CSI St. Mark's Church",
+      "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம்"
     },
     "coverImage": {
-      "url": "{{MEDIA}}/images/sunrise-over-the-church.jpg",
+      "url": "{{MEDIA}}/images/csi-st-marks-church-2023-photo-3.jpg",
       "alt": {
-        "en": "Sunrise behind the church cross",
-        "ta": "ஆலயச் சிலுவைக்குப் பின்னால் சூரிய உதயம்"
+        "en": "Confirmation Day and a foundation stone: 25 April 2022",
+        "ta": "திடப்படுத்தல் தினமும் அடிக்கல்லும்: 25 ஏப்ரல் 2022"
       },
       "width": {
-        "$numberInt": "1920"
+        "$numberInt": "1800"
       },
       "height": {
-        "$numberInt": "1080"
+        "$numberInt": "1200"
       },
-      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAJABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAwQFBv/EACgQAAECBAENAAAAAAAAAAAAAAECAwAEBhESBRMhIjE1NkFRc4Oxsv/EABUBAQEAAAAAAAAAAAAAAAAAAAAC/8QAFREBAQAAAAAAAAAAAAAAAAAAAQD/2gAMAwEAAhEDEQA/AHJeoEuJ1WiRbYFi508usEcqNEo7mHGXCpBwFeIWJjFyO9JTuj3FrKfEPkHzEiy//9k="
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAALABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAQIDBf/EACEQAAICAQQCAwAAAAAAAAAAAAECAxEEABIhMRNBFXGR/8QAFAEBAAAAAAAAAAAAAAAAAAAAAf/EABYRAQEBAAAAAAAAAAAAAAAAAAAhEf/aAAwDAQACEQMRAD8A10hyPChmKIxAJIHquvvRkiyVxHaLZIyrZockj0Pw6WSFPkfJR3Mlk7jyQONWwkAyJSLsCuz1emmY/9k="
     },
-    "eventSlug": "easter-sunrise-service-2026",
-    "readingMinutes": {
-      "$numberInt": "1"
-    },
-    "createdAt": {
-      "$date": {
-        "$numberLong": "1785074799357"
-      }
-    },
-    "updatedAt": {
-      "$date": {
-        "$numberLong": "1785074799413"
-      }
-    },
-    "__v": {
-      "$numberInt": "0"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6a66146f99d8cc5931504bcb"
-    },
-    "slug": "sunday-school-annual-day-report",
-    "status": "published",
-    "title": {
-      "en": "Ninety children, one stage, and a great deal of glitter",
-      "ta": "தொண்ணூறு குழந்தைகள், ஒரு மேடை, ஏராளமான மின்னல் தூள்"
-    },
-    "excerpt": {
-      "en": "A report on the Sunday School annual day, written by one of the teachers.",
-      "ta": "ஞாயிறு பள்ளி ஆண்டு விழா குறித்து ஓர் ஆசிரியர் எழுதிய அறிக்கை."
-    },
-    "body": [
-      {
-        "en": "Rehearsals began six weeks out, which sounds like ample time until you have tried to teach a four-year-old shepherd where to stand. The costumes were sewn by a rotating committee of mothers and grandmothers, and the sets were painted on the parish hall floor over three Saturdays.",
-        "ta": "ஒத்திகைகள் ஆறு வாரங்களுக்கு முன்பே தொடங்கின, நான்கு வயது மேய்ப்பனுக்கு எங்கே நிற்பது என்று கற்பிக்க முயலும் வரை அது போதுமான நேரம் போலத் தோன்றும். ஆடைகளை தாய்மார்களும் பாட்டிமார்களும் மாறி மாறி தைத்தனர், அரங்க அமைப்புகள் மூன்று சனிக்கிழமைகளில் சபை மண்டப தரையில் வரையப்பட்டன."
-      },
-      {
-        "en": "On the day itself, every child had a line, whether or not the line was audible. Prizes were given for attendance, memory verses and craft, and no child left without something in hand - which was, we think, the point.",
-        "ta": "அந்த நாளில், ஒவ்வொரு குழந்தைக்கும் ஒரு வசனம் இருந்தது, அது கேட்டதோ இல்லையோ. வருகை, மனனப் பாடல்கள், கைவினைக்குப் பரிசுகள் வழங்கப்பட்டன, எந்தக் குழந்தையும் கையில் ஏதாவது இல்லாமல் செல்லவில்லை - அதுவே நோக்கம் என்று நினைக்கிறோம்."
-      }
-    ],
-    "publishedAt": {
-      "$date": {
-        "$numberLong": "1773792000000"
-      }
-    },
-    "author": {
-      "en": "Mrs. Grace Mary",
-      "ta": "திருமதி. கிரேஸ் மேரி"
-    },
-    "coverImage": {
-      "url": "{{MEDIA}}/images/sunday-school-annual-day.jpg",
-      "alt": {
-        "en": "Children performing on stage",
-        "ta": "மேடையில் நிகழ்ச்சி நடத்தும் குழந்தைகள்"
-      },
-      "width": {
-        "$numberInt": "1920"
-      },
-      "height": {
-        "$numberInt": "1080"
-      },
-      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAJABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAgQFBv/EAB8QAAEEAgMBAQAAAAAAAAAAAAECAwQRABIFMnExUf/EABUBAQEAAAAAAAAAAAAAAAAAAAAB/8QAFhEBAQEAAAAAAAAAAAAAAAAAABES/9oADAMBAAIRAxEAPwClF5uMljd11tDutqaSsGiPzCHNNGEuU6VIZUNhabNfKrM1O6uejGJXRXgxpI//2Q=="
-    },
-    "eventSlug": "sunday-school-annual-day-2026",
     "fellowshipSlug": "sunday-school",
     "readingMinutes": {
       "$numberInt": "1"
     },
     "createdAt": {
       "$date": {
-        "$numberLong": "1785074799434"
+        "$numberLong": "1795863762114"
       }
     },
     "updatedAt": {
       "$date": {
-        "$numberLong": "1785074799497"
+        "$numberLong": "1795863762149"
       }
     },
     "__v": {
@@ -182,63 +202,101 @@
   },
   {
     "_id": {
-      "$oid": "6a66146f99d8cc5931504be0"
+      "$oid": "6b0ab4d286abe1d5635797e7"
     },
-    "slug": "why-we-sing-in-two-languages",
+    "slug": "vacation-bible-school-every-may",
+    "seo": {
+      "title": {
+        "en": "Vacation Bible School | CSI St. Mark’s, Madipakkam",
+        "ta": "விடுமுறை வேதாகமப் பள்ளி | தூய மாற்கு ஆலயம்"
+      },
+      "description": {
+        "en": "Each May CSI St. Mark's Church, Madipakkam runs a Vacation Bible School for the children of the area - songs, stories, skits and a Bible exhibition.",
+        "ta": "ஒவ்வொரு மே மாதமும் மடிப்பாக்கம் தூய மாற்கு ஆலயம் குழந்தைகளுக்காக நடத்தும் விடுமுறை வேதாகமப் பள்ளி."
+      },
+      "keywords": [
+        "vacation bible school",
+        "vbs",
+        "vbs madipakkam",
+        "sunday school",
+        "children’s ministry",
+        "விடுமுறை வேதாகமப் பள்ளி",
+        "ஞாயிறு பள்ளி",
+        "csi st. mark’s church madipakkam",
+        "church in madipakkam",
+        "csi church chennai",
+        "church of south india",
+        "csi diocese of madras",
+        "தூய மாற்கு ஆலயம் மடிப்பாக்கம்"
+      ]
+    },
     "status": "published",
     "title": {
-      "en": "Why we sing in two languages",
-      "ta": "நாம் ஏன் இரு மொழிகளில் பாடுகிறோம்"
+      "en": "Vacation Bible School, every May",
+      "ta": "ஒவ்வொரு மே மாதமும் விடுமுறை வேதாகமப் பள்ளி"
     },
     "excerpt": {
-      "en": "On Tamil and English in our worship, and what is gained by keeping both.",
-      "ta": "நம் ஆராதனையில் தமிழும் ஆங்கிலமும், இரண்டையும் வைத்திருப்பதால் கிடைப்பது என்ன."
+      "en": "Each May the church opens a Vacation Bible School to the children of Madipakkam - children of every faith take part.",
+      "ta": "ஒவ்வொரு மே மாதமும் மடிப்பாக்கக் குழந்தைகளுக்காக ஆலயம் விடுமுறை வேதாகமப் பள்ளியை நடத்துகிறது - எல்லா மதத்தையும் சேர்ந்த குழந்தைகள் பங்கேற்கின்றனர்."
     },
     "body": [
       {
-        "en": "A congregation that worships in two languages is doing something more difficult than it appears. It is choosing, week after week, not to let convenience decide who feels at home.",
-        "ta": "இரு மொழிகளில் ஆராதிக்கும் ஒரு சபை தோற்றத்தைவிட கடினமான ஒன்றைச் செய்கிறது. வசதி என்பது யார் வீட்டில் இருப்பதாக உணர்கிறார்கள் என்பதைத் தீர்மானிக்க விடாமல், வாரம் வாரம் தேர்ந்தெடுக்கிறது."
+        "en": "Every year in May, St. Mark's runs a Vacation Bible School as an outreach to the children in and around Madipakkam. Children of all religions take part, and learn the truths of the living God through it.",
+        "ta": "ஒவ்வொரு ஆண்டும் மே மாதத்தில் மடிப்பாக்கத்திலும் சுற்றுவட்டாரத்திலும் உள்ள குழந்தைகளுக்கான ஊழியமாகத் தூய மாற்கு ஆலயம் விடுமுறை வேதாகமப் பள்ளியை நடத்துகிறது. எல்லா மதத்தையும் சேர்ந்த குழந்தைகள் இதில் பங்கேற்று, ஜீவனுள்ள தேவனின் சத்தியங்களைக் கற்றுக்கொள்கின்றனர்."
       },
       {
-        "en": "Our grandparents' hymns carry a grammar of faith that does not always survive translation. Our children's English carries a directness that Tamil sometimes softens. Keeping both means nobody is asked to leave part of themselves at the door.",
-        "ta": "நம் தாத்தா பாட்டிகளின் பாடல்கள் மொழிபெயர்ப்பில் எப்போதும் தப்பிப்பிழைக்காத ஒரு விசுவாச இலக்கணத்தைச் சுமக்கின்றன. நம் குழந்தைகளின் ஆங்கிலம் தமிழ் சில நேரங்களில் மென்மையாக்கும் ஒரு நேரடித்தன்மையைச் சுமக்கிறது. இரண்டையும் வைத்திருப்பது என்பது தன்னில் ஒரு பகுதியை வாசலில் விட்டுவிடும்படி யாரும் கேட்கப்படுவதில்லை என்பதாகும்."
+        "en": "In 2013 it ran from 1 to 11 May, and the children staged a Bible exhibition of scenes and models alongside their songs and dances.",
+        "ta": "2013-இல் மே 1 முதல் 11 வரை நடைபெற்றது; பாடல்கள், நடனங்களுடன் குழந்தைகள் வேதாகமக் காட்சிகளும் மாதிரிகளும் கொண்ட ஒரு வேதாகமக் கண்காட்சியையும் அமைத்தனர்."
+      },
+      {
+        "en": "In 2014 the theme was “Seek peace and pursue it”. The final day, 10 May, brought songs, dances, skits and memory verses from every class, from the beginners to the seniors, and prizes for the best.",
+        "ta": "2014-இன் கருப்பொருள் “சமாதானத்தைத் தேடி, அதைத் தொடர்ந்துகொள்”. இறுதி நாளான மே 10 அன்று தொடக்க நிலை முதல் மூத்தோர் வரை ஒவ்வொரு வகுப்பும் பாடல்கள், நடனங்கள், நாடகங்கள், மனப்பாட வசனங்களை வழங்கின; சிறந்தவர்களுக்குப் பரிசுகள் வழங்கப்பட்டன."
+      },
+      {
+        "en": "In 2018 the school met each morning from 3 to 12 May.",
+        "ta": "2018-இல் மே 3 முதல் 12 வரை ஒவ்வொரு காலையும் வேதாகமப் பள்ளி நடைபெற்றது."
+      },
+      {
+        "en": "It is led by the teachers of the Sunday School, which teaches more than fifty children every Sunday through stories, choruses and action songs, memory verses, quizzes and games.",
+        "ta": "இதை ஞாயிறு பள்ளி ஆசிரியர்கள் வழிநடத்துகின்றனர்; ஞாயிறு பள்ளி ஒவ்வொரு ஞாயிறும் ஐம்பதுக்கும் மேற்பட்ட குழந்தைகளுக்குக் கதைகள், பாடல்கள், அபிநயப் பாடல்கள், மனப்பாட வசனங்கள், வினாடி வினாக்கள், விளையாட்டுகள் மூலம் கற்பிக்கிறது."
       }
     ],
     "publishedAt": {
       "$date": {
-        "$numberLong": "1770768000000"
+        "$numberLong": "1526083200000"
       }
     },
     "author": {
-      "en": "Mr. Samuel Raja",
-      "ta": "திரு. சாமுவேல் ராஜா"
+      "en": "CSI St. Mark's Church",
+      "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம்"
     },
     "coverImage": {
-      "url": "{{MEDIA}}/images/the-choir-during-a-service.jpg",
+      "url": "{{MEDIA}}/images/vacation-bible-school-2013-photo-20.jpg",
       "alt": {
-        "en": "The choir during a service",
-        "ta": "ஆராதனையின்போது கீர்த்தனைக் குழு"
+        "en": "Vacation Bible School, every May",
+        "ta": "ஒவ்வொரு மே மாதமும் விடுமுறை வேதாகமப் பள்ளி"
       },
       "width": {
-        "$numberInt": "1920"
+        "$numberInt": "3872"
       },
       "height": {
-        "$numberInt": "1080"
+        "$numberInt": "2592"
       },
-      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAJABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAQMEBf/EACUQAAIABAMJAAAAAAAAAAAAAAECAAMEEQUSIRMUMTM0cXKxwf/EABUBAQEAAAAAAAAAAAAAAAAAAAAB/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8Aza9NnUTXFsrsxQKR8ijAHXfWz6MykAHja2sIqeofufZgSefK8og//9k="
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAALABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAwT/xAAfEAACAQQCAwAAAAAAAAAAAAABAgMABBESITEFE2H/xAAUAQEAAAAAAAAAAAAAAAAAAAAD/8QAGREAAgMBAAAAAAAAAAAAAAAAAREAAhIx/9oADAMBAAIRAxEAPwAiLaJY4vRlkQElWI2zR319Yy+OaBIysmp1cE9nPfNXQ2sL4Z4wzccnupbu1g1yIYwfiijGiW4ioK8n/9k="
     },
-    "fellowshipSlug": "choir",
+    "eventSlug": "vacation-bible-school-2018",
+    "fellowshipSlug": "sunday-school",
     "readingMinutes": {
       "$numberInt": "1"
     },
     "createdAt": {
       "$date": {
-        "$numberLong": "1785074799547"
+        "$numberLong": "1795863762271"
       }
     },
     "updatedAt": {
       "$date": {
-        "$numberLong": "1785074799562"
+        "$numberLong": "1795863762310"
       }
     },
     "__v": {
@@ -247,63 +305,90 @@
   },
   {
     "_id": {
-      "$oid": "6a66146f99d8cc5931504bea"
+      "$oid": "6b0ab4d286abe1d5635797fe"
     },
-    "slug": "youth-fellowship-retreat-notes",
+    "slug": "harvest-festival-thanksgiving",
+    "seo": {
+      "title": {
+        "en": "The Harvest Festival | CSI St. Mark’s, Madipakkam",
+        "ta": "அறுப்பின் பண்டிகை | தூய மாற்கு ஆலயம்"
+      },
+      "description": {
+        "en": "The Harvest Festival at CSI St. Mark's Church, Madipakkam: thanksgiving worship, the fellowships' stalls, food and the auction.",
+        "ta": "மடிப்பாக்கம் தூய மாற்கு ஆலயத்தின் அறுப்பின் பண்டிகை: ஸ்தோத்திர ஆராதனை, ஐக்கியங்களின் கடைகள், உணவு, ஏலம்."
+      },
+      "keywords": [
+        "harvest festival",
+        "harvest thanksgiving",
+        "church auction",
+        "அறுப்பின் பண்டிகை",
+        "ஸ்தோத்திரப் பண்டிகை",
+        "csi st. mark’s church madipakkam",
+        "church in madipakkam",
+        "csi church chennai",
+        "church of south india",
+        "csi diocese of madras",
+        "தூய மாற்கு ஆலயம் மடிப்பாக்கம்"
+      ]
+    },
     "status": "published",
     "title": {
-      "en": "A weekend away: notes from the youth retreat",
-      "ta": "ஒரு வார இறுதி விலகல்: இளைஞர் விலகல் முகாமின் குறிப்புகள்"
+      "en": "The Harvest Festival",
+      "ta": "அறுப்பின் பண்டிகை"
     },
     "excerpt": {
-      "en": "Forty young people, two days in the hills, and the conversations that only happen away from the noise.",
-      "ta": "நாற்பது இளைஞர்கள், மலைகளில் இரண்டு நாட்கள், இரைச்சலில் இருந்து விலகும்போது மட்டுமே நிகழும் உரையாடல்கள்."
+      "en": "The congregation's thanksgiving for the year's blessings - and a day every fellowship of the church works on together.",
+      "ta": "ஆண்டின் ஆசீர்வாதங்களுக்கான சபையின் ஸ்தோத்திரப் பண்டிகை - ஆலயத்தின் ஒவ்வொரு ஐக்கியமும் இணைந்து உழைக்கும் நாள்."
     },
     "body": [
       {
-        "en": "We left early on Saturday with a bus full of guitars, sleeping bags and more snacks than any of us could reasonably eat. By the time we reached the retreat centre the city had fallen away, and with it a little of the hurry we carry without noticing.",
-        "ta": "சனிக்கிழமை அதிகாலையில், கிடார்கள், தூங்கும் பைகள், நம் அனைவராலும் நியாயமாக சாப்பிட முடியாத அளவு சிற்றுண்டிகளுடன் நிறைந்த பேருந்தில் புறப்பட்டோம். முகாம் மையத்தை அடையும் நேரத்தில் நகரம் விலகியிருந்தது, அதனுடன் நாம் கவனிக்காமல் சுமக்கும் அவசரமும் சிறிது விலகியது."
+        "en": "The Harvest Festival is the congregation's thanksgiving for the year's blessings, and one of the days the whole church works on together.",
+        "ta": "அறுப்பின் பண்டிகை, ஆண்டின் ஆசீர்வாதங்களுக்காகச் சபை செலுத்தும் ஸ்தோத்திரம்; முழுத் திருச்சபையும் இணைந்து உழைக்கும் நாட்களில் இதுவும் ஒன்று."
       },
       {
-        "en": "The sessions were good, but it was the unscheduled hours that stayed with people - late conversations by the fire, a morning walk, the slow discovery that faith is easier to talk about when you are not in a hurry. We came back tired and, in the way that matters, rested.",
-        "ta": "அமர்வுகள் நன்றாக இருந்தன, ஆனால் நேரம் ஒதுக்கப்படாத மணிநேரங்களே மக்களுடன் தங்கின - நெருப்பருகே இரவு உரையாடல்கள், ஒரு காலை நடை, அவசரத்தில் இல்லாதபோது விசுவாசத்தைப் பற்றிப் பேசுவது எளிது என்ற மெதுவான கண்டுபிடிப்பு. நாங்கள் சோர்வுடன், ஆனால் முக்கியமான விதத்தில் ஓய்வுடன் திரும்பினோம்."
+        "en": "The Men's Fellowship takes on the fund-raising and the arrangements for food, as it does for the Church Anniversary and the Christmas get-together. The Women's Fellowship sets up the breakfast, snack and juice stalls and helps with the auction sales, and the Youth Fellowship runs stalls of its own - games and things to eat - to raise funds for the missions of the Diocese.",
+        "ta": "ஆலய ஆண்டு விழா, கிறிஸ்துமஸ் ஒன்றுகூடல் போலவே இதற்கும் நிதி திரட்டலையும் உணவு ஏற்பாடுகளையும் ஆண்கள் ஐக்கியம் பொறுப்பேற்கிறது. பெண்கள் ஐக்கியம் காலை உணவு, சிற்றுண்டி, பழச்சாறு கடைகளை அமைத்து ஏல விற்பனைக்கு உதவுகிறது; பேராயத்தின் மிஷன் பணிகளுக்கு நிதி திரட்ட வாலிபர் ஐக்கியம் விளையாட்டுகள், தின்பண்டங்கள் கொண்ட தனிக் கடைகளை நடத்துகிறது."
+      },
+      {
+        "en": "In 2018 the festival was held on 9 September, from 8 AM to 1 PM. Photographs of the 2014 festival, with the presentations in the church, are in the gallery.",
+        "ta": "2018-இல் இப்பண்டிகை செப்டம்பர் 9 அன்று காலை 8 மணி முதல் மதியம் 1 மணி வரை நடைபெற்றது. 2014 பண்டிகையின் புகைப்படங்கள், ஆலயத்தில் நடைபெற்ற வழங்கல்களுடன், படங்கள் பகுதியில் உள்ளன."
       }
     ],
     "publishedAt": {
       "$date": {
-        "$numberLong": "1779235200000"
+        "$numberLong": "1536451200000"
       }
     },
     "author": {
-      "en": "Rev. Daniel Raj",
-      "ta": "பணி. டேனியல் ராஜ்"
+      "en": "CSI St. Mark's Church",
+      "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம்"
     },
     "coverImage": {
-      "url": "{{MEDIA}}/images/harvest-festival-decorations.jpg",
+      "url": "{{MEDIA}}/images/harvest-festival-2014-photo-30.jpg",
       "alt": {
-        "en": "Young people at the retreat centre",
-        "ta": "விலகல் முகாம் மையத்தில் இளைஞர்கள்"
+        "en": "The Harvest Festival",
+        "ta": "அறுப்பின் பண்டிகை"
       },
       "width": {
-        "$numberInt": "1920"
+        "$numberInt": "2576"
       },
       "height": {
-        "$numberInt": "1080"
+        "$numberInt": "1932"
       },
-      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAJABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAgMEBv/EACQQAAECBAUFAAAAAAAAAAAAAAECAwAEBREGEjEysTVBcXJz/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAL/xAAWEQEBAQAAAAAAAAAAAAAAAAAAARL/2gAMAwEAAhEDEQA/AKTW1Ni5ZcI1Nl3FvOkE9WTLzIZU0vOQFbuxjPUrbMeg5hmJ+os/McmJ1R//2Q=="
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAMABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAQIEBv/EACIQAAICAgEDBQAAAAAAAAAAAAECAxEEIQAFBjESFFFhwf/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAGxEAAgEFAAAAAAAAAAAAAAAAAAECAxFBccH/2gAMAwEAAhEDEQA/ALI+svhdIjaRkmMoWiFoVq/3iTdwLk4LLG4BUsC1bC78fY+eZabLlaGKOx6EXQ4cbIf2mQ1AE6NDyL4G3gtOmoJb7Y//2Q=="
     },
-    "fellowshipSlug": "youth-fellowship",
+    "eventSlug": "harvest-festival-2018",
     "readingMinutes": {
       "$numberInt": "1"
     },
     "createdAt": {
       "$date": {
-        "$numberLong": "1785074799583"
+        "$numberLong": "1795863762436"
       }
     },
     "updatedAt": {
       "$date": {
-        "$numberLong": "1785074799629"
+        "$numberLong": "1795863762476"
       }
     },
     "__v": {
@@ -312,323 +397,95 @@
   },
   {
     "_id": {
-      "$oid": "6a66146f99d8cc5931504bfa"
+      "$oid": "6b0ab4d286abe1d563579815"
     },
-    "slug": "building-a-home-together",
+    "slug": "christmas-at-st-marks",
+    "seo": {
+      "title": {
+        "en": "Christmas at St. Mark's | CSI St. Mark’s, Madipakkam",
+        "ta": "தூய மாற்கு ஆலயத்தில் கிறிஸ்துமஸ் | தூய மாற்கு ஆலயம்"
+      },
+      "description": {
+        "en": "Advent gifts, carols, the Christmas Tree celebration and the choir: how CSI St. Mark's Church, Madipakkam keeps Christmas.",
+        "ta": "திருவருகைப் பரிசுகள், கீதங்கள், கிறிஸ்துமஸ் மரக் கொண்டாட்டம், பாடகர் குழு - மடிப்பாக்கம் தூய மாற்கு ஆலயத்தின் கிறிஸ்துமஸ்."
+      },
+      "keywords": [
+        "christmas",
+        "christmas carols",
+        "advent",
+        "christmas tree celebration",
+        "கிறிஸ்துமஸ்",
+        "கிறிஸ்துமஸ் கீதங்கள்",
+        "திருவருகைக் காலம்",
+        "csi st. mark’s church madipakkam",
+        "church in madipakkam",
+        "csi church chennai",
+        "church of south india",
+        "csi diocese of madras",
+        "தூய மாற்கு ஆலயம் மடிப்பாக்கம்"
+      ]
+    },
     "status": "published",
     "title": {
-      "en": "Building a home, not just a household",
-      "ta": "ஒரு குடும்பம் மட்டுமல்ல, ஒரு வீட்டைக் கட்டுதல்"
+      "en": "Christmas at St. Mark's",
+      "ta": "தூய மாற்கு ஆலயத்தில் கிறிஸ்துமஸ்"
     },
     "excerpt": {
-      "en": "Notes from a season of marriage-enrichment evenings, and what young couples told us they needed most.",
-      "ta": "திருமண வளர்ச்சி மாலைகளின் ஒரு பருவத்தின் குறிப்புகள், இளம் தம்பதியர்கள் தங்களுக்கு மிகவும் தேவை என்று சொன்னது என்ன."
+      "en": "Advent gifts, carols from every fellowship, the Christmas Tree celebration and the choir's special numbers - how St. Mark's keeps the season.",
+      "ta": "திருவருகைக் காலப் பரிசுகள், ஒவ்வொரு ஐக்கியத்தின் கிறிஸ்துமஸ் கீதங்கள், கிறிஸ்துமஸ் மரக் கொண்டாட்டம், பாடகர் குழுவின் சிறப்புப் பாடல்கள் - தூய மாற்கு ஆலயம் இக்காலத்தைக் கொண்டாடும் விதம்."
     },
     "body": [
       {
-        "en": "Once a month we set out chairs in a circle, put on the kettle, and let couples talk honestly about the ordinary work of staying close - money, in-laws, tiredness, and the small resentments that grow quietly if left alone.",
-        "ta": "மாதம் ஒருமுறை நாற்காலிகளை வட்டமாக அமைத்து, தண்ணீரைக் காய்ச்சி, நெருக்கமாக இருப்பதற்கான சாதாரண உழைப்பைப் பற்றி - பணம், மாமியார் வீட்டார், சோர்வு, தனியே விடப்பட்டால் அமைதியாக வளரும் சிறு புகார்கள் - தம்பதியர்கள் நேர்மையாகப் பேச விடுகிறோம்."
+        "en": "Christmas at St. Mark's begins well before the day. In Advent the Women's Fellowship brings saris, dhotis and new clothes as gifts for those in need, and they go to small village churches when Gift Sunday is kept. The youth decorate the church for the season.",
+        "ta": "தூய மாற்கு ஆலயத்தில் கிறிஸ்துமஸ் அந்நாளுக்கு வெகு முன்பே தொடங்கிவிடுகிறது. திருவருகைக் காலத்தில் தேவையுள்ளோருக்குப் பரிசாகப் பெண்கள் ஐக்கியம் சேலைகள், வேட்டிகள், புதிய ஆடைகளைக் கொண்டுவருகிறது; பரிசு ஞாயிறு அனுசரிக்கப்படும்போது அவை கிராமங்களிலுள்ள சிறிய ஆலயங்களுக்கு அனுப்பப்படுகின்றன. இக்காலத்திற்காக வாலிபர்கள் ஆலயத்தை அலங்கரிக்கின்றனர்."
       },
       {
-        "en": "What people asked for, again and again, was not advice but company: other couples a few years ahead, willing to say that they had struggled too. That is what the fellowship tries to be - not a class, but a room where no one has to pretend.",
-        "ta": "மக்கள் மீண்டும் மீண்டும் கேட்டது அறிவுரை அல்ல, துணை: சில ஆண்டுகள் முன்னதாக இருக்கும் மற்ற தம்பதியர்கள், தாங்களும் போராடியதாகச் சொல்ல தயாராக இருப்பவர்கள். ஐக்கியம் அதுவாகவே இருக்க முயல்கிறது - ஒரு வகுப்பு அல்ல, யாரும் பாசாங்கு செய்ய வேண்டியதில்லாத ஓர் அறை."
+        "en": "Carols fill the weeks before Christmas: carol rounds through the parish, the children's choir, and the fellowships - women, men, youth and children - singing together at the United Fellowship Carols.",
+        "ta": "கிறிஸ்துமஸுக்கு முந்தைய வாரங்கள் கீதங்களால் நிறைகின்றன: சபை முழுவதும் கீதப் பவனி, சிறுவர் பாடகர் குழு, பெண்கள், ஆண்கள், வாலிபர், சிறுவர் என ஐக்கியங்கள் இணைந்து பாடும் ஐக்கிய கிறிஸ்துமஸ் கீதங்கள்."
+      },
+      {
+        "en": "Then comes the Christmas Tree celebration, when the Sunday School children put on the nativity, songs and dances on the stage, and gifts are handed out.",
+        "ta": "அதன் பின் கிறிஸ்துமஸ் மரக் கொண்டாட்டம்: ஞாயிறு பள்ளிக் குழந்தைகள் மேடையில் இயேசு பிறப்பு நாடகம், பாடல்கள், நடனங்களை வழங்குகின்றனர்; பரிசுகள் வழங்கப்படுகின்றன."
+      },
+      {
+        "en": "The choir prepares special numbers in Tamil and English for the season. The Women's Fellowship's Christmas songs from December 2017 are among the videos in the gallery.",
+        "ta": "இக்காலத்திற்காகப் பாடகர் குழு தமிழிலும் ஆங்கிலத்திலும் சிறப்புப் பாடல்களைத் தயாரிக்கிறது. 2017 டிசம்பரில் பெண்கள் ஐக்கியம் பாடிய கிறிஸ்துமஸ் பாடல்கள் படங்கள் பகுதியின் வீடியோக்களில் உள்ளன."
       }
     ],
     "publishedAt": {
       "$date": {
-        "$numberLong": "1776816000000"
+        "$numberLong": "1795824000000"
       }
     },
     "author": {
-      "en": "Mrs. Esther Vimala",
-      "ta": "திருமதி. எஸ்தர் விமலா"
+      "en": "CSI St. Mark's Church",
+      "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம்"
     },
     "coverImage": {
-      "url": "{{MEDIA}}/images/youth-retreat.jpg",
+      "url": "{{MEDIA}}/images/united-fellowship-carols-photo-2.jpg",
       "alt": {
-        "en": "Young couples in conversation",
-        "ta": "உரையாடலில் இளம் தம்பதியர்கள்"
+        "en": "Christmas at St. Mark's",
+        "ta": "தூய மாற்கு ஆலயத்தில் கிறிஸ்துமஸ்"
       },
       "width": {
-        "$numberInt": "1920"
+        "$numberInt": "1288"
       },
       "height": {
-        "$numberInt": "1080"
+        "$numberInt": "966"
       },
-      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAJABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAgQFBv/EACUQAAECBAQHAAAAAAAAAAAAAAECAwAEBRESFHGxISIzNUFygf/EABQBAQAAAAAAAAAAAAAAAAAAAAH/xAAVEQEBAAAAAAAAAAAAAAAAAAAAAf/aAAwDAQACEQMRAD8AbZrQWngUJBFyFOAYdYB6q5Jkv4S6l0gcqr28fYycv0Jr1TvFVHYJfRW8Eof/2Q=="
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAMABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAgQG/8QAIhAAAQMCBgMAAAAAAAAAAAAAAQIDBAARBhIhMUGBIlFh/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgP/xAAXEQADAQAAAAAAAAAAAAAAAAAAAQIR/9oADAMBAAIRAxEAPwAoxBFQ+gmIgoa8bjc+qpk4oZZbcDcO61XOvA26rEBRBvfnN3TkPuSF53Fa/BajpVwj/9k="
     },
-    "fellowshipSlug": "young-couple-fellowship",
     "readingMinutes": {
       "$numberInt": "1"
     },
     "createdAt": {
       "$date": {
-        "$numberLong": "1785074799650"
+        "$numberLong": "1795863762621"
       }
     },
     "updatedAt": {
       "$date": {
-        "$numberLong": "1785074799712"
-      }
-    },
-    "__v": {
-      "$numberInt": "0"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6a66146f99d8cc5931504c0a"
-    },
-    "slug": "hands-that-serve-womens-fellowship",
-    "status": "published",
-    "title": {
-      "en": "The hands behind every meal",
-      "ta": "ஒவ்வொரு உணவின் பின்னும் இருக்கும் கைகள்"
-    },
-    "excerpt": {
-      "en": "A quiet account of the women whose service holds the church together, mostly unseen.",
-      "ta": "பெரும்பாலும் கண்ணுக்குத் தெரியாமல், தங்கள் சேவையால் திருச்சபையை ஒன்றாக வைத்திருக்கும் பெண்களைப் பற்றிய ஒரு அமைதியான குறிப்பு."
-    },
-    "body": [
-      {
-        "en": "For every wedding, funeral and festival, there is a kitchen that opened before dawn. The Women's Fellowship cooks for hundreds without a roster anyone outside would recognise, and clears away long after the last guest has gone home.",
-        "ta": "ஒவ்வொரு திருமணம், இறுதிச் சடங்கு, விழாவிற்கும், விடியலுக்கு முன்பே திறந்த ஒரு சமையலறை உண்டு. மகளிர் ஐக்கியம், வெளியாருக்குத் தெரியாத ஒரு பட்டியலின்றி நூற்றுக்கணக்கானோருக்குச் சமைக்கிறது, கடைசி விருந்தினரும் வீடு திரும்பிய நெடுநேரத்திற்குப் பின்னும் சுத்தம் செய்கிறது."
-      },
-      {
-        "en": "This year the fellowship also began visiting the housebound of the parish, carrying a hot meal and, more importantly, an hour of company. It is not glamorous work. It is, we are increasingly sure, the shape love actually takes.",
-        "ta": "இந்த ஆண்டு ஐக்கியம், சபையில் வீட்டை விட்டு வெளியேற முடியாதவர்களைச் சந்திக்கவும் தொடங்கியது, ஒரு சூடான உணவையும், இன்னும் முக்கியமாக, ஒரு மணிநேரத் துணையையும் எடுத்துச் சென்றது. இது ஆடம்பரமான வேலை அல்ல. அன்பு உண்மையில் எடுக்கும் வடிவம் இதுவே என்று நாங்கள் மேலும் மேலும் உறுதியாக நம்புகிறோம்."
-      }
-    ],
-    "publishedAt": {
-      "$date": {
-        "$numberLong": "1774828800000"
-      }
-    },
-    "author": {
-      "en": "Mrs. Ruth Jeyanthi",
-      "ta": "திருமதி. ரூத் ஜெயந்தி"
-    },
-    "coverImage": {
-      "url": "{{MEDIA}}/images/sunday-school-annual-day-moment-2.jpg",
-      "alt": {
-        "en": "The fellowship kitchen at work",
-        "ta": "வேலையில் ஐக்கியச் சமையலறை"
-      },
-      "width": {
-        "$numberInt": "1920"
-      },
-      "height": {
-        "$numberInt": "1080"
-      },
-      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAJABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAMFBv/EACIQAAEDAwMFAAAAAAAAAAAAAAIBAwQAERIFMTNxcoKx4f/EABQBAQAAAAAAAAAAAAAAAAAAAAD/xAAXEQEAAwAAAAAAAAAAAAAAAAAAARES/9oADAMBAAIRAxEAPwCk1r0RuLkTwE4gZKAlfra9Ca0ysUZDymIOLcExuu3ys/K4j7qY9w+Keqakp//Z"
-    },
-    "fellowshipSlug": "womens-fellowship",
-    "readingMinutes": {
-      "$numberInt": "1"
-    },
-    "createdAt": {
-      "$date": {
-        "$numberLong": "1785074799732"
-      }
-    },
-    "updatedAt": {
-      "$date": {
-        "$numberLong": "1785074799765"
-      }
-    },
-    "__v": {
-      "$numberInt": "0"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6a66146f99d8cc5931504c1f"
-    },
-    "slug": "early-mornings-mens-fellowship",
-    "status": "published",
-    "title": {
-      "en": "What the men talk about at six in the morning",
-      "ta": "ஆடவர்கள் காலை ஆறு மணிக்கு எதைப் பற்றிப் பேசுகிறார்கள்"
-    },
-    "excerpt": {
-      "en": "On the monthly prayer breakfast, and why grown men keep turning up before sunrise.",
-      "ta": "மாதாந்திர ஜெப காலை உணவைப் பற்றியும், வளர்ந்த ஆடவர்கள் சூரிய உதயத்திற்கு முன்பே ஏன் தொடர்ந்து வருகிறார்கள் என்பதைப் பற்றியும்."
-    },
-    "body": [
-      {
-        "en": "The men's fellowship meets at an hour most people would rather sleep through. There is coffee, a simple breakfast, a short reading, and then the part that matters: men talking plainly about work, fathers, failure and faith, in a way they rarely do elsewhere.",
-        "ta": "ஆடவர் ஐக்கியம் பெரும்பாலானோர் தூங்க விரும்பும் ஒரு மணிநேரத்தில் கூடுகிறது. காபி, எளிய காலை உணவு, ஒரு குறுகிய வாசிப்பு, பின்னர் முக்கியமான பகுதி: ஆடவர்கள் வேலை, தந்தையர், தோல்வி, விசுவாசம் பற்றி வேறெங்கும் அரிதாகப் பேசும் விதத்தில் வெளிப்படையாகப் பேசுகிறார்கள்."
-      },
-      {
-        "en": "No one is asked to have answers. Over months, though, a kind of trust builds that follows the men out of the room - into how they carry their homes, their tempers and their quiet burdens through the rest of the week.",
-        "ta": "யாரும் பதில்களை வைத்திருக்கும்படி கேட்கப்படுவதில்லை. எனினும், மாதங்கள் கடக்க, ஒருவித நம்பிக்கை உருவாகி, அந்த அறையிலிருந்து வெளியே ஆடவர்களைப் பின்தொடர்கிறது - வாரத்தின் மீதி நாட்களில் அவர்கள் தங்கள் வீடுகளையும், கோபங்களையும், அமைதியான சுமைகளையும் சுமக்கும் விதத்திற்குள்."
-      }
-    ],
-    "publishedAt": {
-      "$date": {
-        "$numberLong": "1772236800000"
-      }
-    },
-    "author": {
-      "en": "Mr. Stephen Kumar",
-      "ta": "திரு. ஸ்டீபன் குமார்"
-    },
-    "coverImage": {
-      "url": "{{MEDIA}}/images/the-mens-prayer-breakfast.jpg",
-      "alt": {
-        "en": "The men's prayer breakfast",
-        "ta": "ஆடவர் ஜெப காலை உணவு"
-      },
-      "width": {
-        "$numberInt": "1920"
-      },
-      "height": {
-        "$numberInt": "1080"
-      },
-      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAJABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAQMEBf/EACMQAAEEAAQHAAAAAAAAAAAAAAEAAgMEESFBcQUGIjM0ocH/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAf/EABURAQEAAAAAAAAAAAAAAAAAAAAR/9oADAMBAAIRAxEAPwCizzHGKglp4OIPU2TJwRr8ejFJ1iXOSTFxY12o0PpYVjsybt+pVDyBupR//9k="
-    },
-    "fellowshipSlug": "mens-fellowship",
-    "readingMinutes": {
-      "$numberInt": "1"
-    },
-    "createdAt": {
-      "$date": {
-        "$numberLong": "1785074799832"
-      }
-    },
-    "updatedAt": {
-      "$date": {
-        "$numberLong": "1785074799879"
-      }
-    },
-    "__v": {
-      "$numberInt": "0"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6a66146f99d8cc5931504c34"
-    },
-    "slug": "praying-through-the-week",
-    "status": "published",
-    "title": {
-      "en": "The prayer list nobody sees",
-      "ta": "யாரும் காணாத ஜெபப் பட்டியல்"
-    },
-    "excerpt": {
-      "en": "Inside the intercession that carries the congregation's names, week after week.",
-      "ta": "வாரம் வாரம் சபையின் பெயர்களைச் சுமக்கும் பரிந்துரை ஜெபத்தின் உள்ளே."
-    },
-    "body": [
-      {
-        "en": "Every request left in the box at the back of the church finds its way to the prayer fellowship. Illnesses, exams, marriages under strain, jobs lost and hoped for - names are read out and held, without comment or gossip, in confidence.",
-        "ta": "ஆலயத்தின் பின்புறம் உள்ள பெட்டியில் விடப்படும் ஒவ்வொரு வேண்டுதலும் ஜெப ஐக்கியத்தை அடைகிறது. நோய்கள், தேர்வுகள், நெருக்கடியில் உள்ள திருமணங்கள், இழந்த மற்றும் எதிர்பார்க்கப்படும் வேலைகள் - பெயர்கள் வாசிக்கப்பட்டு, கருத்தோ வதந்தியோ இன்றி, ரகசியமாகப் பற்றிக்கொள்ளப்படுகின்றன."
-      },
-      {
-        "en": "It is unseen work, and deliberately so. But those who have been prayed for through a hard season know its weight - the strange comfort of learning, later, that while you struggled, a small room of people was holding your name to God.",
-        "ta": "இது கண்ணுக்குத் தெரியாத வேலை, வேண்டுமென்றே அப்படித்தான். ஆனால் ஒரு கடினமான பருவத்தில் ஜெபிக்கப்பட்டவர்கள் அதன் எடையை அறிவார்கள் - நீங்கள் போராடிக்கொண்டிருந்தபோது, ஒரு சிறிய அறையில் மக்கள் உங்கள் பெயரைக் கடவுளிடம் பற்றியிருந்தார்கள் என்று பின்னர் அறிவதன் விசித்திரமான ஆறுதல்."
-      }
-    ],
-    "publishedAt": {
-      "$date": {
-        "$numberLong": "1769212800000"
-      }
-    },
-    "author": {
-      "en": "Mrs. Esther Vimala",
-      "ta": "திருமதி. எஸ்தர் விமலா"
-    },
-    "coverImage": {
-      "url": "{{MEDIA}}/images/hands-folded-in-prayer.jpg",
-      "alt": {
-        "en": "Hands folded in prayer",
-        "ta": "ஜெபத்தில் கூப்பிய கைகள்"
-      },
-      "width": {
-        "$numberInt": "1920"
-      },
-      "height": {
-        "$numberInt": "1080"
-      },
-      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAJABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAQF/8QAHRAAAwACAgMAAAAAAAAAAAAAAQIDAAQRchIyM//EABUBAQEAAAAAAAAAAAAAAAAAAAEC/8QAFxEAAwEAAAAAAAAAAAAAAAAAAAEREv/aAAwDAQACEQMRAD8AyJ7c2qiBHoSwHKjjFdua1ZClJkMQfJecrl7p3GNj617nJiHTP//Z"
-    },
-    "fellowshipSlug": "prayer-fellowship",
-    "readingMinutes": {
-      "$numberInt": "1"
-    },
-    "createdAt": {
-      "$date": {
-        "$numberLong": "1785074799949"
-      }
-    },
-    "updatedAt": {
-      "$date": {
-        "$numberLong": "1785074800013"
-      }
-    },
-    "__v": {
-      "$numberInt": "0"
-    }
-  },
-  {
-    "_id": {
-      "$oid": "6a66147099d8cc5931504c44"
-    },
-    "slug": "small-groups-across-the-parish",
-    "status": "published",
-    "title": {
-      "en": "The small groups that meet in living rooms",
-      "ta": "வரவேற்பறைகளில் கூடும் சிறு குழுக்கள்"
-    },
-    "excerpt": {
-      "en": "A look at the neighbourhood cottage meetings that carry the church into the week.",
-      "ta": "திருச்சபையை வாரத்திற்குள் எடுத்துச் செல்லும் அக்கம்பக்க வீட்டுக் கூட்டங்களைப் பற்றிய ஒரு பார்வை."
-    },
-    "body": [
-      {
-        "en": "Not everything happens under the church roof. Across Madipakkam, small groups gather midweek in homes - a dozen neighbours, a pot of tea, a passage of scripture, and the ordinary sharing of one another's weeks.",
-        "ta": "எல்லாமே ஆலயக் கூரையின் கீழ் நடப்பதில்லை. மடிப்பாக்கம் முழுவதும், சிறு குழுக்கள் வார நடுவில் வீடுகளில் கூடுகின்றன - ஒரு டஜன் அயலவர்கள், ஒரு பானை தேநீர், ஒரு வேதப் பகுதி, ஒருவரின் வாரங்களை மற்றவருடன் சாதாரணமாகப் பகிர்தல்."
-      },
-      {
-        "en": "These cottage meetings are often where newcomers first feel they belong, and where prayer becomes specific and personal. They are the church at its smallest scale, and in many ways its most honest.",
-        "ta": "இந்த வீட்டுக் கூட்டங்களே பெரும்பாலும் புதியவர்கள் முதலில் தாங்கள் சேர்ந்தவர்கள் என உணரும் இடம், ஜெபம் குறிப்பிட்டதாகவும் தனிப்பட்டதாகவும் மாறும் இடம். அவை மிகச் சிறிய அளவில் திருச்சபை, பல வழிகளில் அதன் மிக நேர்மையான வடிவம்."
-      }
-    ],
-    "publishedAt": {
-      "$date": {
-        "$numberLong": "1768176000000"
-      }
-    },
-    "author": {
-      "en": "Church Office",
-      "ta": "திருச்சபை அலுவலகம்"
-    },
-    "coverImage": {
-      "url": "{{MEDIA}}/images/carol-service-by-candlelight.jpg",
-      "alt": {
-        "en": "A small group meeting in a home",
-        "ta": "வீட்டில் கூடும் ஒரு சிறு குழு"
-      },
-      "width": {
-        "$numberInt": "1920"
-      },
-      "height": {
-        "$numberInt": "1080"
-      },
-      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAJABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQAB/8QAIRAAAQMCBwEAAAAAAAAAAAAAAgABAwURBBIhMTVygVH/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAf/EABcRAAMBAAAAAAAAAAAAAAAAAAABERL/2gAMAwEAAhEDEQA/ADIalCWIjAcxE72Zg+6W39Wz1OFsQYm5gTPZ87X18RlK5KLsqr8nP2dMKwu3Kf/Z"
-    },
-    "fellowshipSlug": "other-fellowships",
-    "readingMinutes": {
-      "$numberInt": "1"
-    },
-    "createdAt": {
-      "$date": {
-        "$numberLong": "1785074800032"
-      }
-    },
-    "updatedAt": {
-      "$date": {
-        "$numberLong": "1785074800079"
+        "$numberLong": "1795863762660"
       }
     },
     "__v": {

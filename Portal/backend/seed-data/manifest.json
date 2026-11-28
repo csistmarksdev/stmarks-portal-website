@@ -5,8 +5,9 @@
     "events": 9,
     "gallery_albums": 16,
     "downloads": 8,
-    "church_singletons": 8,
-    "media": 589
+    "church_singletons": 3,
+    "media": 589,
+    "blog_posts": 5
   },
   "assets": 1171
 }

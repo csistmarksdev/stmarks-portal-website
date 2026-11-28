@@ -240,7 +240,20 @@ export const DOWNLOAD_CATEGORY_LABELS: Record<DownloadCategory, string> = {
   sermon: "Sermon",
 };
 
+/** Default description for a numbered photo in a church album. */
+export function albumPhotoAlt(title: Partial<LocalizedText> | undefined, number: number): LocalizedText {
+  const en = title?.en?.trim() || title?.ta?.trim();
+  const ta = title?.ta?.trim() || en;
+  return {
+    en: en ? `${en} - photo ${number}` : "",
+    ta: ta ? `${ta} - புகைப்படம் ${number}` : "",
+  };
+}
+
 export interface DownloadFile extends BaseEntity {
+  coverImage?: ImageAsset | null;
+  albumArtwork?: ImageAsset | null;
+  seo?: SeoMeta;
   title: LocalizedText;
   description?: LocalizedText;
   category: DownloadCategory;

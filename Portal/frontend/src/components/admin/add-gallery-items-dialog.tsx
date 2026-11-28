@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { ImageAsset, MediaItem, Paginated } from "@portal/shared";
+import { albumPhotoAlt, type ImageAsset, type LocalizedText, type MediaItem, type Paginated } from "@portal/shared";
 import { CheckIcon, ImageIcon, LinkIcon, PlayIcon, UploadIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -37,14 +37,16 @@ export function AddGalleryItemsDialog({
   onOpenChange,
   onAdd,
   busy = false,
-  nameHint,
+  albumTitle,
+  photoCount,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onAdd: (items: NewGalleryItem[]) => void;
   busy?: boolean;
   /** Sent with uploads so camera-named files are stored under readable names. */
-  nameHint?: string;
+  albumTitle?: LocalizedText;
+  photoCount: number;
 }) {
   const [tab, setTab] = useState<"photos" | "video">("photos");
   const [search, setSearch] = useState("");
@@ -63,6 +65,7 @@ export function AddGalleryItemsDialog({
   const videoInput = useRef<HTMLInputElement>(null);
   const queryClient = useQueryClient();
 
+  const nameHint = albumTitle?.en;
   const pickedList = Object.values(picked);
   const verdict = readVideoUrl(videoUrl);
 
@@ -90,9 +93,12 @@ export function AddGalleryItemsDialog({
   const upload = useMutation({
     mutationFn: (files: File[]) =>
       Promise.all(
-        files.map((file) => {
+        files.map((file, index) => {
           const body = new FormData();
           body.append("file", file);
+          const alt = albumPhotoAlt(albumTitle, photoCount + pickedList.length + index + 1);
+          body.append("altEn", alt.en);
+          body.append("altTa", alt.ta);
           if (nameHint?.trim()) body.append("nameHint", nameHint.trim());
           return api.upload<MediaItem>("/admin/media", body);
         }),
@@ -223,7 +229,7 @@ export function AddGalleryItemsDialog({
                 type="file"
                 hidden
                 multiple
-                accept="image/*"
+                accept="image/*,.heic,.heif"
                 onChange={(event) => {
                   const files = Array.from(event.target.files ?? []);
                   if (files.length) upload.mutate(files);
@@ -422,7 +428,7 @@ export function AddGalleryItemsDialog({
                     ref={posterInput}
                     type="file"
                     hidden
-                    accept="image/*"
+                    accept="image/*,.heic,.heif"
                     onChange={(event) => {
                       const file = event.target.files?.[0];
                       if (file) uploadPoster.mutate(file);

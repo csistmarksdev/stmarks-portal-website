@@ -1,6 +1,6 @@
 "use client";
 
-import type { ImageAsset } from "@portal/shared";
+import type { ImageAsset, LocalizedText } from "@portal/shared";
 import { ArrowLeftIcon, ArrowRightIcon, PlayIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { useState } from "react";
 
@@ -34,7 +34,7 @@ export function AlbumItemsEditor({
   onMove,
   busy = false,
   hint,
-  nameHint,
+  albumTitle,
 }: {
   items: AlbumItemView[];
   /** Resolve true to close the dialog. */
@@ -48,7 +48,7 @@ export function AlbumItemsEditor({
    * Names files uploaded here when their own name says nothing (IMG_2041.jpg)
    * - the album title, so the stored file reads `harvest-festival-…jpg`.
    */
-  nameHint?: string;
+  albumTitle?: LocalizedText;
 }) {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [viewing, setViewing] = useState<number | null>(null);
@@ -166,7 +166,8 @@ export function AlbumItemsEditor({
           open={pickerOpen}
           onOpenChange={setPickerOpen}
           busy={busy}
-          nameHint={nameHint}
+          albumTitle={albumTitle}
+          photoCount={items.filter((item) => !item.video).length}
           onAdd={async (added) => {
             if (await onAdd(added)) setPickerOpen(false);
           }}

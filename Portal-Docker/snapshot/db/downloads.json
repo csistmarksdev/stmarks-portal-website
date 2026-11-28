@@ -1,1 +1,662 @@
-[]
+[
+  {
+    "_id": {
+      "$oid": "6b0a8c6ee3523612b6d197c6"
+    },
+    "slug": "family-membership-form-english",
+    "status": "published",
+    "title": {
+      "en": "Family Membership Form (English)",
+      "ta": "குடும்ப உறுப்பினர் படிவம் (ஆங்கிலம்)"
+    },
+    "description": {
+      "en": "To join the church, fill in this form for your family and hand it to the church office.",
+      "ta": "ஆலயத்தில் உறுப்பினராக, உங்கள் குடும்பத்திற்கான இந்தப் படிவத்தை நிரப்பி ஆலய அலுவலகத்தில் ஒப்படையுங்கள்."
+    },
+    "category": "form",
+    "fileUrl": "{{MEDIA}}/files/membership-form-english.pdf",
+    "format": "PDF",
+    "size": "70.1 KB",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1506816000000"
+      }
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795853422950"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795863127728"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "seo": {
+      "title": {
+        "en": "Membership Form (English) | CSI St. Mark’s, Madipakkam",
+        "ta": "குடும்ப உறுப்பினர் படிவம் | தூய மாற்கு ஆலயம்"
+      },
+      "description": {
+        "en": "Download the family membership form to join CSI St. Mark’s Church, Madipakkam. Fill it in and hand it to the church office.",
+        "ta": "மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் உறுப்பினராகக் குடும்ப உறுப்பினர் படிவத்தைப் பதிவிறக்கி, நிரப்பி ஆலய அலுவலகத்தில் ஒப்படையுங்கள்."
+      },
+      "keywords": [
+        "membership form",
+        "join the church",
+        "church membership",
+        "உறுப்பினர் படிவம்",
+        "csi st. mark’s church madipakkam",
+        "church in madipakkam",
+        "csi church chennai",
+        "church of south india",
+        "csi diocese of madras",
+        "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+        "மடிப்பாக்கம் தேவாலயம்"
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0a8c6fe3523612b6d197dd"
+    },
+    "slug": "family-membership-form-tamil",
+    "status": "published",
+    "title": {
+      "en": "Family Membership Form (Tamil)",
+      "ta": "குடும்ப விவரப்பட்டியல் (தமிழ்)"
+    },
+    "description": {
+      "en": "The same membership form, in Tamil.",
+      "ta": "அதே உறுப்பினர் படிவம், தமிழில்."
+    },
+    "category": "form",
+    "fileUrl": "{{MEDIA}}/files/membership-form-tamil.pdf",
+    "format": "PDF",
+    "size": "150 KB",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1506816000000"
+      }
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795853423911"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795863127710"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "seo": {
+      "title": {
+        "en": "Family Membership Form (Tamil) | CSI St. Mark’s, Madipakkam",
+        "ta": "குடும்ப விவரப்பட்டியல் (தமிழ்) | தூய மாற்கு ஆலயம்"
+      },
+      "description": {
+        "en": "The family membership form of CSI St. Mark’s Church, Madipakkam, in Tamil. Fill it in and hand it to the church office.",
+        "ta": "மடிப்பாக்கம் தூய மாற்கு ஆலயத்தின் குடும்ப விவரப்பட்டியல் படிவம், தமிழில். நிரப்பி ஆலய அலுவலகத்தில் ஒப்படையுங்கள்."
+      },
+      "keywords": [
+        "membership form tamil",
+        "church membership",
+        "குடும்ப விவரப்பட்டியல்",
+        "உறுப்பினர் படிவம்",
+        "csi st. mark’s church madipakkam",
+        "church in madipakkam",
+        "csi church chennai",
+        "church of south india",
+        "csi diocese of madras",
+        "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+        "மடிப்பாக்கம் தேவாலயம்"
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0a8c73e3523612b6d197f4"
+    },
+    "slug": "sermon-2017-11-19",
+    "status": "published",
+    "title": {
+      "en": "Treasure in Clay Jars",
+      "ta": "மண்பாண்டங்களில் பொக்கிஷம்"
+    },
+    "description": {
+      "en": "Sunday message, 19 November 2017 - Mr. Joseph Stephen.",
+      "ta": "2017 நவம்பர் 19 ஞாயிறு செய்தி - Mr. Joseph Stephen."
+    },
+    "category": "sermon",
+    "fileUrl": "{{MEDIA}}/audio/20171119-message-mp3.mp3",
+    "format": "MP3",
+    "size": "69.4 MB",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1511049600000"
+      }
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795853427657"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795863127606"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "albumArtwork": {
+      "url": "{{MEDIA}}/images/lent-2016-photo-2.jpg",
+      "alt": {
+        "en": "Lent 2016 - photo 2",
+        "ta": "தவக்காலம் 2016 - புகைப்படம் 2"
+      },
+      "width": {
+        "$numberInt": "1967"
+      },
+      "height": {
+        "$numberInt": "1475"
+      },
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAMABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAwQFB//EACMQAAIBBAIABwAAAAAAAAAAAAECAwAEERIhMQUGEyJBUWH/xAAUAQEAAAAAAAAAAAAAAAAAAAAC/8QAFhEBAQEAAAAAAAAAAAAAAAAAABJR/9oADAMBAAIRAxEAPwCjZ+ZpZZHD26nEfqEJKG1GeuPmn08aWVVaOP3Mm2rsFwfo1m1rNJEtxo5XKdg4PYo0lxMIQwlk2JbJ3PPB/aM4b//Z"
+    },
+    "coverImage": {
+      "url": "{{MEDIA}}/images/csi-st-marks-church-2023-photo-1.jpg",
+      "alt": {
+        "en": "CSI St. Mark's Church, 2023 - photo 1",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், 2023 - புகைப்படம் 1"
+      },
+      "width": {
+        "$numberInt": "1024"
+      },
+      "height": {
+        "$numberInt": "768"
+      },
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAMABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAMEBf/EAB8QAAICAgIDAQAAAAAAAAAAAAECBBEAAxJRE3HRYf/EABUBAQEAAAAAAAAAAAAAAAAAAAID/8QAFhEAAwAAAAAAAAAAAAAAAAAAAAES/9oADAMBAAIRAxEAPwCiZvirLXUdgQKoZmAvl+YQ5kUS/GdisrmlLCqPvrM7bHBYgu1eh8xLa+BpSavofMFMpKP/2Q=="
+    },
+    "seo": {
+      "title": {
+        "en": "Treasure in Clay Jars | CSI St. Mark’s, Madipakkam",
+        "ta": "மண்பாண்டங்களில் பொக்கிஷம் | தூய மாற்கு ஆலயம்"
+      },
+      "description": {
+        "en": "Listen to Mr. Joseph Stephen’s sermon “Treasure in Clay Jars,” recorded on Sunday, 19 November 2017 at CSI St. Mark’s Church, Madipakkam.",
+        "ta": "2017 நவம்பர் 19 அன்று மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் திரு. ஜோசப் ஸ்டீபன் வழங்கிய “மண்பாண்டங்களில் பொக்கிஷம்” ஒலிப்பதிவைக் கேளுங்கள்."
+      },
+      "keywords": [
+        "treasure in clay jars",
+        "மண்பாண்டங்களில் பொக்கிஷம்",
+        "mr. joseph stephen",
+        "csi st. mark’s church madipakkam",
+        "sermon",
+        "sunday sermon",
+        "tamil sermon",
+        "listen online",
+        "church sermons madipakkam",
+        "பிரசங்கம்",
+        "ஞாயிறு செய்தி",
+        "csi church chennai",
+        "church of south india"
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0a8c76e3523612b6d1980b"
+    },
+    "slug": "sermon-2017-11-12",
+    "status": "published",
+    "title": {
+      "en": "Nurturing in Faith",
+      "ta": "விசுவாசத்தில் வளர்த்தல்"
+    },
+    "description": {
+      "en": "Sunday message, 12 November 2017 - Rev. J. Raja Freeman.",
+      "ta": "2017 நவம்பர் 12 ஞாயிறு செய்தி - Rev. J. Raja Freeman."
+    },
+    "category": "sermon",
+    "fileUrl": "{{MEDIA}}/audio/20171112-message-mp3.mp3",
+    "format": "MP3",
+    "size": "56.6 MB",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1510444800000"
+      }
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795853430834"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795863127627"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "albumArtwork": {
+      "url": "{{MEDIA}}/images/csi-st-marks-church-2023-photo-9.jpg",
+      "alt": {
+        "en": "CSI St. Mark's Church, 2023 - photo 9",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், 2023 - புகைப்படம் 9"
+      },
+      "width": {
+        "$numberInt": "2560"
+      },
+      "height": {
+        "$numberInt": "1707"
+      },
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAALABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAgMFBv/EAB8QAAIBBAMBAQAAAAAAAAAAAAECAwAEETEFIUESFf/EABQBAQAAAAAAAAAAAAAAAAAAAAL/xAAXEQEBAQEAAAAAAAAAAAAAAAARAQAh/9oADAMBAAIRAxEAPwBrPNyloPm4VW0YvPoZHZ8oJYrxeGjZ5Yow8hQREe5PutioIJXmgisQjSgFQeiM1rb2NPzIAUUhpRkEb7aiscqTm//Z"
+    },
+    "coverImage": {
+      "url": "{{MEDIA}}/images/palm-sunday-2019-photo-1.jpg",
+      "alt": {
+        "en": "Palm Sunday 2019 - photo 1",
+        "ta": "குருத்தோலை ஞாயிறு 2019 - புகைப்படம் 1"
+      },
+      "width": {
+        "$numberInt": "1024"
+      },
+      "height": {
+        "$numberInt": "768"
+      },
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAMABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAgEF/8QAIhABAAIBAgYDAAAAAAAAAAAAAQIDEQAEBRITITFhFEGh/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAYEQEBAAMAAAAAAAAAAAAAAAABAAIREv/aAAwDAQACEQMRAD8Ale52pZKHLyBhOmMsr3f3S+bsWWLlB8ko4x61kcLtnbuoRlN7qLn1nS4rdZVfXGubEQfB96owV1HRf//Z"
+    },
+    "seo": {
+      "title": {
+        "en": "Nurturing in Faith | CSI St. Mark’s, Madipakkam",
+        "ta": "விசுவாசத்தில் வளர்த்தல் | தூய மாற்கு ஆலயம்"
+      },
+      "description": {
+        "en": "Listen to “Nurturing in Faith,” the Sunday message by Rev. J. Raja Freeman from 12 November 2017 at CSI St. Mark’s Church, Madipakkam.",
+        "ta": "2017 நவம்பர் 12 அன்று மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் அருட்திரு ஜெ. ராஜா ஃப்ரீமன் வழங்கிய “விசுவாசத்தில் வளர்த்தல்” ஒலிப்பதிவைக் கேளுங்கள்."
+      },
+      "keywords": [
+        "nurturing in faith",
+        "விசுவாசத்தில் வளர்த்தல்",
+        "rev. j. raja freeman",
+        "csi st. mark’s church madipakkam",
+        "sermon",
+        "sunday sermon",
+        "tamil sermon",
+        "listen online",
+        "church sermons madipakkam",
+        "பிரசங்கம்",
+        "ஞாயிறு செய்தி",
+        "csi church chennai",
+        "church of south india"
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0a8c79e3523612b6d19822"
+    },
+    "slug": "sermon-2017-11-05",
+    "status": "published",
+    "title": {
+      "en": "World Sunday School Day",
+      "ta": "உலக ஞாயிறு பள்ளி தினம்"
+    },
+    "description": {
+      "en": "Sunday message, 5 November 2017 - Mr. Vittal.",
+      "ta": "2017 நவம்பர் 5 ஞாயிறு செய்தி - Mr. Vittal."
+    },
+    "category": "sermon",
+    "fileUrl": "{{MEDIA}}/audio/20171105-message-mp3.mp3",
+    "format": "MP3",
+    "size": "26.7 MB",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1509840000000"
+      }
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795853433042"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795863127642"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "albumArtwork": {
+      "url": "{{MEDIA}}/images/world-sunday-school-day-2014-photo-3.jpg",
+      "alt": {
+        "en": "World Sunday School Day 2014 - photo 3",
+        "ta": "உலக ஞாயிறு பள்ளி தினம் 2014 - புகைப்படம் 3"
+      },
+      "width": {
+        "$numberInt": "4063"
+      },
+      "height": {
+        "$numberInt": "3863"
+      },
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAPABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAwX/xAAhEAABAwMFAQEAAAAAAAAAAAABAgMRAAQhBRJBcZEi0f/EABQBAQAAAAAAAAAAAAAAAAAAAAP/xAAYEQADAQEAAAAAAAAAAAAAAAAAAQIRIf/aAAwDAQACEQMRAD8AW21YWzSG0tAyCElXGfymfvHtWZShDLKG90EnJ6HWM1LJZYUsBUGIHzJTjj2j0m4hat+4KEqkHBPXtFNNsVxzT//Z"
+    },
+    "coverImage": {
+      "url": "{{MEDIA}}/images/world-sunday-school-day-2014-photo-1.jpg",
+      "alt": {
+        "en": "World Sunday School Day 2014 - photo 1",
+        "ta": "உலக ஞாயிறு பள்ளி தினம் 2014 - புகைப்படம் 1"
+      },
+      "width": {
+        "$numberInt": "1288"
+      },
+      "height": {
+        "$numberInt": "966"
+      },
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAMABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAMEBf/EACQQAAIBAwMDBQAAAAAAAAAAAAECAwAEEQUhIhIUMUFRkbHw/8QAFAEBAAAAAAAAAAAAAAAAAAAAA//EABgRAAMBAQAAAAAAAAAAAAAAAAABAhET/9oADAMBAAIRAxEAPwC+TVYFu42MQaFUxum4Pv8AH1SZ9djMcyLZK+RgAsPwHisGG/mjgduLFBgdQz6UXV9LL2b4RSz8gowD4oFdD8luH//Z"
+    },
+    "seo": {
+      "title": {
+        "en": "World Sunday School Day | CSI St. Mark’s, Madipakkam",
+        "ta": "உலக ஞாயிறு பள்ளி தினம் | தூய மாற்கு ஆலயம்"
+      },
+      "description": {
+        "en": "Hear Mr. Vittal’s message for World Sunday School Day, recorded on 5 November 2017 at CSI St. Mark’s Church, Madipakkam.",
+        "ta": "2017 நவம்பர் 5 அன்று மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் திரு. விட்டல் வழங்கிய “உலக ஞாயிறு பள்ளி தினம்” ஒலிப்பதிவைக் கேளுங்கள்."
+      },
+      "keywords": [
+        "world sunday school day",
+        "உலக ஞாயிறு பள்ளி தினம்",
+        "mr. vittal",
+        "csi st. mark’s church madipakkam",
+        "sermon",
+        "sunday sermon",
+        "tamil sermon",
+        "listen online",
+        "church sermons madipakkam",
+        "பிரசங்கம்",
+        "ஞாயிறு செய்தி",
+        "csi church chennai",
+        "church of south india"
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0a8c7ce3523612b6d19839"
+    },
+    "slug": "sermon-2017-10-22",
+    "status": "published",
+    "title": {
+      "en": "Keerthanai Song Service",
+      "ta": "கீர்த்தனை பாடல் ஆராதனை"
+    },
+    "description": {
+      "en": "Sunday message, 22 October 2017 - Dr. C. Victor.",
+      "ta": "2017 அக்டோபர் 22 ஞாயிறு செய்தி - Dr. C. Victor."
+    },
+    "category": "sermon",
+    "fileUrl": "{{MEDIA}}/audio/20171022-message-mp3.mp3",
+    "format": "MP3",
+    "size": "54.1 MB",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1508630400000"
+      }
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795853436913"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795863127657"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "albumArtwork": {
+      "url": "{{MEDIA}}/images/church-life-in-2013-photo-12.jpg",
+      "alt": {
+        "en": "Church life in 2013 - photo 12",
+        "ta": "2013-இல் ஆலய வாழ்வு - புகைப்படம் 12"
+      },
+      "width": {
+        "$numberInt": "1619"
+      },
+      "height": {
+        "$numberInt": "862"
+      },
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAIABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAAIE/8QAHxAAAgEEAgMAAAAAAAAAAAAAAQIAAwURMRIhInHw/8QAFQEBAQAAAAAAAAAAAAAAAAAAAwT/xAAYEQEAAwEAAAAAAAAAAAAAAAABAAIREv/aAAwDAQACEQMRAD8A0Vb8A7oity7IPLI3kfepdG/IArMoJLBW8tDZMRAwSWFDrJ//2Q=="
+    },
+    "coverImage": {
+      "url": "{{MEDIA}}/images/christmas-2011-photo-11.jpg",
+      "alt": {
+        "en": "Christmas 2011 - photo 11",
+        "ta": "கிறிஸ்துமஸ் 2011 - புகைப்படம் 11"
+      },
+      "width": {
+        "$numberInt": "964"
+      },
+      "height": {
+        "$numberInt": "559"
+      },
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAJABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAIF/8QAJRAAAQMBBgcAAAAAAAAAAAAAAQIDEQAEBRIhccExMjNBUXKx/8QAFQEBAQAAAAAAAAAAAAAAAAAAAwT/xAAVEQEBAAAAAAAAAAAAAAAAAAABAP/aAAwDAQACEQMRAD8AG5eLYenCTBMmYyzPjSofvQvshNplaAQopUrvx3IrLV1HtTtR7Tzr9z9NEVCBf//Z"
+    },
+    "seo": {
+      "title": {
+        "en": "Keerthanai Song Service | CSI St. Mark’s, Madipakkam",
+        "ta": "கீர்த்தனைப் பாடல் ஆராதனை | தூய மாற்கு ஆலயம்"
+      },
+      "description": {
+        "en": "Listen to the Keerthanai Song Service with Dr. C. Victor from Sunday, 22 October 2017, in the audio archive of CSI St. Mark’s Church, Madipakkam.",
+        "ta": "2017 அக்டோபர் 22 அன்று மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் டாக்டர் சி. விக்டர் வழங்கிய “கீர்த்தனைப் பாடல் ஆராதனை” ஒலிப்பதிவைக் கேளுங்கள்."
+      },
+      "keywords": [
+        "keerthanai song service",
+        "கீர்த்தனைப் பாடல் ஆராதனை",
+        "dr. c. victor",
+        "csi st. mark’s church madipakkam",
+        "sermon",
+        "sunday sermon",
+        "tamil sermon",
+        "listen online",
+        "church sermons madipakkam",
+        "பிரசங்கம்",
+        "ஞாயிறு செய்தி",
+        "csi church chennai",
+        "church of south india"
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0a8c82e3523612b6d19850"
+    },
+    "slug": "sermon-2017-10-08",
+    "status": "published",
+    "title": {
+      "en": "Fruitfulness of the Elderly",
+      "ta": "முதியோரின் கனிதரும் வாழ்வு"
+    },
+    "description": {
+      "en": "Sunday message, 8 October 2017 - Rev. J. Raja Freeman.",
+      "ta": "2017 அக்டோபர் 8 ஞாயிறு செய்தி - Rev. J. Raja Freeman."
+    },
+    "category": "sermon",
+    "fileUrl": "{{MEDIA}}/audio/20171008-message-mp3.mp3",
+    "format": "MP3",
+    "size": "38.8 MB",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1507420800000"
+      }
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795853442293"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795863127672"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "albumArtwork": {
+      "url": "{{MEDIA}}/images/church-life-in-2014-photo-76.jpg",
+      "alt": {
+        "en": "Church life in 2014 - photo 76",
+        "ta": "2014-இல் ஆலய வாழ்வு - புகைப்படம் 76"
+      },
+      "width": {
+        "$numberInt": "968"
+      },
+      "height": {
+        "$numberInt": "648"
+      },
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAALABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAwQF/8QAIhAAAgEDAwUBAAAAAAAAAAAAAQIRAAMEEjFRBRQhIkFh/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAXEQADAQAAAAAAAAAAAAAAAAAAARES/9oADAMBAAIRAxEAPwAsO0vcrnagiwwa2OBImnu5wN/UHVscqPPB5mpMd2bp9mTM29R/TJrMyPbLYHYiSPm3FFKzEf/Z"
+    },
+    "coverImage": {
+      "url": "{{MEDIA}}/images/church-life-in-2013-photo-41.jpg",
+      "alt": {
+        "en": "Church life in 2013 - photo 41",
+        "ta": "2013-இல் ஆலய வாழ்வு - புகைப்படம் 41"
+      },
+      "width": {
+        "$numberInt": "968"
+      },
+      "height": {
+        "$numberInt": "648"
+      },
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAALABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAIDBf/EACEQAAIBBAEFAQAAAAAAAAAAAAECAwAEESETBRIVIjGB/8QAFAEBAAAAAAAAAAAAAAAAAAAAAf/EABcRAAMBAAAAAAAAAAAAAAAAAAARIUH/2gAMAwEAAhEDEQA/ALQ9WEzG05GYJj1Pz8o8uvFJEJHSNCVYHQrBsyRGrgkM5yxB+7p73VrI+W7lXRyaMQqn/9k="
+    },
+    "seo": {
+      "title": {
+        "en": "Fruitfulness of the Elderly | CSI St. Mark’s, Madipakkam",
+        "ta": "முதியோரின் கனிதரும் வாழ்வு | தூய மாற்கு ஆலயம்"
+      },
+      "description": {
+        "en": "Hear Rev. J. Raja Freeman’s message “Fruitfulness of the Elderly,” recorded on 8 October 2017 at CSI St. Mark’s Church, Madipakkam.",
+        "ta": "2017 அக்டோபர் 8 அன்று மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் அருட்திரு ஜெ. ராஜா ஃப்ரீமன் வழங்கிய “முதியோரின் கனிதரும் வாழ்வு” ஒலிப்பதிவைக் கேளுங்கள்."
+      },
+      "keywords": [
+        "fruitfulness of the elderly",
+        "முதியோரின் கனிதரும் வாழ்வு",
+        "rev. j. raja freeman",
+        "csi st. mark’s church madipakkam",
+        "sermon",
+        "sunday sermon",
+        "tamil sermon",
+        "listen online",
+        "church sermons madipakkam",
+        "பிரசங்கம்",
+        "ஞாயிறு செய்தி",
+        "csi church chennai",
+        "church of south india"
+      ]
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b0a8c86e3523612b6d19867"
+    },
+    "slug": "sermon-2017-10-01",
+    "status": "published",
+    "title": {
+      "en": "Witness of the People of God",
+      "ta": "தேவ மக்களின் சாட்சி"
+    },
+    "description": {
+      "en": "Sunday message, 1 October 2017 - Rev. Moses.",
+      "ta": "2017 அக்டோபர் 1 ஞாயிறு செய்தி - Rev. Moses."
+    },
+    "category": "sermon",
+    "fileUrl": "{{MEDIA}}/audio/20171001-message-mp3.mp3",
+    "format": "MP3",
+    "size": "23.5 MB",
+    "publishedAt": {
+      "$date": {
+        "$numberLong": "1506816000000"
+      }
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1795853446022"
+      }
+    },
+    "updatedAt": {
+      "$date": {
+        "$numberLong": "1795863127687"
+      }
+    },
+    "__v": {
+      "$numberInt": "0"
+    },
+    "albumArtwork": {
+      "url": "{{MEDIA}}/images/csi-st-marks-church-2023-photo-10.jpg",
+      "alt": {
+        "en": "CSI St. Mark's Church, 2023 - photo 10",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், 2023 - புகைப்படம் 10"
+      },
+      "width": {
+        "$numberInt": "816"
+      },
+      "height": {
+        "$numberInt": "698"
+      },
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAOABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABQMG/8QAIhAAAgEEAgEFAAAAAAAAAAAAAQMCAAQFERIxIRMyQXHw/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAL/xAAVEQEBAAAAAAAAAAAAAAAAAAAAAf/aAAwDAQACEQMRAD8ALsnTW6Eox2FkHzv9qtJhsqzIucJrXArA9vZoO6gqymfSSOS4hhkZnyOtaqSMgwwncJhBUknoEnlsjv6+KmD/2Q=="
+    },
+    "coverImage": {
+      "url": "{{MEDIA}}/images/palm-sunday-2019-photo-4.jpg",
+      "alt": {
+        "en": "Palm Sunday 2019 - photo 4",
+        "ta": "குருத்தோலை ஞாயிறு 2019 - புகைப்படம் 4"
+      },
+      "width": {
+        "$numberInt": "1024"
+      },
+      "height": {
+        "$numberInt": "768"
+      },
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAMABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAABAX/xAAgEAABAwQCAwAAAAAAAAAAAAABAgMRAAQhMRJRBRQi/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgP/xAAWEQEBAQAAAAAAAAAAAAAAAAABABH/2gAMAwEAAhEDEQA/AA+MtuDZduFthsDIWqCJ0Y3VN5+5WhbrayOfyUDSOwO6ILNn2W5STmMmZwasBIS2kAQAam5kgv/Z"
+    },
+    "seo": {
+      "title": {
+        "en": "Witness of the People of God | CSI St. Mark’s, Madipakkam",
+        "ta": "தேவ மக்களின் சாட்சி | தூய மாற்கு ஆலயம்"
+      },
+      "description": {
+        "en": "Listen to Rev. Moses’ Sunday sermon “Witness of the People of God” from 1 October 2017 at CSI St. Mark’s Church, Madipakkam.",
+        "ta": "2017 அக்டோபர் 1 அன்று மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் அருட்திரு மோசஸ் வழங்கிய “தேவ மக்களின் சாட்சி” ஒலிப்பதிவைக் கேளுங்கள்."
+      },
+      "keywords": [
+        "witness of the people of god",
+        "தேவ மக்களின் சாட்சி",
+        "rev. moses",
+        "csi st. mark’s church madipakkam",
+        "sermon",
+        "sunday sermon",
+        "tamil sermon",
+        "listen online",
+        "church sermons madipakkam",
+        "பிரசங்கம்",
+        "ஞாயிறு செய்தி",
+        "csi church chennai",
+        "church of south india"
+      ]
+    }
+  }
+]

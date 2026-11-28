@@ -71,6 +71,7 @@ export function ResourceListPage<T extends WithIdStatus>({
   searchPlaceholder,
   emptyTitle,
   emptyHint,
+  query,
 }: {
   title: string;
   description?: string;
@@ -99,6 +100,11 @@ export function ResourceListPage<T extends WithIdStatus>({
   emptyTitle?: string;
   /** Supporting line under `emptyTitle`. */
   emptyHint?: string;
+  /**
+   * Fixed filters sent with every list request - e.g. `{ category: "sermon" }`
+   * for a page that shows one slice of a collection.
+   */
+  query?: Record<string, string>;
 }) {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
@@ -110,6 +116,7 @@ export function ResourceListPage<T extends WithIdStatus>({
 
   const { data, isLoading, isError, error, refetch, isFetching } =
     useResourceList<T>(apiPath, {
+      ...query,
       page,
       pageSize: 20,
       search: debouncedSearch || undefined,

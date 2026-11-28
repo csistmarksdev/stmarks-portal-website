@@ -223,21 +223,37 @@ export interface Announcement extends BaseEntity {
 /* Downloads                                                                  */
 /* -------------------------------------------------------------------------- */
 
-export type DownloadCategory = "bulletin" | "form" | "document";
+/** `sermon`: a recorded sermon or message, uploaded as audio (MP3 / M4A). */
+export type DownloadCategory = "bulletin" | "form" | "document" | "sermon";
 
 export const DOWNLOAD_CATEGORIES: readonly DownloadCategory[] = [
   "bulletin",
   "form",
   "document",
+  "sermon",
 ] as const;
 
 export const DOWNLOAD_CATEGORY_LABELS: Record<DownloadCategory, string> = {
   bulletin: "Bulletin",
   form: "Form",
   document: "Document",
+  sermon: "Sermon",
 };
 
+/** Default description for a numbered photo in a church album. */
+export function albumPhotoAlt(title: Partial<LocalizedText> | undefined, number: number): LocalizedText {
+  const en = title?.en?.trim() || title?.ta?.trim();
+  const ta = title?.ta?.trim() || en;
+  return {
+    en: en ? `${en} - photo ${number}` : "",
+    ta: ta ? `${ta} - புகைப்படம் ${number}` : "",
+  };
+}
+
 export interface DownloadFile extends BaseEntity {
+  coverImage?: ImageAsset | null;
+  albumArtwork?: ImageAsset | null;
+  seo?: SeoMeta;
   title: LocalizedText;
   description?: LocalizedText;
   category: DownloadCategory;

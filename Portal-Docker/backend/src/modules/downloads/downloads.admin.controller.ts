@@ -32,7 +32,7 @@ export class DownloadsAdminController {
   list(
     @Query() query: PaginationQueryDto,
     @Query("status") status?: PublishStatus,
-    @Query("category") category?: DownloadCategory,
+    @Query("category") category?: DownloadCategory | "non-sermon",
   ) {
     return this.downloads.listAdmin(
       query.page ?? 1,

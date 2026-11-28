@@ -24,6 +24,7 @@ import {
   youTubeId,
 } from "../../common/utils/video";
 import { AuditService } from "../audit/audit.service";
+import { headBytes, heicToJpeg, isHeic } from "./heic";
 import { MediaEntity, type MediaDocument } from "./schemas/media.schema";
 import { slugify } from "../../common/utils/slugify";
 
@@ -46,6 +47,39 @@ const VIDEO_MIMES = new Set([
   "video/ogg",
   "video/quicktime",
 ]);
+
+/*
+ * Image processing sized for a small server (production runs in 1 GB).
+ *
+ * libvips otherwise starts a thread per core for every operation and keeps an
+ * operation cache in memory. An upload's thumbnail and blur preview are
+ * one-off work that gains nothing from either, so: one thread, no cache - a
+ * steadier CPU and less resident memory. SHARP_CONCURRENCY raises it on a
+ * bigger machine.
+ */
+sharp.concurrency(Number(process.env.SHARP_CONCURRENCY ?? 1));
+sharp.cache(false);
+
+/**
+ * Formats every browser plays in an `<audio>` tag: recorded sermons and
+ * messages. MP3 is what the church's recordings are; M4A is what a phone's
+ * voice recorder produces.
+ */
+const AUDIO_MIMES = new Set(["audio/mpeg", "audio/mp4"]);
+
+/**
+ * Whether the bytes really are MP3 / M4A, whatever the upload claimed.
+ *
+ * The same rule images follow (they must decode with sharp): the declared
+ * type is only the client's word. MP3 opens with an ID3 tag or an MPEG frame
+ * sync (eleven set bits); M4A is an ISO media file with `ftyp` at offset 4.
+ */
+function looksLikeAudio(buffer: Buffer, mimeType: string): boolean {
+  if (buffer.length < 12) return false;
+  if (mimeType === "audio/mp4") return buffer.subarray(4, 8).toString("latin1") === "ftyp";
+  if (buffer.subarray(0, 3).toString("latin1") === "ID3") return true;
+  return buffer[0] === 0xff && (buffer[1] & 0xe0) === 0xe0;
+}
 
 const DOCUMENT_MIMES = new Set([
   "application/msword",
@@ -141,6 +175,8 @@ const EXTENSION_FOR_MIME: Record<string, string> = {
   "video/webm": ".webm",
   "video/ogg": ".ogv",
   "video/quicktime": ".mov",
+  "audio/mpeg": ".mp3",
+  "audio/mp4": ".m4a",
   "application/pdf": ".pdf",
   "application/msword": ".doc",
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document": ".docx",
@@ -194,6 +230,7 @@ export class MediaService {
   private kindOf(mimeType: string): MediaKind {
     if (IMAGE_MIMES.has(mimeType)) return "image";
     if (VIDEO_MIMES.has(mimeType)) return "video";
+    if (AUDIO_MIMES.has(mimeType)) return "audio";
     if (mimeType === "application/pdf") return "pdf";
     if (DOCUMENT_MIMES.has(mimeType)) return "document";
     throw new BadRequestException(`Unsupported file type: ${mimeType}`);
@@ -224,8 +261,9 @@ export class MediaService {
     }
   }
 
+  /** A recorded sermon runs to tens of megabytes, like a video clip, so it shares video's ceiling. */
   private limitFor(kind: MediaKind): number {
-    return kind === "video" ? this.maxVideoBytes : this.maxBytes;
+    return kind === "video" || kind === "audio" ? this.maxVideoBytes : this.maxBytes;
   }
 
   /**
@@ -240,7 +278,19 @@ export class MediaService {
     nameHint?: string,
   ): Promise<MediaItem> {
     try {
-      return await this.store(file, alt, actor, nameHint);
+      // An iPhone photograph becomes a JPEG before anything else looks at it -
+      // but only once it is known to be within the photo limit, so an
+      // oversized file is refused before a second of decoding is spent on it.
+      let incoming = file;
+      if (await isHeic(file)) {
+        if (file.size > this.maxBytes) {
+          throw new BadRequestException(
+            `That photo is ${humanFileSize(file.size)}; the limit is ${humanFileSize(this.maxBytes)}.`,
+          );
+        }
+        incoming = await heicToJpeg(file);
+      }
+      return await this.store(incoming, alt, actor, nameHint);
     } finally {
       // A streamed upload's temporary file: moved into place on success, and
       // removed here on every path that refused it.
@@ -316,7 +366,15 @@ export class MediaService {
      */
     const ext = EXTENSION_FOR_MIME[file.mimetype] ?? ".bin";
 
-    const dir = kind === "image" ? "images" : kind === "video" ? "videos" : "files";
+    // The first bytes only, read from disk for a streamed upload.
+    if (kind === "audio" && !looksLikeAudio(await headBytes(file), file.mimetype)) {
+      throw new BadRequestException(
+        "That file is not a readable MP3 or M4A recording, whatever its name or type says.",
+      );
+    }
+
+    const dir =
+      kind === "image" ? "images" : kind === "video" ? "videos" : kind === "audio" ? "audio" : "files";
     // `christmas-carol-service.jpg` rather than a bare UUID: a descriptive
     // file name is one of the signals image search reads. A name already in
     // use gets -2, -3…

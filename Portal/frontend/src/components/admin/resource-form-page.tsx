@@ -439,7 +439,7 @@ export function ResourceFormPage({
    * photo stream. Placed here rather than after the page, so they line up
    * with the form instead of trailing below both columns.
    */
-  belowWriting?: ReactNode;
+  belowWriting?: ReactNode | ((title?: LocalizedText) => ReactNode);
   /**
    * Extra fields sent with a create - a new album's photos, chosen before the
    * album exists, so it is created whole in one request.
@@ -631,7 +631,7 @@ export function ResourceFormPage({
               <CardContent className="space-y-6">{renderGroups(seoFields, "")}</CardContent>
             </Card>
           )}
-          {belowWriting}
+          {typeof belowWriting === "function" ? belowWriting(values.title as LocalizedText | undefined) : belowWriting}
         </div>
 
         {/* `min-w-0`, like the writing column: on a phone the two stack in one

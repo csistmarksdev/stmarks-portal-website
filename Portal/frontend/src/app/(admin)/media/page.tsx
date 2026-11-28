@@ -11,6 +11,8 @@ import { PageHeader } from "@/components/admin/page-header";
 import { SeoFileNamesDialog } from "@/components/admin/seo-file-names-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -25,6 +27,8 @@ export default function MediaPage() {
   const fileInput = useRef<HTMLInputElement>(null);
   const queryClient = useQueryClient();
   const { can } = useAuth();
+  const [editing, setEditing] = useState<MediaItem | null>(null);
+  const [alt, setAlt] = useState({ en: "", ta: "" });
   const [namesOpen, setNamesOpen] = useState(false);
 
   const { data, isLoading } = useQuery({
@@ -39,6 +43,18 @@ export default function MediaPage() {
   });
 
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ["media"] });
+
+  const saveAlt = useMutation({
+    mutationFn: (id: string) => api.patch<MediaItem>(`/admin/media/${id}`, {
+      alt: { en: alt.en.trim(), ta: alt.ta.trim() },
+    }),
+    onSuccess: () => {
+      void invalidate();
+      setEditing(null);
+      toast.success("Alt text saved");
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
 
   const upload = useMutation({
     mutationFn: async (file: File) => {
@@ -101,6 +117,28 @@ export default function MediaPage() {
           ) : undefined
         }
       />
+
+      <Dialog open={!!editing} onOpenChange={(open) => { if (!open && !saveAlt.isPending) setEditing(null); }}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Edit alt text</DialogTitle>
+            <DialogDescription>{editing?.filename}</DialogDescription>
+          </DialogHeader>
+          <form className="space-y-4" onSubmit={(event) => {
+            event.preventDefault();
+            if (editing && !saveAlt.isPending) saveAlt.mutate(editing.id);
+          }}>
+            {(["en", "ta"] as const).map((lang) => (
+              <div key={lang} className="space-y-1.5">
+                <Label htmlFor={`alt-${lang}`}>{lang === "en" ? "English" : "Tamil"}</Label>
+                <Input id={`alt-${lang}`} lang={lang} value={alt[lang]}
+                  onChange={(event) => setAlt({ ...alt, [lang]: event.target.value })} />
+              </div>
+            ))}
+            <Button type="submit" disabled={saveAlt.isPending}>Save alt text</Button>
+          </form>
+        </DialogContent>
+      </Dialog>
 
       <SeoFileNamesDialog open={namesOpen} onOpenChange={setNamesOpen} />
 
@@ -218,6 +256,12 @@ export default function MediaPage() {
                     {item.width && item.height ? `${item.width}×${item.height} · ` : ""}
                     {formatDate(item.createdAt)}
                   </p>
+                  {item.kind === "image" && can("media.write") && (
+                    <Button type="button" variant="outline" size="sm" onClick={() => {
+                      setAlt({ en: item.alt?.en ?? "", ta: item.alt?.ta ?? "" });
+                      setEditing(item);
+                    }}>Edit alt text</Button>
+                  )}
                 </div>
               </div>
             ))}

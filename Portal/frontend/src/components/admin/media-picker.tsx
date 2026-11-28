@@ -176,7 +176,7 @@ export function MediaLibraryDialog({
             multiple={multiple}
             accept={
               kind === "image"
-                ? "image/*"
+                ? "image/*,.heic,.heif"
                 : kind === "pdf"
                   ? "application/pdf"
                   : kind === "audio"

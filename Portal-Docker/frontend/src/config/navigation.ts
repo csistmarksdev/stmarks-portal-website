@@ -8,6 +8,7 @@ import {
   ConstructionIcon,
   DownloadIcon,
   FileClockIcon,
+  HeadphonesIcon,
   ImageIcon,
   ImagesIcon,
   InboxIcon,
@@ -59,6 +60,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { href: "/gallery", label: "Gallery", icon: ImagesIcon },
       { href: "/announcements", label: "Announcements", short: "Notices", icon: BellIcon },
       { href: "/downloads", label: "Downloads", icon: DownloadIcon },
+      { href: "/listen-online", label: "Listen online", short: "Listen", icon: HeadphonesIcon },
     ],
   },
   {

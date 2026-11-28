@@ -8,7 +8,7 @@ export type MediaDocument = HydratedDocument<MediaEntity>;
 
 @Schema({ timestamps: true, collection: "media" })
 export class MediaEntity {
-  @Prop({ required: true, enum: ["image", "video", "pdf", "document"], index: true })
+  @Prop({ required: true, enum: ["image", "video", "audio", "pdf", "document"], index: true })
   kind: MediaKind;
 
   /** Path relative to the upload root, e.g. "images/abc.jpg". */

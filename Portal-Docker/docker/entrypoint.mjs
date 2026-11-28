@@ -41,6 +41,7 @@ import { totalmem } from "node:os";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer, request as httpRequest } from "node:http";
 import { createConnection } from "node:net";
+import { pipeline } from "node:stream";
 import { join } from "node:path";
 import { URL } from "node:url";
 
@@ -479,7 +480,18 @@ function startRouter() {
         { host: "127.0.0.1", port, path: req.url, method: req.method, headers },
         (upstreamRes) => {
           res.writeHead(upstreamRes.statusCode ?? 502, upstreamRes.headers);
-          upstreamRes.pipe(res);
+          /*
+           * `pipeline`, not `pipe`. When a visitor goes away mid-download (a
+           * tab closed, an image scrolled past, an optimiser timing out),
+           * `pipe` only unhooks itself: the connection to the app is left
+           * open and paused, its unread response sitting in kernel buffers.
+           * One per abandoned download, they piled up by the hundred - 158
+           * at once on a 1 GB server - until the kernel ran out of TCP
+           * memory ("TCP: out of memory") and *every* response crawled, a
+           * 200 KB photograph taking 30 s. `pipeline` destroys both ends when
+           * either one ends early.
+           */
+          pipeline(upstreamRes, res, () => {});
         },
       );
     } catch (error) {
@@ -505,8 +517,12 @@ function startRouter() {
       );
     });
 
-    // A client that disconnects mid-request must not leave the upstream open.
+    // A client that disconnects mid-request must not leave the upstream open -
+    // whether it goes before the response has started or while it streams.
     req.on("error", () => upstream.destroy());
+    res.on("close", () => {
+      if (!res.writableFinished) upstream.destroy();
+    });
 
     // Streamed, not buffered: uploads and media downloads pass straight
     // through without being held in memory.

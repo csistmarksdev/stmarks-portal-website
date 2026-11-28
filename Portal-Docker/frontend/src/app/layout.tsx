@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Fraunces, Inter, Noto_Sans_Tamil, Noto_Serif_Tamil } from "next/font/google";
 
 import { Providers } from "@/lib/providers";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
@@ -17,6 +17,28 @@ const fraunces = Fraunces({
   variable: "--font-fraunces",
   display: "swap",
   axes: ["opsz"],
+});
+
+/*
+ * Tamil faces - Inter and Fraunces carry no Tamil, so without these Tamil
+ * text falls back to whatever the machine has. Loaded here because next/font
+ * only runs in server modules; `preload: false` so no page downloads them
+ * until it actually sets Tamil in them (the recording preview does).
+ */
+const tamilSerif = Noto_Serif_Tamil({
+  subsets: ["tamil"],
+  weight: ["600", "700"],
+  variable: "--font-tamil-serif",
+  display: "swap",
+  preload: false,
+});
+
+const tamilSans = Noto_Sans_Tamil({
+  subsets: ["tamil"],
+  weight: ["400", "500"],
+  variable: "--font-tamil-sans",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -58,7 +80,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${fraunces.variable}`}
+      className={`${inter.variable} ${fraunces.variable} ${tamilSerif.variable} ${tamilSans.variable}`}
       suppressHydrationWarning
     >
       <head>

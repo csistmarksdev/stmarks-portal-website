@@ -97,6 +97,7 @@ export class DownloadsService {
       bulletin: all.filter((file) => file.category === "bulletin"),
       form: all.filter((file) => file.category === "form"),
       document: all.filter((file) => file.category === "document"),
+      sermon: all.filter((file) => file.category === "sermon"),
     };
   }
 
@@ -107,11 +108,11 @@ export class DownloadsService {
     pageSize: number,
     search?: string,
     status?: PublishStatus,
-    category?: DownloadCategory,
+    category?: DownloadCategory | "non-sermon",
   ): Promise<Paginated<WithStatus<DownloadFile>>> {
     const filter: FilterQuery<DownloadEntity> = {};
     if (status) filter.status = status;
-    if (category) filter.category = category;
+    if (category) filter.category = category === "non-sermon" ? { $ne: "sermon" } : category;
     if (search) {
       filter.$or = [
         { "title.en": containsInsensitive(search) },

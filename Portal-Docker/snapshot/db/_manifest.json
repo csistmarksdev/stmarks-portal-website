@@ -1,23 +1,29 @@
 {
-  "capturedAt": "2026-08-13T12:46:24.348Z",
-  "source": "mongodb://***@10.147.18.1:27017/csistmc-portal?authSource=admin",
+  "capturedAt": "2026-11-28T11:20:19.052Z",
+  "source": "Church CMS public content",
   "collections": {
-    "announcements": 6,
-    "audit_logs": 435,
-    "blog_posts": 10,
-    "church_singletons": 8,
-    "contact_messages": 1,
-    "downloads": 0,
-    "events": 6,
-    "fellowships": 7,
-    "gallery_albums": 6,
+    "announcements": 7,
+    "audit_logs": 0,
+    "blog_posts": 5,
+    "chat_conversations": 0,
+    "chat_messages": 0,
+    "church_singletons": 3,
+    "contact_messages": 0,
+    "downloads": 8,
+    "events": 9,
+    "fellowships": 6,
+    "gallery_albums": 16,
     "leaders": 1,
-    "media": 96,
-    "users": 1
+    "media": 499,
+    "notifications": 0,
+    "roles": 0,
+    "site_settings": 0,
+    "users": 0
   },
-  "documents": 577,
+  "documents": 554,
   "uploads": {
-    "files": 376,
-    "bytes": 15591730
-  }
+    "files": 1205,
+    "bytes": 589872431
+  },
+  "note": "Public church content and media. Operational records are excluded."
 }

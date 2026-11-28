@@ -25,6 +25,7 @@ import {
   youTubeId,
 } from "../../common/utils/video";
 import { AuditService } from "../audit/audit.service";
+import { headBytes, heicToJpeg, isHeic } from "./heic";
 import { MediaEntity, type MediaDocument } from "./schemas/media.schema";
 
 const IMAGE_MIMES = new Set([
@@ -46,6 +47,18 @@ const VIDEO_MIMES = new Set([
   "video/ogg",
   "video/quicktime",
 ]);
+
+/*
+ * Image processing sized for a small server (production runs in 1 GB).
+ *
+ * libvips otherwise starts a thread per core for every operation and keeps an
+ * operation cache in memory. An upload's thumbnail and blur preview are
+ * one-off work that gains nothing from either, so: one thread, no cache - a
+ * steadier CPU and less resident memory. SHARP_CONCURRENCY raises it on a
+ * bigger machine.
+ */
+sharp.concurrency(Number(process.env.SHARP_CONCURRENCY ?? 1));
+sharp.cache(false);
 
 /**
  * Formats every browser plays in an `<audio>` tag: recorded sermons and
@@ -264,6 +277,18 @@ export class MediaService {
     actor: AuthenticatedUser,
     nameHint?: string,
   ): Promise<MediaItem> {
+    // An iPhone photograph becomes a JPEG before anything else looks at it -
+    // but only once it is known to be within the photo limit, so an oversized
+    // file is refused before a second of decoding is spent on it.
+    if (await isHeic(file)) {
+      if (file.size > this.maxBytes) {
+        throw new BadRequestException(
+          `That photo is ${humanFileSize(file.size)}; the limit is ${humanFileSize(this.maxBytes)}.`,
+        );
+      }
+      file = await heicToJpeg(file);
+    }
+
     const kind = this.kindOf(file.mimetype);
 
     const limit = this.limitFor(kind);
@@ -305,7 +330,7 @@ export class MediaService {
      */
     const ext = EXTENSION_FOR_MIME[file.mimetype] ?? ".bin";
 
-    if (kind === "audio" && !looksLikeAudio(file.buffer, file.mimetype)) {
+    if (kind === "audio" && !looksLikeAudio(await headBytes(file), file.mimetype)) {
       throw new BadRequestException(
         "That file is not a readable MP3 or M4A recording, whatever its name or type says.",
       );

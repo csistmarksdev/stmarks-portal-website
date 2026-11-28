@@ -14,6 +14,7 @@ export default function DownloadsPage() {
       eyebrow="Papers & forms"
       description="Sunday bulletins, application forms and church documents. File size and format come from the upload itself."
       apiPath="/admin/downloads"
+      query={{ category: "non-sermon" }}
       routeBase="/downloads"
       label="Download"
       searchPlaceholder="Search files…"
