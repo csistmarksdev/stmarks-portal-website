@@ -353,7 +353,7 @@ export class MediaRenameService implements OnModuleInit {
   /** Every stored file, as `images/x.jpg` - names a rename must not take. */
   private async filesOnDisk(): Promise<string[]> {
     const paths: string[] = [];
-    for (const dir of ["images", "videos", "files", "thumbs"]) {
+    for (const dir of ["images", "videos", "audio", "files", "thumbs"]) {
       const names = await readdir(join(this.uploadRoot, dir)).catch(() => [] as string[]);
       for (const name of names) paths.push(`${dir}/${name}`);
     }

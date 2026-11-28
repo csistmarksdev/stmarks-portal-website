@@ -47,6 +47,27 @@ const VIDEO_MIMES = new Set([
   "video/quicktime",
 ]);
 
+/**
+ * Formats every browser plays in an `<audio>` tag: recorded sermons and
+ * messages. MP3 is what the church's recordings are; M4A is what a phone's
+ * voice recorder produces.
+ */
+const AUDIO_MIMES = new Set(["audio/mpeg", "audio/mp4"]);
+
+/**
+ * Whether the bytes really are MP3 / M4A, whatever the upload claimed.
+ *
+ * The same rule images follow (they must decode with sharp): the declared
+ * type is only the client's word. MP3 opens with an ID3 tag or an MPEG frame
+ * sync (eleven set bits); M4A is an ISO media file with `ftyp` at offset 4.
+ */
+function looksLikeAudio(buffer: Buffer, mimeType: string): boolean {
+  if (buffer.length < 12) return false;
+  if (mimeType === "audio/mp4") return buffer.subarray(4, 8).toString("latin1") === "ftyp";
+  if (buffer.subarray(0, 3).toString("latin1") === "ID3") return true;
+  return buffer[0] === 0xff && (buffer[1] & 0xe0) === 0xe0;
+}
+
 const DOCUMENT_MIMES = new Set([
   "application/msword",
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -141,6 +162,8 @@ const EXTENSION_FOR_MIME: Record<string, string> = {
   "video/webm": ".webm",
   "video/ogg": ".ogv",
   "video/quicktime": ".mov",
+  "audio/mpeg": ".mp3",
+  "audio/mp4": ".m4a",
   "application/pdf": ".pdf",
   "application/msword": ".doc",
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document": ".docx",
@@ -194,6 +217,7 @@ export class MediaService {
   private kindOf(mimeType: string): MediaKind {
     if (IMAGE_MIMES.has(mimeType)) return "image";
     if (VIDEO_MIMES.has(mimeType)) return "video";
+    if (AUDIO_MIMES.has(mimeType)) return "audio";
     if (mimeType === "application/pdf") return "pdf";
     if (DOCUMENT_MIMES.has(mimeType)) return "document";
     throw new BadRequestException(`Unsupported file type: ${mimeType}`);
@@ -224,8 +248,9 @@ export class MediaService {
     }
   }
 
+  /** A recorded sermon runs to tens of megabytes, like a video clip, so it shares video's ceiling. */
   private limitFor(kind: MediaKind): number {
-    return kind === "video" ? this.maxVideoBytes : this.maxBytes;
+    return kind === "video" || kind === "audio" ? this.maxVideoBytes : this.maxBytes;
   }
 
   /**
@@ -280,7 +305,14 @@ export class MediaService {
      */
     const ext = EXTENSION_FOR_MIME[file.mimetype] ?? ".bin";
 
-    const dir = kind === "image" ? "images" : kind === "video" ? "videos" : "files";
+    if (kind === "audio" && !looksLikeAudio(file.buffer, file.mimetype)) {
+      throw new BadRequestException(
+        "That file is not a readable MP3 or M4A recording, whatever its name or type says.",
+      );
+    }
+
+    const dir =
+      kind === "image" ? "images" : kind === "video" ? "videos" : kind === "audio" ? "audio" : "files";
     // `christmas-carol-service.jpg` rather than a bare UUID: a descriptive
     // file name is one of the signals image search reads. A name already in
     // use gets -2, -3…

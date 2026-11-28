@@ -174,7 +174,15 @@ export function MediaLibraryDialog({
             type="file"
             hidden
             multiple={multiple}
-            accept={kind === "image" ? "image/*" : kind === "pdf" ? "application/pdf" : undefined}
+            accept={
+              kind === "image"
+                ? "image/*"
+                : kind === "pdf"
+                  ? "application/pdf"
+                  : kind === "audio"
+                    ? "audio/mpeg,audio/mp4,.mp3,.m4a"
+                    : undefined
+            }
             onChange={(event) => {
               const files = Array.from(event.target.files ?? []);
               if (files.length) upload.mutate(files);

@@ -97,6 +97,7 @@ export class DownloadsService {
       bulletin: all.filter((file) => file.category === "bulletin"),
       form: all.filter((file) => file.category === "form"),
       document: all.filter((file) => file.category === "document"),
+      sermon: all.filter((file) => file.category === "sermon"),
     };
   }
 

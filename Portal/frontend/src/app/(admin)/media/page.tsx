@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { MediaItem, MediaKind, Paginated } from "@portal/shared";
-import { FileIcon, ImageIcon, PlayIcon, Trash2Icon, UploadIcon, WandSparklesIcon } from "lucide-react";
+import { FileIcon, ImageIcon, MusicIcon, PlayIcon, Trash2Icon, UploadIcon, WandSparklesIcon } from "lucide-react";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 
@@ -137,6 +137,7 @@ export default function MediaPage() {
           <option value="">All types</option>
           <option value="image">Images</option>
           <option value="video">Videos</option>
+          <option value="audio">Audio</option>
           <option value="pdf">PDFs</option>
           <option value="document">Documents</option>
         </Select>
@@ -178,6 +179,13 @@ export default function MediaPage() {
                         </span>
                       </span>
                     </>
+                  ) : item.kind === "audio" ? (
+                    <div className="flex size-full flex-col items-center justify-center gap-3 p-3">
+                      <MusicIcon className="size-10 text-muted-foreground" />
+                      {/* `preload="none"`: a sermon is tens of megabytes, and a
+                          grid of them must not start downloading on sight. */}
+                      <audio src={item.url} controls preload="none" className="w-full" />
+                    </div>
                   ) : (
                     <div className="grid size-full place-items-center">
                       <FileIcon className="size-10 text-muted-foreground" />

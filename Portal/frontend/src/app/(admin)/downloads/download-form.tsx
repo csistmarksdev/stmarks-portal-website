@@ -40,7 +40,17 @@ interface FileRef {
   size: string;
 }
 
-export function DownloadForm({ id }: { id?: string }) {
+export function DownloadForm({
+  id,
+  presetCategory,
+  returnTo = "/downloads",
+}: {
+  id?: string;
+  /** A new record starts in this category - "Listen online" opens as a sermon. */
+  presetCategory?: DownloadCategory;
+  /** Where Back and a first save return to. */
+  returnTo?: string;
+}) {
   const router = useRouter();
   const isEdit = Boolean(id);
   const { data, isLoading } = useResourceItem<WithStatus<DownloadFile>>(
@@ -54,7 +64,7 @@ export function DownloadForm({ id }: { id?: string }) {
 
   const [title, setTitle] = useState<LocalizedText>({ en: "", ta: "" });
   const [description, setDescription] = useState<LocalizedText>({ en: "", ta: "" });
-  const [category, setCategory] = useState<DownloadCategory>("bulletin");
+  const [category, setCategory] = useState<DownloadCategory>(presetCategory ?? "bulletin");
   const [publishedAt, setPublishedAt] = useState("");
   const [fellowshipSlug, setFellowshipSlug] = useState("");
   const [status, setStatus] = useState<PublishStatus>("draft");
@@ -100,7 +110,7 @@ export function DownloadForm({ id }: { id?: string }) {
       if (asStatus) setStatus(asStatus);
     } else {
       await create.mutateAsync(payload);
-      router.push("/downloads");
+      router.push(returnTo);
     }
   };
 
@@ -110,7 +120,7 @@ export function DownloadForm({ id }: { id?: string }) {
 
 
   const actionProps = {
-    backHref: "/downloads",
+    backHref: returnTo,
     // Changes waiting on a live item are reviewed like a new submission.
     savedStatus: revision ? ("pending" as const) : (data?.status as PublishStatus | undefined),
     onSave: () => void submit(),
@@ -195,7 +205,9 @@ export function DownloadForm({ id }: { id?: string }) {
                   <span className="min-w-0">
                     <span className="block text-sm font-medium text-foreground">Choose a file</span>
                     <span className="block text-xs text-muted-foreground">
-                      A PDF from the media library, or upload a new one
+                      {category === "sermon"
+                        ? "An MP3 or M4A recording from the media library, or upload a new one"
+                        : "A PDF from the media library, or upload a new one"}
                     </span>
                   </span>
                 </button>
@@ -203,7 +215,8 @@ export function DownloadForm({ id }: { id?: string }) {
               <MediaLibraryDialog
                 open={pickerOpen}
                 onOpenChange={setPickerOpen}
-                kind="pdf"
+                // A sermon is a recording; everything else here is a document.
+                kind={category === "sermon" ? "audio" : "pdf"}
                 onSelect={(items) => {
                   const item = items[0];
                   if (item) {

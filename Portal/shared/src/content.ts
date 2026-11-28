@@ -223,18 +223,21 @@ export interface Announcement extends BaseEntity {
 /* Downloads                                                                  */
 /* -------------------------------------------------------------------------- */
 
-export type DownloadCategory = "bulletin" | "form" | "document";
+/** `sermon`: a recorded sermon or message, uploaded as audio (MP3 / M4A). */
+export type DownloadCategory = "bulletin" | "form" | "document" | "sermon";
 
 export const DOWNLOAD_CATEGORIES: readonly DownloadCategory[] = [
   "bulletin",
   "form",
   "document",
+  "sermon",
 ] as const;
 
 export const DOWNLOAD_CATEGORY_LABELS: Record<DownloadCategory, string> = {
   bulletin: "Bulletin",
   form: "Form",
   document: "Document",
+  sermon: "Sermon",
 };
 
 export interface DownloadFile extends BaseEntity {
