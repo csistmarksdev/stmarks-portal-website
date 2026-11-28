@@ -30,7 +30,7 @@ pages: 33 pages, 25 posts, 30 events and 21 photo albums.
 | --- | --- |
 | **"Marg Malar" monthly magazine** (20 posts) | Each issue is printed *"For Private Circulation only"* and lists members' birthdays, wedding anniversaries, home addresses and phone numbers, and quiz scores with children's names. Only 5 of the 20 PDFs still exist anyway (the other links return error pages, and April–July 2017 all point at the September 2016 issue). |
 | **News & Events: birthdays and anniversaries** (~270 entries) | Members' personal dates. |
-| **Sermon recordings** (12 mp3s, 2017–2018) and the **audio archive list** (75 sermons, 2015–2017, no recordings) | The Portal cannot store audio. **The mp3s disappear when the old site goes down.** If the church wants to keep them, download them from the old *Audio* page first, or put them on the YouTube channel. |
+| **Six of the twelve sermon recordings** (the 2018 ones) and the **audio archive list** (75 sermons, 2015–2017) | The 2018 files now return the old host's error page, and the archive list never had recordings attached. The six that survive were imported - see *Sermons* below. |
 | **Events** (2017–2018) | Routine weekly services and VBS days with no description; all long past. |
 | **Needs** (building-fund appeal with bank details) | The church has been built. Re-publishing account details that may have changed would be risky. |
 | **Aayar Madal** (pastor's letter) | A Lent 2020 letter signed by the former presbyter, announcing a confirmation class for that year. It cannot stand under the current presbyter's name. |
@@ -148,3 +148,22 @@ Most of the 2023 photographs and the 2013 VBS photographs are 1800–3900 px wid
 | downloads | documents-04 | VBS 2013 - Bible exhibition |
 | downloads | documents-05 | Church life 2014 - a reading |
 | downloads | documents-06 | Church life 2014 - a reading |
+
+## Sermons - "Listen online"
+
+The Portal now stores audio (MP3 and M4A, up to the video size limit) and has a **Listen online** section: a view of Downloads in the new `sermon` category, whose file picker offers recordings. On the website they appear under Downloads → Sermons, each with a player that loads only when pressed.
+
+Imported from the old site's *Audio* page - the six recordings that still exist:
+
+| Preached | Title | Preacher |
+| --- | --- | --- |
+| 1 Oct 2017 | Witness of the People of God | Rev. Moses |
+| 8 Oct 2017 | Fruitfulness of the Elderly | Rev. J. Raja Freeman |
+| 22 Oct 2017 | Keerthanai Song Service | Dr. C. Victor |
+| 5 Nov 2017 | World Sunday School Day | Mr. Vittal |
+| 12 Nov 2017 | Nurturing in Faith | Rev. J. Raja Freeman |
+| 19 Nov 2017 | Treasure in Clay Jars | Mr. Joseph Stephen |
+
+## The data set the Portal image ships with
+
+The import was run against a **local** Portal loaded from a backup of production, then captured with `Portal/backend/scripts/export-demo-data.mjs --skip-archived` into `Portal/backend/seed-data/` (records, in git) and `Portal/backend/seed-assets/` (≈560 MB of photographs and recordings, **git-ignored**). A new installation fills an empty database from them on first boot; an existing one is not touched, so production gets the content by running the import against it once it runs a Portal version with audio support.

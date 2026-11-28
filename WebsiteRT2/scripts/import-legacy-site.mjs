@@ -8,6 +8,15 @@
  *                            straight away instead of leaving them as drafts
  *        --replace-timings   with --apply: overwrite the service timings even
  *                            though some live rows are not known placeholders
+ *        --weekly-verse      set the weekly verse to the old site's
+ *        --archive-samples   archive the sample/test items listed in
+ *                            legacy-site/archive.json (reversible)
+ *        --complete          all four of the above
+ *        --backup-dir <dir>  required with --apply: a full Portal backup is
+ *                            downloaded here before anything is written
+ *
+ * Also creates the old site's special occasions as past events (Holy Week,
+ * Easter, the anniversary, VBS, the Mission and Harvest Festivals of 2018).
  *
  * What it moves, and where it came from, is set out in
  * docs/legacy-site-migration.md. In short:
@@ -55,8 +64,18 @@ const EMAIL = process.env.PORTAL_ADMIN_EMAIL;
 const PASSWORD = process.env.PORTAL_ADMIN_PASSWORD;
 
 const APPLY = process.argv.includes("--apply");
-const PUBLISH = process.argv.includes("--publish");
-const REPLACE_TIMINGS = process.argv.includes("--replace-timings");
+/** Everything below at once: the full replacement of the sample content. */
+const COMPLETE = process.argv.includes("--complete");
+const PUBLISH = COMPLETE || process.argv.includes("--publish");
+const REPLACE_TIMINGS = COMPLETE || process.argv.includes("--replace-timings");
+const ARCHIVE_SAMPLES = COMPLETE || process.argv.includes("--archive-samples");
+const SET_VERSE = COMPLETE || process.argv.includes("--weekly-verse");
+
+/** Where the pre-import backup is saved. Required with --apply. */
+const BACKUP_DIR = (() => {
+  const at = process.argv.indexOf("--backup-dir");
+  return at > -1 ? process.argv[at + 1] : process.env.PORTAL_BACKUP_DIR;
+})();
 
 /** Photos per POST /admin/gallery/:id/photos - keeps each request small. */
 const PHOTO_BATCH = 20;
@@ -79,6 +98,7 @@ const MIME_BY_EXTENSION = {
   ".gif": "image/gif",
   ".webp": "image/webp",
   ".pdf": "application/pdf",
+  ".mp3": "audio/mpeg",
 };
 
 const archive = JSON.parse(readFileSync(path.join(here, "legacy-site/archive.json"), "utf8"));
@@ -377,7 +397,12 @@ async function findBySlug(resource, slug) {
     return slugs.includes(slug) ? { slug } : null;
   }
   const list = await request("GET", `/admin/${resource}?search=${encodeURIComponent(slug)}&pageSize=100`);
-  return itemsOf(list).find((r) => r.slug === slug) ?? null;
+  const hit = itemsOf(list).find((r) => r.slug === slug);
+  if (hit) return hit;
+  // Not every collection's search covers the slug (downloads search titles
+  // only), and a miss here means a duplicate - so confirm against the list.
+  const all = await request("GET", `/admin/${resource}?pageSize=100`);
+  return itemsOf(all).find((r) => r.slug === slug) ?? null;
 }
 
 async function createDraft(resource, slug, body) {
@@ -475,6 +500,111 @@ async function importDownload(download) {
   log.write(`${download.slug} - created${PUBLISH ? " and published" : " as a draft"}`);
 }
 
+/* -------------------------------------------------------------------------- */
+/* Backup, events, weekly verse, sample archive                               */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * A full Portal backup, downloaded before anything is written. The import
+ * refuses to start without one: archiving and replacing are reversible inside
+ * the Portal, but a backup is what makes the whole run reversible at once.
+ */
+async function takeBackup() {
+  log.section("Backup");
+  const ticket = await request("POST", "/admin/backup");
+  const relative = ticket.downloadPath.replace(/^\/?v1/, "");
+  const url = `${API}${relative.startsWith("/") ? "" : "/"}${relative}`;
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`backup download → ${response.status}`);
+  const bytes = Buffer.from(await response.arrayBuffer());
+  if (bytes.length < 1024 || bytes.subarray(0, 2).toString() !== "PK") {
+    throw new Error("backup download is not a zip archive");
+  }
+  mkdirSync(BACKUP_DIR, { recursive: true });
+  const target = path.join(BACKUP_DIR, ticket.filename);
+  writeFileSync(target, bytes);
+  console.log(`  saved ${ticket.size} → ${target}`);
+}
+
+async function importEvent(event) {
+  const existing = await findBySlug("events", event.slug);
+  if (existing) {
+    log.skip(`${event.slug} - exists`);
+    return;
+  }
+  if (!APPLY) {
+    log.write(`${event.slug} - would create${PUBLISH ? " and publish" : " as a draft"}`);
+    return;
+  }
+  const { slug, ...body } = event;
+  const created = await createDraft("events", slug, body);
+  await publish("events", created.id);
+  log.write(`${slug} - created${PUBLISH ? " and published" : " as a draft"}`);
+}
+
+async function importWeeklyVerse(verse) {
+  log.section("Weekly verse");
+  // The Sunday that starts the current week, in Chennai.
+  const now = new Date(Date.now() + 5.5 * 3600e3);
+  now.setUTCDate(now.getUTCDate() - now.getUTCDay());
+  const weekOf = now.toISOString().slice(0, 10);
+
+  const live = await request("GET", "/church/weekly-verse").catch(() => null);
+  if (live?.reference?.en === verse.reference.en) {
+    log.skip(`already ${verse.reference.en}`);
+    return;
+  }
+  if (!SET_VERSE) {
+    log.skip(`live verse is ${live?.reference?.en ?? "unset"} - re-run with --weekly-verse to set ${verse.reference.en}`);
+    return;
+  }
+  if (!APPLY) {
+    log.write(`would replace ${live?.reference?.en ?? "unset"} with ${verse.reference.en} (week of ${weekOf})`);
+    return;
+  }
+  await request("PUT", "/admin/church/weekly-verse", { ...verse, weekOf });
+  log.write(`set ${verse.reference.en} (week of ${weekOf})`);
+}
+
+/**
+ * Archives the sample and test items listed in archive.json. Archived, never
+ * deleted: an archived record leaves the public site and can be restored from
+ * the Portal with one click. Only the exact slugs listed are touched.
+ */
+async function archiveSamples(samples) {
+  for (const [resource, slugs] of Object.entries(samples)) {
+    log.section(`Archive samples: ${resource} (${slugs.length})`);
+    if (!ARCHIVE_SAMPLES) {
+      log.skip("re-run with --archive-samples to archive these");
+      continue;
+    }
+    const all = APPLY
+      ? itemsOf(await request("GET", `/admin/${resource}?pageSize=100`))
+      : itemsOf(await request("GET", `/${resource}?pageSize=100`));
+    for (const slug of slugs) {
+      const item = all.find((r) => r.slug === slug);
+      if (!item) {
+        log.skip(`${slug} - not found`);
+        continue;
+      }
+      if (item.status === "archived") {
+        log.skip(`${slug} - already archived`);
+        continue;
+      }
+      if (!APPLY) {
+        log.write(`${slug} - would archive`);
+        continue;
+      }
+      try {
+        await request("PATCH", `/admin/${resource}/${item.id}/status`, { status: "archived" });
+        log.write(`${slug} - archived`);
+      } catch (error) {
+        log.fail(slug, error);
+      }
+    }
+  }
+}
+
 async function each(title, records, fn) {
   log.section(`${title} (${records.length})`);
   for (const record of records) {
@@ -501,9 +631,13 @@ async function main() {
     if (!EMAIL || !PASSWORD) {
       throw new Error("--apply needs PORTAL_ADMIN_EMAIL and PORTAL_ADMIN_PASSWORD");
     }
+    if (!BACKUP_DIR) {
+      throw new Error("--apply needs --backup-dir <folder> (or PORTAL_BACKUP_DIR) for the pre-import backup");
+    }
     const auth = await request("POST", "/auth/login", { email: EMAIL, password: PASSWORD });
     accessToken = auth.accessToken;
     console.log(`Signed in  : ${auth.user?.email ?? EMAIL}`);
+    await takeBackup();
   }
 
   const [{ FELLOWSHIPS }, { SERVICE_TIMINGS }] = await Promise.all([
@@ -516,6 +650,13 @@ async function main() {
   await each("Photo albums", archive.albums, importAlbum);
   await each("Video album", [archive.videoAlbum], importAlbum);
   await each("Downloads", archive.downloads, importDownload);
+  // Sermon recordings: downloads in the `sermon` category - "Listen online"
+  // in the Portal. Needs a Portal that accepts audio uploads.
+  await each("Sermons (Listen online)", archive.sermons ?? [], importDownload);
+  await each("Events", archive.events ?? [], importEvent);
+  if (archive.weeklyVerse) await importWeeklyVerse(archive.weeklyVerse);
+  // Last, so the site is never left with neither the samples nor the real content.
+  if (archive.samples) await archiveSamples(archive.samples);
 
   console.log(
     `\n\x1b[1mDone.\x1b[0m ${APPLY ? "written" : "would write"} ${tally.written}, ` +

@@ -2449,5 +2449,357 @@
       "category": "form",
       "publishedAt": "2017-10-01"
     }
+  ],
+  "events": [
+    {
+      "slug": "ash-wednesday-2018",
+      "title": {
+        "en": "Ash Wednesday Service",
+        "ta": "சாம்பல் புதன் ஆராதனை"
+      },
+      "summary": {
+        "en": "An early-morning service at the start of Lent.",
+        "ta": "தவக்காலத் தொடக்கத்தில் அதிகாலை ஆராதனை."
+      },
+      "description": [
+        {
+          "en": "The congregation gathered at dawn on Ash Wednesday to begin the season of Lent together.",
+          "ta": "தவக்காலத்தை ஒன்றாகத் தொடங்க, சாம்பல் புதனன்று அதிகாலையில் சபை கூடியது."
+        }
+      ],
+      "startDate": "2018-02-14T06:30:00+05:30",
+      "endDate": "2018-02-14T07:30:00+05:30",
+      "location": {
+        "en": "CSI St. Mark's Church, Madipakkam",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
+      },
+      "featured": false
+    },
+    {
+      "slug": "maundy-thursday-2018",
+      "title": {
+        "en": "Maundy Thursday Service",
+        "ta": "பெரிய வியாழன் ஆராதனை"
+      },
+      "summary": {
+        "en": "An evening service remembering the Last Supper.",
+        "ta": "இயேசுவின் கடைசி இராப்போஜனத்தை நினைவுகூரும் மாலை ஆராதனை."
+      },
+      "description": [
+        {
+          "en": "On the Thursday of Holy Week the congregation gathered in the evening to remember the Lord's Supper.",
+          "ta": "பரிசுத்த வாரத்தின் வியாழக்கிழமை மாலை, கர்த்தருடைய இராப்போஜனத்தை நினைவுகூர சபை கூடியது."
+        }
+      ],
+      "startDate": "2018-03-29T19:00:00+05:30",
+      "endDate": "2018-03-29T20:30:00+05:30",
+      "location": {
+        "en": "CSI St. Mark's Church, Madipakkam",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
+      },
+      "featured": false
+    },
+    {
+      "slug": "good-friday-2018",
+      "title": {
+        "en": "Good Friday Service",
+        "ta": "புனித வெள்ளி ஆராதனை"
+      },
+      "summary": {
+        "en": "The three-hour service of the Passion.",
+        "ta": "இயேசுவின் பாடுகளை நினைவுகூரும் மூன்று மணி நேர ஆராதனை."
+      },
+      "description": [
+        {
+          "en": "From late morning into the afternoon the congregation kept the hours of the Cross on Good Friday.",
+          "ta": "புனித வெள்ளியன்று முற்பகல் முதல் பிற்பகல் வரை சபை சிலுவையின் நேரங்களை அனுசரித்தது."
+        }
+      ],
+      "startDate": "2018-03-30T11:30:00+05:30",
+      "endDate": "2018-03-30T15:00:00+05:30",
+      "location": {
+        "en": "CSI St. Mark's Church, Madipakkam",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
+      },
+      "featured": false
+    },
+    {
+      "slug": "easter-dawn-service-2018",
+      "title": {
+        "en": "Easter Dawn Service",
+        "ta": "ஈஸ்டர் அதிகாலை ஆராதனை"
+      },
+      "summary": {
+        "en": "Celebrating the Resurrection before sunrise.",
+        "ta": "சூரிய உதயத்திற்கு முன் உயிர்த்தெழுதலைக் கொண்டாடுதல்."
+      },
+      "description": [
+        {
+          "en": "The congregation gathered before dawn on Easter Day to celebrate the Resurrection of our Lord.",
+          "ta": "ஈஸ்டர் திருநாளன்று அதிகாலையில் நம் ஆண்டவரின் உயிர்த்தெழுதலைக் கொண்டாட சபை கூடியது."
+        }
+      ],
+      "startDate": "2018-04-01T04:30:00+05:30",
+      "endDate": "2018-04-01T07:00:00+05:30",
+      "location": {
+        "en": "CSI St. Mark's Church, Madipakkam",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
+      },
+      "featured": false
+    },
+    {
+      "slug": "easter-prayer-walk-2018",
+      "title": {
+        "en": "Easter Prayer Walk",
+        "ta": "ஈஸ்டர் ஜெப நடை"
+      },
+      "summary": {
+        "en": "An afternoon prayer walk on Easter Day.",
+        "ta": "ஈஸ்டர் திருநாள் பிற்பகல் ஜெப நடை."
+      },
+      "description": [
+        {
+          "en": "On the afternoon of Easter Day members walked together through the neighbourhood in prayer.",
+          "ta": "ஈஸ்டர் திருநாள் பிற்பகலில் உறுப்பினர்கள் ஒன்றாகச் சுற்றுப்புறம் முழுவதும் ஜெபத்துடன் நடந்தனர்."
+        }
+      ],
+      "startDate": "2018-04-01T15:00:00+05:30",
+      "endDate": "2018-04-01T17:00:00+05:30",
+      "location": {
+        "en": "CSI St. Mark's Church, Madipakkam",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
+      },
+      "featured": false
+    },
+    {
+      "slug": "church-anniversary-2018",
+      "title": {
+        "en": "Church Anniversary",
+        "ta": "ஆலய ஆண்டு விழா"
+      },
+      "summary": {
+        "en": "Celebrating the founding of St. Mark's on St. Mark's Day, 1993.",
+        "ta": "1993 தூய மாற்கு திருநாளன்று தொடங்கிய ஆலயத்தின் ஆண்டு விழா."
+      },
+      "description": [
+        {
+          "en": "The congregation celebrated the anniversary of its first service, held on St. Mark's Day, 25 April 1993.",
+          "ta": "1993 ஏப்ரல் 25 தூய மாற்கு திருநாளன்று நடைபெற்ற முதல் ஆராதனையின் ஆண்டு நிறைவைச் சபை கொண்டாடியது."
+        }
+      ],
+      "startDate": "2018-04-22T08:00:00+05:30",
+      "endDate": "2018-04-22T13:00:00+05:30",
+      "location": {
+        "en": "CSI St. Mark's Church, Madipakkam",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
+      },
+      "featured": false
+    },
+    {
+      "slug": "vacation-bible-school-2018",
+      "title": {
+        "en": "Vacation Bible School 2018",
+        "ta": "விடுமுறை வேதாகமப் பள்ளி 2018"
+      },
+      "summary": {
+        "en": "Ten mornings of Bible stories, songs and activities for the children of Madipakkam.",
+        "ta": "மடிப்பாக்கக் குழந்தைகளுக்கான பத்து நாள் காலை வேதாகமக் கதைகள், பாடல்கள், செயல்பாடுகள்."
+      },
+      "description": [
+        {
+          "en": "Every May the church runs a Vacation Bible School as an outreach to the children in and around Madipakkam; children of all faiths take part. In 2018 it ran each morning from 3 to 12 May.",
+          "ta": "ஒவ்வொரு மே மாதமும் மடிப்பாக்கத்தையும் சுற்றுவட்டாரத்தையும் சேர்ந்த குழந்தைகளுக்காக ஆலயம் விடுமுறை வேதாகமப் பள்ளி நடத்துகிறது; எல்லா மதத்தையும் சேர்ந்த குழந்தைகள் பங்கேற்கின்றனர். 2018-இல் மே 3 முதல் 12 வரை ஒவ்வொரு காலையும் நடைபெற்றது."
+        }
+      ],
+      "startDate": "2018-05-03T08:30:00+05:30",
+      "endDate": "2018-05-12T11:30:00+05:30",
+      "fellowshipSlug": "sunday-school",
+      "location": {
+        "en": "CSI St. Mark's Church, Madipakkam",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
+      },
+      "featured": false
+    },
+    {
+      "slug": "mission-festival-2018",
+      "title": {
+        "en": "Mission Festival and Sales",
+        "ta": "மிஷன் பண்டிகையும் விற்பனையும்"
+      },
+      "summary": {
+        "en": "Holy Communion, followed by stalls raising funds for the Diocese's missions.",
+        "ta": "திருவிருந்து ஆராதனையும், பேராயத்தின் மிஷன் பணிகளுக்கு நிதி திரட்டும் கடைகளும்."
+      },
+      "description": [
+        {
+          "en": "A Holy Communion service, followed by the fellowships' stalls and sales in aid of the missions of the CSI Diocese of Madras.",
+          "ta": "திருவிருந்து ஆராதனையைத் தொடர்ந்து, சி.எஸ்.ஐ. சென்னைப் பேராயத்தின் மிஷன் பணிகளுக்காக ஐக்கியங்களின் கடைகளும் விற்பனையும் நடைபெற்றன."
+        }
+      ],
+      "startDate": "2018-07-08T08:30:00+05:30",
+      "endDate": "2018-07-08T12:30:00+05:30",
+      "location": {
+        "en": "CSI St. Mark's Church, Madipakkam",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
+      },
+      "featured": false
+    },
+    {
+      "slug": "harvest-festival-2018",
+      "title": {
+        "en": "Harvest Festival",
+        "ta": "அறுப்பின் பண்டிகை"
+      },
+      "summary": {
+        "en": "Thanksgiving for the year's blessings, with stalls and the auction.",
+        "ta": "ஆண்டின் ஆசீர்வாதங்களுக்கான ஸ்தோத்திரப் பண்டிகை, கடைகளும் ஏலமும்."
+      },
+      "description": [
+        {
+          "en": "The congregation's thanksgiving for the year's blessings: worship, the offering of first fruits, and the fellowships' stalls and auction.",
+          "ta": "ஆண்டின் ஆசீர்வாதங்களுக்காக சபையின் ஸ்தோத்திரப் பண்டிகை: ஆராதனை, முதற்பலன் காணிக்கை, ஐக்கியங்களின் கடைகளும் ஏலமும்."
+        }
+      ],
+      "startDate": "2018-09-09T08:00:00+05:30",
+      "endDate": "2018-09-09T13:00:00+05:30",
+      "location": {
+        "en": "CSI St. Mark's Church, Madipakkam",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
+      },
+      "featured": false
+    }
+  ],
+  "weeklyVerse": {
+    "reference": {
+      "en": "Isaiah 65:24",
+      "ta": "ஏசாயா 65:24"
+    },
+    "text": {
+      "en": "Before they call, I will answer.",
+      "ta": "அவர்கள் கூப்பிடுகிறதற்கு முன்னே நான் மறுஉத்தரவு கொடுப்பேன்."
+    }
+  },
+  "samples": {
+    "events": [
+      "womens-fellowship-day-2027",
+      "christmas-carol-service-2026",
+      "youth-retreat-2026",
+      "sample-harvest-festival",
+      "easter-sunrise-service-2026",
+      "sunday-school-annual-day-2026"
+    ],
+    "blog": [
+      "youth-fellowship-retreat-notes",
+      "building-a-home-together",
+      "easter-sunrise-2026-reflection",
+      "hands-that-serve-womens-fellowship",
+      "sunday-school-annual-day-report",
+      "early-mornings-mens-fellowship",
+      "why-we-sing-in-two-languages",
+      "praying-through-the-week",
+      "small-groups-across-the-parish"
+    ],
+    "gallery": [
+      "easter-2026",
+      "sunday-school-annual-day-2026",
+      "christmas-2025",
+      "womens-fellowship-day-2025",
+      "youth-retreat-2025",
+      "harvest-festival-2025"
+    ],
+    "announcements": [
+      "harvest-festival-offerings-now-open",
+      "sample",
+      "youth-retreat-registration-closes-25-august",
+      "choir-welcoming-new-members",
+      "church-office-hours-updated",
+      "sunday-school-reopens-after-the-break"
+    ]
+  },
+  "sermons": [
+    {
+      "slug": "sermon-2017-11-19",
+      "source": "https://csistmarks.com/wp-content/uploads/2017/11/20171119_Message.mp3",
+      "title": {
+        "en": "Treasure in Clay Jars",
+        "ta": "மண்பாண்டங்களில் பொக்கிஷம்"
+      },
+      "description": {
+        "en": "Sunday message, 19 November 2017 - Mr. Joseph Stephen.",
+        "ta": "2017 நவம்பர் 19 ஞாயிறு செய்தி - Mr. Joseph Stephen."
+      },
+      "category": "sermon",
+      "publishedAt": "2017-11-19"
+    },
+    {
+      "slug": "sermon-2017-11-12",
+      "source": "https://csistmarks.com/wp-content/uploads/2017/11/20171112_Message.mp3",
+      "title": {
+        "en": "Nurturing in Faith",
+        "ta": "விசுவாசத்தில் வளர்த்தல்"
+      },
+      "description": {
+        "en": "Sunday message, 12 November 2017 - Rev. J. Raja Freeman.",
+        "ta": "2017 நவம்பர் 12 ஞாயிறு செய்தி - Rev. J. Raja Freeman."
+      },
+      "category": "sermon",
+      "publishedAt": "2017-11-12"
+    },
+    {
+      "slug": "sermon-2017-11-05",
+      "source": "https://csistmarks.com/wp-content/uploads/2017/11/20171105_Message.mp3",
+      "title": {
+        "en": "World Sunday School Day",
+        "ta": "உலக ஞாயிறு பள்ளி தினம்"
+      },
+      "description": {
+        "en": "Sunday message, 5 November 2017 - Mr. Vittal.",
+        "ta": "2017 நவம்பர் 5 ஞாயிறு செய்தி - Mr. Vittal."
+      },
+      "category": "sermon",
+      "publishedAt": "2017-11-05"
+    },
+    {
+      "slug": "sermon-2017-10-22",
+      "source": "https://csistmarks.com/wp-content/uploads/2017/10/20171022_Message.mp3",
+      "title": {
+        "en": "Keerthanai Song Service",
+        "ta": "கீர்த்தனை பாடல் ஆராதனை"
+      },
+      "description": {
+        "en": "Sunday message, 22 October 2017 - Dr. C. Victor.",
+        "ta": "2017 அக்டோபர் 22 ஞாயிறு செய்தி - Dr. C. Victor."
+      },
+      "category": "sermon",
+      "publishedAt": "2017-10-22"
+    },
+    {
+      "slug": "sermon-2017-10-08",
+      "source": "https://csistmarks.com/wp-content/uploads/2017/10/20171008_Message.mp3",
+      "title": {
+        "en": "Fruitfulness of the Elderly",
+        "ta": "முதியோரின் கனிதரும் வாழ்வு"
+      },
+      "description": {
+        "en": "Sunday message, 8 October 2017 - Rev. J. Raja Freeman.",
+        "ta": "2017 அக்டோபர் 8 ஞாயிறு செய்தி - Rev. J. Raja Freeman."
+      },
+      "category": "sermon",
+      "publishedAt": "2017-10-08"
+    },
+    {
+      "slug": "sermon-2017-10-01",
+      "source": "https://csistmarks.com/wp-content/uploads/2017/10/20171001_Message.mp3",
+      "title": {
+        "en": "Witness of the People of God",
+        "ta": "தேவ மக்களின் சாட்சி"
+      },
+      "description": {
+        "en": "Sunday message, 1 October 2017 - Rev. Moses.",
+        "ta": "2017 அக்டோபர் 1 ஞாயிறு செய்தி - Rev. Moses."
+      },
+      "category": "sermon",
+      "publishedAt": "2017-10-01"
+    }
   ]
 }
