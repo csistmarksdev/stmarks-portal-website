@@ -23,13 +23,30 @@
  */
 import { MongoClient } from "mongodb";
 import { existsSync, mkdirSync, copyFileSync, writeFileSync, rmSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { readFileSync } from "node:fs";
 
 const ROOT = join(import.meta.dirname, "..");
 const OUT_DATA = join(ROOT, "seed-data");
 const OUT_ASSETS = join(ROOT, "seed-assets");
-const UPLOADS = join(ROOT, "uploads");
+
+/**
+ * `--skip-archived` leaves out records whose status is `archived`: content the
+ * church has retired (sample items, old notices) has no place in the data set a
+ * fresh installation starts from. Off by default, so a plain run still
+ * captures the database exactly.
+ */
+const SKIP_ARCHIVED = process.argv.includes("--skip-archived");
+
+/**
+ * The upload root, resolved exactly as the API resolves it: `UPLOAD_DIR`,
+ * relative to the backend folder, defaulting to `uploads`. Hard-coding
+ * `uploads` exported from the wrong folder whenever an installation kept its
+ * media elsewhere - every file reported "referenced but not on disk".
+ */
+function uploadsRoot() {
+  return resolve(ROOT, process.env.UPLOAD_DIR || "uploads");
+}
 
 /*
  * Content collections only.
@@ -108,6 +125,7 @@ async function main() {
   loadEnv();
   const uri = process.env.MONGODB_URI;
   if (!uri) throw new Error("MONGODB_URI is not set (expected in backend/.env)");
+  const UPLOADS = uploadsRoot();
 
   const client = new MongoClient(uri);
   await client.connect();
@@ -125,7 +143,10 @@ async function main() {
 
   for (const name of COLLECTIONS) {
     if (!present.has(name)) continue;
-    const docs = await db.collection(name).find({}).toArray();
+    const docs = await db
+      .collection(name)
+      .find(SKIP_ARCHIVED ? { status: { $ne: "archived" } } : {})
+      .toArray();
     if (docs.length === 0) continue;
 
     for (const doc of docs) {

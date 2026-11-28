@@ -23,6 +23,19 @@ out/
 #
 # The trade-off is a larger repository. That is the cheaper of the two risks.
 
+# Seed media - the files an installation's first boot unpacks.
+#
+# `backend/seed-assets/` is what `backend/scripts/export-demo-data.mjs` copies
+# out of the uploads folder alongside `backend/seed-data/` (which stays in git:
+# it is the records, a megabyte of JSON). Since the previous website's archive
+# was imported it holds ~560 MB - 480 photographs and the sermon recordings -
+# so it is kept out of the repository and travels with the Docker image
+# instead. Copies live in the image, in every Portal backup, and in the
+# uploads folder of any installation seeded from it. Re-create it by running
+# the export against a Portal that has the content. The Docker build reads it
+# from disk, so build on a machine where it is present.
+backend/seed-assets/
+
 # Logs
 *.log
 npm-debug.log*

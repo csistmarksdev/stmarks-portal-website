@@ -36,8 +36,8 @@
         "office@csistmarksmadipakkam.org"
       ],
       "officeHours": {
-        "en": "Mon-Sat, 9:00 AM - 5:00 PM",
-        "ta": "திங்கள்-சனி, காலை 9:00 - மாலை 5:00"
+        "en": "Mon–Sat, 9:00 AM – 5:00 PM",
+        "ta": "திங்கள்–சனி, காலை 9:00 – மாலை 5:00"
       },
       "socials": [
         {
@@ -53,45 +53,83 @@
     "key": "service-timings",
     "data": [
       {
-        "id": "c694c974-029b-400c-8efc-9a6be33ef0ad",
+        "id": "ba9c10f3-930f-4a8c-a3b8-93e62fbbbd88",
         "day": {
           "en": "Sunday",
           "ta": "ஞாயிறு"
         },
         "time": {
-          "en": "6:00 AM",
-          "ta": "காலை 6:00"
+          "en": "8:15 AM",
+          "ta": "காலை 8:15"
         },
+        "startTime": "08:15",
+        "endTime": "08:30",
+        "featured": null,
+        "weeks": null,
+        "service": {
+          "en": "Praise and Worship, led by the youth",
+          "ta": "துதி ஆராதனை (வாலிபர் ஐக்கியம்)"
+        },
+        "venue": {
+          "en": "Church",
+          "ta": "ஆலயம்"
+        }
+      },
+      {
+        "id": "993a8ed9-01f6-4f66-aba6-359bbccd50bf",
+        "day": {
+          "en": "Sunday",
+          "ta": "ஞாயிறு"
+        },
+        "time": {
+          "en": "8:30 AM",
+          "ta": "காலை 8:30"
+        },
+        "startTime": "08:30",
+        "endTime": null,
+        "featured": true,
+        "weeks": [
+          2,
+          4
+        ],
         "service": {
           "en": "Holy Communion",
           "ta": "திருவிருந்து ஆராதனை"
         },
         "venue": {
-          "en": "Main Sanctuary",
-          "ta": "பிரதான ஆலயம்"
+          "en": "Church",
+          "ta": "ஆலயம்"
         }
       },
       {
-        "id": "10842fd6-6103-4c14-b0ee-9b21be8f27e8",
+        "id": "1d7a5d9b-bc1a-4cff-b127-d143998cd588",
         "day": {
           "en": "Sunday",
           "ta": "ஞாயிறு"
         },
         "time": {
-          "en": "8:00 AM",
-          "ta": "காலை 8:00"
+          "en": "8:30 AM",
+          "ta": "காலை 8:30"
         },
+        "startTime": "08:30",
+        "endTime": null,
+        "featured": true,
+        "weeks": [
+          1,
+          3,
+          5
+        ],
         "service": {
-          "en": "Morning Worship",
+          "en": "Matins (Morning Worship)",
           "ta": "காலை ஆராதனை"
         },
         "venue": {
-          "en": "Main Sanctuary",
-          "ta": "பிரதான ஆலயம்"
+          "en": "Church",
+          "ta": "ஆலயம்"
         }
       },
       {
-        "id": "4090fc61-649a-4f44-b837-ac5cb3b69caa",
+        "id": "cdd10a05-1edd-4d9b-8724-b4ba5b8bafdd",
         "day": {
           "en": "Sunday",
           "ta": "ஞாயிறு"
@@ -100,56 +138,139 @@
           "en": "9:00 AM",
           "ta": "காலை 9:00"
         },
+        "startTime": "09:00",
+        "endTime": null,
+        "featured": null,
+        "weeks": null,
         "service": {
           "en": "Sunday School",
           "ta": "ஞாயிறு பள்ளி"
         },
         "venue": {
-          "en": "Parish Hall",
-          "ta": "சபை மண்டபம்"
+          "en": "Church",
+          "ta": "ஆலயம்"
         }
       },
       {
-        "id": "e66bcfb6-950a-4d01-a75c-0d74197cb74a",
+        "id": "57dbba1a-aa9b-4ae5-9228-70ff9e3f5387",
+        "day": {
+          "en": "Sunday",
+          "ta": "ஞாயிறு"
+        },
+        "time": {
+          "en": "6:00 PM",
+          "ta": "மாலை 6:00"
+        },
+        "startTime": "18:00",
+        "endTime": null,
+        "featured": null,
+        "weeks": null,
+        "service": {
+          "en": "Evening Service",
+          "ta": "மாலை ஆராதனை"
+        },
+        "venue": {
+          "en": "Church",
+          "ta": "ஆலயம்"
+        }
+      },
+      {
+        "id": "4f88f7aa-50e5-4e8d-9499-97570e4db419",
+        "day": {
+          "en": "1st of every month",
+          "ta": "ஒவ்வொரு மாதமும் 1-ஆம் தேதி"
+        },
+        "time": {
+          "en": "7:00 PM",
+          "ta": "மாலை 7:00"
+        },
+        "startTime": "19:00",
+        "endTime": null,
+        "featured": null,
+        "weeks": null,
+        "service": {
+          "en": "Holy Communion (first day of the month)",
+          "ta": "மாதத்தின் முதல் நாள் திருவிருந்து"
+        },
+        "venue": {
+          "en": "Church",
+          "ta": "ஆலயம்"
+        }
+      },
+      {
+        "id": "bc9ee738-3e72-4d14-8ac3-582e0fb23ab1",
         "day": {
           "en": "Wednesday",
           "ta": "புதன்"
         },
         "time": {
-          "en": "6:30 PM",
-          "ta": "மாலை 6:30"
+          "en": "7:00 PM",
+          "ta": "மாலை 7:00"
         },
+        "startTime": "19:00",
+        "endTime": null,
+        "featured": null,
+        "weeks": null,
         "service": {
-          "en": "Prayer Meeting",
-          "ta": "ஜெபக் கூட்டம்"
+          "en": "Campus Prayer",
+          "ta": "வளாக ஜெபம்"
         },
         "venue": {
-          "en": "Prayer Hall",
-          "ta": "ஜெப மண்டபம்"
+          "en": "Church",
+          "ta": "ஆலயம்"
         }
       },
       {
-        "id": "16e68f9f-c3bf-4205-920d-83af26b486c6",
+        "id": "43258b3f-ce74-4e37-841f-3c74a77a223a",
         "day": {
-          "en": "Friday",
-          "ta": "வெள்ளி"
+          "en": "Saturday",
+          "ta": "சனி"
         },
         "time": {
-          "en": "6:30 PM",
-          "ta": "மாலை 6:30"
+          "en": "10:00 AM",
+          "ta": "காலை 10:00"
         },
+        "startTime": "10:00",
+        "endTime": null,
+        "featured": null,
+        "weeks": [
+          2
+        ],
         "service": {
-          "en": "Bible Study",
-          "ta": "வேதாகம வகுப்பு"
+          "en": "Monthly Fasting Prayer",
+          "ta": "மாதாந்திர உபவாச ஜெபம்"
         },
         "venue": {
-          "en": "Parish Hall",
-          "ta": "சபை மண்டபம்"
+          "en": "Church",
+          "ta": "ஆலயம்"
+        }
+      },
+      {
+        "id": "d8e2e660-c4a0-423c-9a06-ad2e5ada121f",
+        "day": {
+          "en": "Saturday",
+          "ta": "சனி"
+        },
+        "time": {
+          "en": "7:00 PM",
+          "ta": "மாலை 7:00"
+        },
+        "startTime": "19:00",
+        "endTime": null,
+        "featured": null,
+        "weeks": null,
+        "service": {
+          "en": "Choir Practice",
+          "ta": "பாடகர் குழு பயிற்சி"
+        },
+        "venue": {
+          "en": "Church",
+          "ta": "ஆலயம்"
         }
       }
     ],
     "createdAt": "2026-07-23T15:05:05.019Z",
-    "updatedAt": "2026-07-26T14:23:12.272Z"
+    "updatedAt": "2026-11-28T07:57:29.019Z"
   },
   {
     "key": "history",
@@ -252,8 +373,8 @@
       },
       "body": [
         {
-          "en": "Dear friends, a church is not a building of stone and mortar but a people gathered by grace. Every week I watch this congregation live that out - in the hands raised in worship, in meals shared after service, in quiet prayers whispered for one another.",
-          "ta": "அன்பு நண்பர்களே, திருச்சபை என்பது கல்லும் சுண்ணாம்பும் கொண்ட கட்டிடம் அல்ல, கிருபையால் ஒன்றுசேர்க்கப்பட்ட மக்கள். ஒவ்வொரு வாரமும் இந்தச் சபை அதை வாழ்ந்து காட்டுவதை நான் காண்கிறேன் - ஆராதனையில் உயர்த்தப்படும் கரங்களில், ஆராதனைக்குப் பின் பகிரப்படும் உணவில், ஒருவருக்காக ஒருவர் மெல்லிய குரலில் செய்யும் ஜெபங்களில்."
+          "en": "Dear friends, a church is not a building of stone and mortar but a people gathered by grace. Every week I watch this congregation live that out — in the hands raised in worship, in meals shared after service, in quiet prayers whispered for one another.",
+          "ta": "அன்பு நண்பர்களே, திருச்சபை என்பது கல்லும் சுண்ணாம்பும் கொண்ட கட்டிடம் அல்ல, கிருபையால் ஒன்றுசேர்க்கப்பட்ட மக்கள். ஒவ்வொரு வாரமும் இந்தச் சபை அதை வாழ்ந்து காட்டுவதை நான் காண்கிறேன் — ஆராதனையில் உயர்த்தப்படும் கரங்களில், ஆராதனைக்குப் பின் பகிரப்படும் உணவில், ஒருவருக்காக ஒருவர் மெல்லிய குரலில் செய்யும் ஜெபங்களில்."
         },
         {
           "en": "If you are searching, grieving, celebrating or simply curious, I invite you to come and sit with us. You will not be asked to be anyone other than yourself.",
@@ -268,17 +389,17 @@
     "key": "weekly-verse",
     "data": {
       "reference": {
-        "en": "Psalm 23:1",
-        "ta": "சங்கீதம் 23:1"
+        "en": "Isaiah 65:24",
+        "ta": "ஏசாயா 65:24"
       },
       "text": {
-        "en": "The Lord is my shepherd; I shall not want.",
-        "ta": "கர்த்தர் என் மேய்ப்பராயிருக்கிறார்; நான் தாழ்ச்சியடையேன்."
+        "en": "Before they call, I will answer.",
+        "ta": "அவர்கள் கூப்பிடுகிறதற்கு முன்னே நான் மறுஉத்தரவு கொடுப்பேன்."
       },
-      "weekOf": "2026-07-19"
+      "weekOf": "2026-11-22"
     },
     "createdAt": "2026-07-23T15:05:05.053Z",
-    "updatedAt": "2026-07-26T14:23:12.328Z"
+    "updatedAt": "2026-11-28T07:49:01.806Z"
   },
   {
     "key": "hero-slides",

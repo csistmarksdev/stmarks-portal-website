@@ -1,0 +1,154 @@
+[
+  {
+    "slug": "family-membership-form-english",
+    "status": "published",
+    "title": {
+      "en": "Family Membership Form (English)",
+      "ta": "குடும்ப உறுப்பினர் படிவம் (ஆங்கிலம்)"
+    },
+    "description": {
+      "en": "To join the church, fill in this form for your family and hand it to the church office.",
+      "ta": "ஆலயத்தில் உறுப்பினராக, உங்கள் குடும்பத்திற்கான இந்தப் படிவத்தை நிரப்பி ஆலய அலுவலகத்தில் ஒப்படையுங்கள்."
+    },
+    "category": "form",
+    "fileUrl": "{{MEDIA}}/files/membership-form-english.pdf",
+    "format": "PDF",
+    "size": "70.1 KB",
+    "publishedAt": "2017-10-01T00:00:00.000Z",
+    "createdAt": "2026-11-28T07:49:00.586Z",
+    "updatedAt": "2026-11-28T07:49:00.591Z"
+  },
+  {
+    "slug": "family-membership-form-tamil",
+    "status": "published",
+    "title": {
+      "en": "Family Membership Form (Tamil)",
+      "ta": "குடும்ப விவரப்பட்டியல் (தமிழ்)"
+    },
+    "description": {
+      "en": "The same membership form, in Tamil.",
+      "ta": "அதே உறுப்பினர் படிவம், தமிழில்."
+    },
+    "category": "form",
+    "fileUrl": "{{MEDIA}}/files/membership-form-tamil.pdf",
+    "format": "PDF",
+    "size": "150 KB",
+    "publishedAt": "2017-10-01T00:00:00.000Z",
+    "createdAt": "2026-11-28T07:49:01.625Z",
+    "updatedAt": "2026-11-28T07:49:01.629Z"
+  },
+  {
+    "slug": "sermon-2017-11-19",
+    "status": "published",
+    "title": {
+      "en": "Treasure in Clay Jars",
+      "ta": "மண்பாண்டங்களில் பொக்கிஷம்"
+    },
+    "description": {
+      "en": "Sunday message, 19 November 2017 - Mr. Joseph Stephen.",
+      "ta": "2017 நவம்பர் 19 ஞாயிறு செய்தி - Mr. Joseph Stephen."
+    },
+    "category": "sermon",
+    "fileUrl": "{{MEDIA}}/audio/20171119-message-mp3.mp3",
+    "format": "MP3",
+    "size": "69.4 MB",
+    "publishedAt": "2017-11-19T00:00:00.000Z",
+    "createdAt": "2026-11-28T07:56:27.702Z",
+    "updatedAt": "2026-11-28T07:56:27.707Z"
+  },
+  {
+    "slug": "sermon-2017-11-12",
+    "status": "published",
+    "title": {
+      "en": "Nurturing in Faith",
+      "ta": "விசுவாசத்தில் வளர்த்தல்"
+    },
+    "description": {
+      "en": "Sunday message, 12 November 2017 - Rev. J. Raja Freeman.",
+      "ta": "2017 நவம்பர் 12 ஞாயிறு செய்தி - Rev. J. Raja Freeman."
+    },
+    "category": "sermon",
+    "fileUrl": "{{MEDIA}}/audio/20171112-message-mp3.mp3",
+    "format": "MP3",
+    "size": "56.6 MB",
+    "publishedAt": "2017-11-12T00:00:00.000Z",
+    "createdAt": "2026-11-28T07:56:31.760Z",
+    "updatedAt": "2026-11-28T07:56:31.767Z"
+  },
+  {
+    "slug": "sermon-2017-11-05",
+    "status": "published",
+    "title": {
+      "en": "World Sunday School Day",
+      "ta": "உலக ஞாயிறு பள்ளி தினம்"
+    },
+    "description": {
+      "en": "Sunday message, 5 November 2017 - Mr. Vittal.",
+      "ta": "2017 நவம்பர் 5 ஞாயிறு செய்தி - Mr. Vittal."
+    },
+    "category": "sermon",
+    "fileUrl": "{{MEDIA}}/audio/20171105-message-mp3.mp3",
+    "format": "MP3",
+    "size": "26.7 MB",
+    "publishedAt": "2017-11-05T00:00:00.000Z",
+    "createdAt": "2026-11-28T07:56:34.124Z",
+    "updatedAt": "2026-11-28T07:56:34.130Z"
+  },
+  {
+    "slug": "sermon-2017-10-22",
+    "status": "published",
+    "title": {
+      "en": "Keerthanai Song Service",
+      "ta": "கீர்த்தனை பாடல் ஆராதனை"
+    },
+    "description": {
+      "en": "Sunday message, 22 October 2017 - Dr. C. Victor.",
+      "ta": "2017 அக்டோபர் 22 ஞாயிறு செய்தி - Dr. C. Victor."
+    },
+    "category": "sermon",
+    "fileUrl": "{{MEDIA}}/audio/20171022-message-mp3.mp3",
+    "format": "MP3",
+    "size": "54.1 MB",
+    "publishedAt": "2017-10-22T00:00:00.000Z",
+    "createdAt": "2026-11-28T07:56:37.381Z",
+    "updatedAt": "2026-11-28T07:56:37.386Z"
+  },
+  {
+    "slug": "sermon-2017-10-08",
+    "status": "published",
+    "title": {
+      "en": "Fruitfulness of the Elderly",
+      "ta": "முதியோரின் கனிதரும் வாழ்வு"
+    },
+    "description": {
+      "en": "Sunday message, 8 October 2017 - Rev. J. Raja Freeman.",
+      "ta": "2017 அக்டோபர் 8 ஞாயிறு செய்தி - Rev. J. Raja Freeman."
+    },
+    "category": "sermon",
+    "fileUrl": "{{MEDIA}}/audio/20171008-message-mp3.mp3",
+    "format": "MP3",
+    "size": "38.8 MB",
+    "publishedAt": "2017-10-08T00:00:00.000Z",
+    "createdAt": "2026-11-28T07:56:40.448Z",
+    "updatedAt": "2026-11-28T07:56:40.455Z"
+  },
+  {
+    "slug": "sermon-2017-10-01",
+    "status": "published",
+    "title": {
+      "en": "Witness of the People of God",
+      "ta": "தேவ மக்களின் சாட்சி"
+    },
+    "description": {
+      "en": "Sunday message, 1 October 2017 - Rev. Moses.",
+      "ta": "2017 அக்டோபர் 1 ஞாயிறு செய்தி - Rev. Moses."
+    },
+    "category": "sermon",
+    "fileUrl": "{{MEDIA}}/audio/20171001-message-mp3.mp3",
+    "format": "MP3",
+    "size": "23.5 MB",
+    "publishedAt": "2017-10-01T00:00:00.000Z",
+    "createdAt": "2026-11-28T07:56:42.839Z",
+    "updatedAt": "2026-11-28T07:56:42.844Z"
+  }
+]
