@@ -8,7 +8,9 @@ import type { Locale } from "@/i18n/routing";
 import { getDownloadsGrouped } from "@/services";
 import type { DownloadCategory } from "@/types/content";
 
-const CATEGORIES: DownloadCategory[] = ["bulletin", "form", "document", "sermon"];
+// Sermons are not here: they have a chapter of their own after the albums
+// (`sermons-section.tsx`), where they are played rather than downloaded.
+const CATEGORIES: DownloadCategory[] = ["bulletin", "form", "document"];
 
 /**
  * Bulletins, forms and documents to take away.
@@ -27,8 +29,7 @@ export async function DownloadsSection() {
   return (
     <div id="downloads">
       {CATEGORIES.map((category, index) => {
-        // `?? []`: a Portal older than the `sermon` category returns no such
-        // group, and the site must not fall over while the two are upgraded.
+        // `?? []`: a category the Portal returned no group for.
         const files = grouped[category] ?? [];
 
         return (

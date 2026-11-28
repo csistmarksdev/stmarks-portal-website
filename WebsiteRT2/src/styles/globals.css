@@ -1077,6 +1077,20 @@ html[lang="ta"] [data-verse-text="closing"] {
 }
 
 /**
+ * Sermon player - the three-bar equaliser on the artwork while a recording
+ * plays. Hidden under reduced motion (see `motion-reduce:hidden` on it).
+ */
+@keyframes player-eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/*
  * Verse of the week.
  *
  * A very slow warm bloom behind the scripture, so the dark ground breathes
@@ -1663,45 +1677,44 @@ html[lang="ta"] [data-verse-text="closing"] {
 
 
 /*
- * ADVENT - royal purple, for the King who is coming (F-066).
+ * ADVENT - red, as at Christmas, and nothing else yet.
  *
- * The colour is taken from Scripture rather than chosen by eye. Advent opens
- * with "Behold, thy King cometh unto thee" (Zechariah 9:9, quoted at Matthew
- * 21:5 and read on Advent Sunday), and in Scripture the colour of kings is
- * purple - "purple raiment that was on the kings of Midian" (Judges 8:26). The
- * purple of the Bible (Hebrew argaman) was the dye of royal robes, a purple
- * leaning warm rather than blue, so the hue sits at 318: warmer than a
- * blue-violet, short of the crest's magenta and of Christmas red.
+ * The church asked for Advent in the red of Christmas rather than the royal
+ * purple it carried before: the four Sundays are kept as the run-up to the
+ * feast, and the site should already be wearing its colour.
  *
- * It must not read as Lent come early. Lent drains its violet toward grey on
- * ashen paper; Advent keeps its purple at full royal strength on clean, light
- * paper. Nothing is hung up yet - no snow, no garland, no ornaments; those
- * belong to the feast, which opens on Christmas Eve.
+ * But only the colour. This block is Christmas's palette - the red of every
+ * rule, eyebrow, chip and drop cap, the crimson cross and buttons, the burgundy
+ * ink grounds - on a paper a touch warmer than Christmas's snow, and that is
+ * all. None of the Christmas dressing is keyed to Advent: no snow falling, no
+ * garland or ornaments on the sections, no frosted cards. Those are hung on
+ * Christmas Eve. Advent's one picture is its own, at the foot of the page - a
+ * wreath with as many candles lit as weeks have come (`advent-scene.tsx`).
  *
  * Contrast as in every other season: `accent-700` and `primary` stay dark
  * enough for eyebrow text and white button labels, the ink grounds far darker.
  */
 html[data-season="advent"] {
-  --background: oklch(0.964 0.01 318);
-  --surface: oklch(0.995 0.004 318);
-  --surface-muted: oklch(0.938 0.016 318);
-  --border: oklch(0.886 0.022 318);
-  --sacred: oklch(0.388 0.152 318);
-  --primary: oklch(0.398 0.156 318);
-  --muted-foreground: oklch(0.496 0.022 318);
-  --foreground: oklch(0.236 0.022 318);
+  --background: oklch(0.97 0.008 22);
+  --surface: oklch(0.996 0.003 22);
+  --surface-muted: oklch(0.942 0.013 22);
+  --border: oklch(0.89 0.019 22);
+  --sacred: oklch(0.442 0.178 22);
+  --primary: oklch(0.418 0.172 22);
+  --muted-foreground: oklch(0.5 0.022 25);
+  --foreground: oklch(0.238 0.024 25);
 
-  --color-accent-200: oklch(0.878 0.056 318);
-  --color-accent-300: oklch(0.792 0.096 318);
-  --color-accent-400: oklch(0.69 0.136 318);
-  --color-accent-500: oklch(0.594 0.158 318);
-  --color-accent-600: oklch(0.506 0.164 318);
-  --color-accent-700: oklch(0.43 0.154 318);
-  --color-brand-900: oklch(0.262 0.11 318);
-  --color-sand-950: oklch(0.158 0.044 318);
+  --color-accent-200: oklch(0.888 0.062 20);
+  --color-accent-300: oklch(0.808 0.108 21);
+  --color-accent-400: oklch(0.712 0.158 22);
+  --color-accent-500: oklch(0.628 0.192 23);
+  --color-accent-600: oklch(0.532 0.196 23);
+  --color-accent-700: oklch(0.452 0.178 22);
+  --color-brand-900: oklch(0.268 0.112 22);
+  --color-sand-950: oklch(0.156 0.058 22);
 
-  --season-light: oklch(0.792 0.096 318 / 0.22);
-  --season-light-dark: oklch(0.594 0.158 318 / 0.18);
+  --season-light: oklch(0.808 0.108 21 / 0.24);
+  --season-light-dark: oklch(0.628 0.192 23 / 0.18);
 }
 
 /*
@@ -2816,12 +2829,12 @@ html:not([data-season]) [data-verse]::before {
   mix-blend-mode: screen;
 }
 
-/* Advent: the same fall of light, in its royal purple. */
+/* Advent: the same fall of light, in Christmas's red. */
 html[data-season="advent"] [data-verse]::before {
   background-image: radial-gradient(
     56% 82% at 50% -12%,
-    oklch(0.792 0.096 318 / 0.18),
-    oklch(0.594 0.158 318 / 0.06) 48%,
+    oklch(0.808 0.108 21 / 0.18),
+    oklch(0.628 0.192 23 / 0.06) 48%,
     transparent 76%
   );
 }
@@ -3303,21 +3316,21 @@ html[data-season="christmas"] {
 }
 
 /*
- * ADVENT - the arch in royal purple (Zechariah 9:9; Judges 8:26), with a clear
- * light behind it: a season of waiting for a King, not of fasting.
+ * ADVENT - the arch in Christmas's red, on a deep burgundy night: the feast's
+ * colour already, without the gold and the winter blue of the feast itself.
  */
 html[data-season="advent"] {
-  --splash-ink: oklch(0.24 0.066 318);
-  --splash-line: oklch(0.82 0.09 318);
-  --splash-point: oklch(0.74 0.13 318);
-  --splash-halo-inner: oklch(0.7 0.14 318 / 0.24);
-  --splash-halo-outer: oklch(0.82 0.09 318 / 0.1);
+  --splash-ink: oklch(0.22 0.06 22);
+  --splash-line: oklch(0.86 0.07 20);
+  --splash-point: oklch(0.72 0.18 25);
+  --splash-halo-inner: oklch(0.7 0.16 24 / 0.24);
+  --splash-halo-outer: oklch(0.86 0.07 20 / 0.1);
   --splash-rule-track: oklch(1 0 0 / 0.14);
-  --splash-rule-a: oklch(0.66 0.16 318);
-  --splash-rule-b: oklch(0.84 0.09 318);
-  --splash-ring-a: oklch(0.78 0.11 318 / 0.6);
-  --splash-ring-b: oklch(0.86 0.08 318 / 0.5);
-  --splash-type-dim: oklch(0.86 0.045 318 / 0.72);
+  --splash-rule-a: oklch(0.64 0.2 25);
+  --splash-rule-b: oklch(0.86 0.07 20);
+  --splash-ring-a: oklch(0.8 0.12 24 / 0.6);
+  --splash-ring-b: oklch(0.86 0.07 20 / 0.5);
+  --splash-type-dim: oklch(0.86 0.04 20 / 0.72);
 }
 
 /*

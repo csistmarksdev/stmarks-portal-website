@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { AshWednesdayScene } from "@/components/common/ash-wednesday-scene";
+import { AdventScene } from "@/components/common/advent-scene";
 import { ChristmasScene } from "@/components/common/christmas-scene";
 import { EasterScene } from "@/components/common/easter-scene";
 import { GoodFridayScene } from "@/components/common/good-friday-scene";
@@ -387,8 +388,9 @@ export async function SiteFooter() {
       </Container>
 
       {/*
-        The season's own scene at the foot of the page: a snowy stand of firs
-        through December, a bare wilderness through Lent and Holy Week, and
+        The season's own scene at the foot of the page: the Advent wreath, its
+        candles lit week by week, through Advent; a snowy stand of firs through
+        Christmastide; a bare wilderness through Lent and Holy Week, and
         nothing whatever the rest of the year - including Good Friday, when the
         page is stripped. Each component gates itself, so the footer is unchanged
         for most of the calendar.
@@ -396,6 +398,7 @@ export async function SiteFooter() {
         Outside the `Container` deliberately: the ground line has to reach both
         edges of the page rather than stopping at the content measure.
       */}
+      <AdventScene />
       <ChristmasScene />
       <AshWednesdayScene />
       <LentScene />

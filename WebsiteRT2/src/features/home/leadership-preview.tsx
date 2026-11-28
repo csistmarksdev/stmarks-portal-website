@@ -12,6 +12,7 @@ import { localize } from "@/lib/localize";
 import { getLeadershipPreview } from "@/services";
 import type { Leader } from "@/types/content";
 import { initials } from "@/lib/initials";
+import { blurProps } from "@/lib/image-blur";
 
 export async function LeadershipPreview() {
   const [t, tCard, leaders] = await Promise.all([
@@ -84,6 +85,7 @@ function PortraitFigure({
         {leader.image ? (
           <Image
             src={leader.image.url}
+            {...blurProps(leader.image)}
             alt={localize(leader.image.alt, locale)}
             fill
             sizes="(max-width: 640px) 80vw, (max-width: 1024px) 45vw, 30vw"

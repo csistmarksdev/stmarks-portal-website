@@ -172,7 +172,16 @@ export const MAIN_NAV: NavItem[] = [
       { labelKey: "announcements", href: ROUTES.announcements },
     ],
   },
-  { labelKey: "gallery", href: ROUTES.gallery },
+  // Sermons sit under Gallery rather than on the bar: an eighth top-level
+  // item does not fit the bar in Tamil at the `nav` breakpoint.
+  {
+    labelKey: "gallery",
+    href: ROUTES.gallery,
+    children: [
+      { labelKey: "galleryItems.albums", href: ROUTES.gallery },
+      { labelKey: "sermons", href: ROUTES.sermons },
+    ],
+  },
   { labelKey: "contact", href: ROUTES.contact },
 ];
 
@@ -183,6 +192,7 @@ export const FOOTER_QUICK_LINKS: NavChild[] = [
   { labelKey: "fellowships", href: ROUTES.fellowships },
   { labelKey: "events", href: ROUTES.events },
   { labelKey: "gallery", href: ROUTES.gallery },
+  { labelKey: "sermons", href: ROUTES.sermons },
   { labelKey: "announcements", href: ROUTES.announcements },
   { labelKey: "downloads", href: ROUTES.downloads },
   { labelKey: "contact", href: ROUTES.contact },

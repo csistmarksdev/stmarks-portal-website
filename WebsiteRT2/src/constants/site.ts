@@ -48,6 +48,7 @@ export const SECTION_IDS = {
   events: "events",
   blog: "blog",
   gallery: "gallery",
+  sermons: "sermons",
   announcements: "announcements",
   downloads: "downloads",
   contact: "contact",
@@ -117,6 +118,9 @@ export const ROUTES = {
   albumArchive: "/gallery",
   eventArchive: "/events",
   blogArchive: "/events/blog",
+  /* Sermons to listen to - a chapter of their own after the albums, no longer
+     a category inside Downloads. */
+  sermons: sectionHref(SECTION_IDS.sermons),
   announcements: sectionHref(SECTION_IDS.announcements),
   downloads: sectionHref(SECTION_IDS.downloads),
 
@@ -133,6 +137,7 @@ export const ROUTES = {
      post and fellowship at once, so these stay routes and are linked from
      their chapter above. */
   fellowship: (slug: string) => `/fellowships/${slug}`,
+  recording: (slug: string) => `/listen-online/${slug}`,
   event: (slug: string) => `/events/${slug}`,
   blogPost: (slug: string) => `/events/blog/${slug}`,
   album: (slug: string) => `/gallery/${slug}`,

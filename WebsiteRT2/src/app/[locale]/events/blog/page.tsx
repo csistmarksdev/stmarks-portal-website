@@ -8,8 +8,8 @@ import { PageMasthead } from "@/components/common/page-masthead";
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
+import { BackLink } from "@/components/common/back-link";
 import { ROUTES } from "@/constants/site";
-import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo";
 import { getBlogPosts } from "@/services";
@@ -82,10 +82,10 @@ export default async function BlogPage({
 
         <div className="mt-14 flex justify-center">
           <Button asChild variant="secondary">
-            <Link href={ROUTES.blog}>
+            <BackLink href={ROUTES.blog}>
               <ArrowLeft aria-hidden />
               {tCommon("backTo", { page: tNav("eventsItems.blog") })}
-            </Link>
+            </BackLink>
           </Button>
         </div>
       </Section>

@@ -6,9 +6,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHero } from "@/components/common/page-hero";
 import { Reveal } from "@/components/motion/reveal";
 import { Section } from "@/components/ui/section";
+import { BackLink } from "@/components/common/back-link";
 import { PhotoGrid } from "@/features/gallery/photo-grid";
 import { ROUTES } from "@/constants/site";
-import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { pageMetadata, recordSeo, sizeOf } from "@/lib/seo";
 import {
@@ -111,17 +111,17 @@ export default async function AlbumPage({
         // The album's own shots make the best backdrop for it.
         images={album.photos.slice(0, 6).map((photo) => photo.image.url)}
       >
-        <Link
+        <BackLink
           href={ROUTES.albumArchive}
           className="inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white"
         >
           <ArrowLeft aria-hidden className="size-4" />
           {tCommon("backTo", { page: tNav("gallery") })}
-        </Link>
+        </BackLink>
       </PageHero>
 
       <Section spacing="lg">
-        <Reveal>
+        <Reveal amount={0.05}>
           <PhotoGrid photos={album.photos} locale={locale} />
         </Reveal>
       </Section>

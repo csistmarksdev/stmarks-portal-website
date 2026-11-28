@@ -16,6 +16,7 @@ import type { Locale } from "@/i18n/routing";
 import { formatTime, getDateParts, getEventStatus } from "@/lib/date";
 import { localize } from "@/lib/localize";
 import { cn } from "@/lib/utils";
+import { blurProps } from "@/lib/image-blur";
 import type { ChurchEvent } from "@/types/content";
 
 export interface EventCardProps {
@@ -62,6 +63,7 @@ export async function EventCard({ event, locale, className }: EventCardProps) {
         {event.image ? (
           <Image
             src={event.image.url}
+            {...blurProps(event.image)}
             alt={localize(event.image.alt, locale)}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

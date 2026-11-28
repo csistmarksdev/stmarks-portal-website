@@ -73,6 +73,7 @@ const KNOWN_PATHS = [
   /^$/,
   /^events(?:\/blog)?(?:\/[^/]+)?$/,
   /^fellowships\/[^/]+$/,
+  /^listen-online\/[^/]+$/,
   /^gallery(?:\/[^/]+)?$/,
 ];
 

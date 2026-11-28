@@ -152,6 +152,19 @@ export function adventSunday(year: number): Day {
 }
 
 /**
+ * Which week of Advent a day is in: 1 from Advent Sunday, 2 from the second
+ * Sunday, and so on - the number of candles lit on the wreath. Clamped to 1-4,
+ * so a day outside Advent (a preview with `?season=advent`) still gets a
+ * sensible wreath.
+ */
+export function adventWeek(date: Date): number {
+  const year = date.getFullYear();
+  const today = toOrdinal({ year, month: date.getMonth() + 1, date: date.getDate() });
+  const week = Math.floor((today - toOrdinal(adventSunday(year))) / 7) + 1;
+  return Math.min(4, Math.max(1, week));
+}
+
+/**
  * What season a given day falls in.
  *
  * Ordered by precedence rather than by the calendar: Good Friday is inside Holy

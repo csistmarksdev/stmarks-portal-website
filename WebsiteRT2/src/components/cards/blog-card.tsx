@@ -16,6 +16,7 @@ import type { Locale } from "@/i18n/routing";
 import { formatDate } from "@/lib/date";
 import { localize } from "@/lib/localize";
 import { cn } from "@/lib/utils";
+import { blurProps } from "@/lib/image-blur";
 import type { BlogPost } from "@/types/content";
 
 export interface BlogCardProps {
@@ -45,6 +46,7 @@ export async function BlogCard({ post, locale, className }: BlogCardProps) {
         {post.coverImage ? (
           <Image
             src={post.coverImage.url}
+            {...blurProps(post.coverImage)}
             alt={localize(post.coverImage.alt, locale)}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

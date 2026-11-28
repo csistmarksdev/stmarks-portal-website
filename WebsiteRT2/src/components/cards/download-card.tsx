@@ -1,8 +1,11 @@
 import { ArrowDownToLine, AudioLines, FileText } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
+import { RecordingPlayer } from "@/components/common/recording-player";
 import { Card, CardTitle } from "@/components/ui/card";
 import type { Locale } from "@/i18n/routing";
+import { ROUTES } from "@/constants/site";
+import { Link } from "@/i18n/navigation";
 import { formatDate } from "@/lib/date";
 import { localize } from "@/lib/localize";
 import { cn } from "@/lib/utils";
@@ -73,7 +76,9 @@ export async function DownloadCard({
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <CardTitle className="text-lg">{title}</CardTitle>
+        <CardTitle className="text-lg">
+          {isRecording ? <Link href={ROUTES.recording(file.slug)}>{title}</Link> : title}
+        </CardTitle>
 
         {description ? (
           <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[var(--muted-foreground)]">
@@ -84,13 +89,9 @@ export async function DownloadCard({
         {isRecording ? (
           // `preload="none"`: a sermon is tens of megabytes, and a page of
           // them must not start downloading until someone presses play.
-          <audio
-            src={file.fileUrl}
-            controls
-            preload="none"
-            aria-label={title}
-            className="relative z-20 mt-4 w-full"
-          />
+          <div className="relative z-20 mt-4">
+            <RecordingPlayer title={file.title} locale={locale} src={file.fileUrl} background={file.coverImage} artwork={file.albumArtwork} />
+          </div>
         ) : null}
 
         <p className="numeric label mt-auto pt-4 text-[var(--muted-foreground)]">

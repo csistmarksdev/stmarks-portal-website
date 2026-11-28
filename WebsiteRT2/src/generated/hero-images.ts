@@ -4,7 +4,7 @@
 // and `prebuild`. Every image under `public/hero`, at any depth, in a stable
 // order. To change what is in here, add or remove photographs in that folder.
 
-/** Every hero photograph, for the splash montage. 54 at last generation. */
+/** Every hero photograph, for the splash montage. 60 at last generation. */
 export const heroImages: string[] = [
   "/hero/about/church-01.jpg",
   "/hero/about/church-02.jpg",
@@ -60,4 +60,10 @@ export const heroImages: string[] = [
   "/hero/leadership/team-04.jpg",
   "/hero/leadership/team-05.jpg",
   "/hero/leadership/team-06.jpg",
+  "/hero/sermons/preaching-01.jpg",
+  "/hero/sermons/preaching-02.jpg",
+  "/hero/sermons/preaching-03.jpg",
+  "/hero/sermons/preaching-04.jpg",
+  "/hero/sermons/preaching-05.jpg",
+  "/hero/sermons/preaching-06.jpg",
 ];

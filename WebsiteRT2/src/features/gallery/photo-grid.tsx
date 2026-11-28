@@ -1,14 +1,19 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize, Minimize, Play, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import type { Locale } from "@/i18n/routing";
 import { localize } from "@/lib/localize";
 import { cn } from "@/lib/utils";
+import { blurProps } from "@/lib/image-blur";
+import { thumbnailOf } from "@/lib/portal-media";
+import { PageNav } from "@/components/common/page-nav";
+import { usePageParam } from "@/hooks/use-page-param";
+import { useLenis } from "@/providers/lenis-provider";
 import type { GalleryPhoto, GalleryVideo } from "@/types/content";
 
 export interface PhotoGridProps {
@@ -18,6 +23,20 @@ export interface PhotoGridProps {
 }
 
 type Provider = "file" | "youtube" | "vimeo";
+
+/**
+ * Photographs per page of the grid.
+ *
+ * An album can hold well over a hundred (the new church's construction has
+ * 145), and a grid of all of them was ~11,000px tall: slow to lay out, a long
+ * way to the footer - and taller than the reveal it sits in could ever see
+ * enough of to play, so it stayed invisible. Twelve, six across on a wide
+ * screen, is a page that fits one screen: two rows on a desktop, three on a
+ * laptop, six on a phone.
+ */
+const PAGE_SIZE = 12;
+
+
 
 /** Which player an item needs - honour an explicit provider, else read the URL. */
 function resolveProvider(video: GalleryVideo): Provider {
@@ -50,6 +69,119 @@ function embedSrc(video: GalleryVideo, provider: Provider): string {
   return video.url;
 }
 
+/** Whether this browser can put an element into fullscreen (iPhone Safari cannot). */
+const noSubscribe = () => () => {};
+function useFullscreenSupported() {
+  return useSyncExternalStore(
+    noSubscribe,
+    () => Boolean(document.fullscreenEnabled),
+    () => false,
+  );
+}
+
+/** Whether the viewer is the element in fullscreen now. */
+function useIsFullscreen(target: React.RefObject<HTMLElement | null>) {
+  return useSyncExternalStore(
+    (onChange) => {
+      document.addEventListener("fullscreenchange", onChange);
+      return () => document.removeEventListener("fullscreenchange", onChange);
+    },
+    () => Boolean(target.current) && document.fullscreenElement === target.current,
+    () => false,
+  );
+}
+
+/**
+ * A tile of the grid, from the Portal's thumbnail.
+ *
+ * A tile is at most ~320px, and the 480px WebP the Portal keeps beside every
+ * upload is ~20 KB - loaded as it is, it arrives in about a second and never
+ * waits on the optimiser fetching a multi-megabyte original from the Portal's
+ * small server. If a thumbnail is ever missing, the original stands in.
+ */
+function GridThumb({ photo, alt }: { photo: GalleryPhoto; alt: string }) {
+  const thumb = thumbnailOf(photo.image.url);
+  const [failed, setFailed] = useState(false);
+  const useThumb = Boolean(thumb) && !failed;
+  return (
+    <Image
+      src={useThumb ? thumb! : photo.image.url}
+      unoptimized={useThumb}
+      onError={useThumb ? () => setFailed(true) : undefined}
+      {...blurProps(photo.image)}
+      alt={alt}
+      fill
+      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, (max-width: 1280px) 25vw, 17vw"
+      className="object-cover transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-110"
+    />
+  );
+}
+
+/**
+ * The photograph in the viewer, and what is shown until it has arrived.
+ *
+ * A full-screen photograph is the largest image on the site and the slowest:
+ * the original is fetched from the Portal's small server and resized before a
+ * byte reaches the reader, which for a big original is seconds. So the stage
+ * is never blank - the photo's own blurred preview fills its shape at once,
+ * a spinner and a word say it is coming, and the photograph fades in over
+ * both when it lands. Remounted per photo (`key`), so each starts afresh.
+ */
+function LightboxImage({
+  photo,
+  alt,
+  loadingLabel,
+}: {
+  photo: GalleryPhoto;
+  alt: string;
+  loadingLabel: string;
+}) {
+  const [loaded, setLoaded] = useState(false);
+  const blur = photo.image.blurDataURL;
+
+  return (
+    <>
+      {blur ? (
+        // eslint-disable-next-line @next/next/no-img-element -- a data: URL, nothing to optimise
+        <img
+          src={blur}
+          alt=""
+          aria-hidden
+          className={cn(
+            "absolute inset-0 h-full w-full scale-[1.02] object-contain blur-xl transition-opacity duration-500",
+            loaded ? "opacity-0" : "opacity-70",
+          )}
+        />
+      ) : null}
+
+      {!loaded ? (
+        <div role="status" className="absolute inset-0 z-10 grid place-items-center">
+          <div className="flex flex-col items-center gap-3 rounded-2xl bg-black/35 px-5 py-4 backdrop-blur-sm">
+            <span
+              aria-hidden
+              className="size-9 animate-spin rounded-full border-[3px] border-white/20 border-t-white motion-reduce:animate-none"
+            />
+            <span className="text-sm text-white/85">{loadingLabel}</span>
+          </div>
+        </div>
+      ) : null}
+
+      <Image
+        src={photo.image.url}
+        alt={alt}
+        fill
+        sizes="100vw"
+        priority
+        onLoad={() => setLoaded(true)}
+        className={cn(
+          "object-contain transition-opacity duration-500",
+          loaded ? "opacity-100" : "opacity-0",
+        )}
+      />
+    </>
+  );
+}
+
 /**
  * Masonry-ish media grid with a lightbox that pages through both photographs
  * and videos, the way Google Photos mixes stills and clips. Video items carry a
@@ -61,8 +193,37 @@ function embedSrc(video: GalleryVideo, provider: Provider): string {
 export function PhotoGrid({ photos, locale, className }: PhotoGridProps) {
   const t = useTranslations("gallery.lightbox");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const { scrollToHash } = useLenis();
 
   const isOpen = activeIndex !== null;
+
+  /*
+   * Fullscreen: the viewer itself, not the page - the browser's bar and the
+   * system's taskbar go too, and the photograph has the whole screen. Closing
+   * the viewer leaves fullscreen with it.
+   */
+  const viewerRef = useRef<HTMLDivElement>(null);
+  const canFullscreen = useFullscreenSupported();
+  const isFullscreen = useIsFullscreen(viewerRef);
+  const toggleFullscreen = useCallback(() => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void viewerRef.current?.requestFullscreen?.();
+  }, []);
+  useEffect(() => {
+    if (!isOpen && document.fullscreenElement) void document.exitFullscreen();
+  }, [isOpen]);
+  const pageCount = Math.ceil(photos.length / PAGE_SIZE);
+  // In the address (`?page=N`), so a reload or a shared link keeps the page.
+  const [page, setPage] = usePageParam(pageCount);
+  const first = page * PAGE_SIZE;
+  const shown = photos.slice(first, first + PAGE_SIZE);
+
+  /** To another page of the grid, with the grid's top brought into view. */
+  function showPage(next: number) {
+    setPage(Math.min(pageCount - 1, Math.max(0, next)));
+    // After the new page has rendered, so the measurement is of it.
+    requestAnimationFrame(() => scrollToHash("#album-photos"));
+  }
 
   /*
    * F-078: focus goes back to the thumbnail when the viewer closes. The dialog
@@ -85,14 +246,19 @@ export function PhotoGrid({ photos, locale, className }: PhotoGridProps) {
     return () => cancelAnimationFrame(frame);
   }, [activeIndex]);
 
+  /*
+   * The viewer pages through the whole album, not only the page of the grid
+   * it was opened from - and the grid follows it, so that on closing, the
+   * thumbnail focus returns to is on the page being shown.
+   */
   const goTo = useCallback(
     (direction: 1 | -1) => {
-      setActiveIndex((current) => {
-        if (current === null) return current;
-        return (current + direction + photos.length) % photos.length;
-      });
+      if (activeIndex === null) return;
+      const next = (activeIndex + direction + photos.length) % photos.length;
+      setActiveIndex(next);
+      setPage(Math.floor(next / PAGE_SIZE));
     },
-    [photos.length],
+    [activeIndex, photos.length, setPage],
   );
 
   useEffect(() => {
@@ -124,12 +290,15 @@ export function PhotoGrid({ photos, locale, className }: PhotoGridProps) {
   return (
     <>
       <ul
+        id="album-photos"
         className={cn(
-          "grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4",
+          "grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-6",
           className,
         )}
       >
-        {photos.map((photo, index) => {
+        {shown.map((photo, offset) => {
+          // The index in the whole album - what the viewer and focus use.
+          const index = first + offset;
           const alt = localize(photo.image.alt, locale);
 
           return (
@@ -145,13 +314,7 @@ export function PhotoGrid({ photos, locale, className }: PhotoGridProps) {
                 }
                 className="group relative block aspect-square w-full overflow-hidden rounded-xl bg-sand-200"
               >
-                <Image
-                  src={photo.image.url}
-                  alt={photo.video ? "" : alt}
-                  fill
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                  className="object-cover transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-110"
-                />
+                <GridThumb photo={photo} alt={photo.video ? "" : alt} />
                 <span
                   aria-hidden
                   className="absolute inset-0 bg-sand-950/0 transition-colors duration-300 group-hover:bg-sand-950/20"
@@ -174,12 +337,26 @@ export function PhotoGrid({ photos, locale, className }: PhotoGridProps) {
         })}
       </ul>
 
+      <PageNav
+        page={page}
+        pageCount={pageCount}
+        onChange={showPage}
+        label={t("pages")}
+        summary={t("showing", {
+          from: first + 1,
+          to: first + shown.length,
+          total: photos.length,
+        })}
+        className="mt-8 sm:mt-10"
+      />
+
       <Dialog
         open={isOpen}
         onOpenChange={(open) => !open && setActiveIndex(null)}
       >
         {activePhoto ? (
           <DialogContent
+            ref={viewerRef}
             showClose={false}
             /* Full-bleed: reset the centred-card positioning to a viewport-
                filling column so the viewer covers the screen like a photos app. */
@@ -200,14 +377,32 @@ export function PhotoGrid({ photos, locale, className }: PhotoGridProps) {
                 })}
               </p>
 
-              <button
-                type="button"
-                onClick={() => setActiveIndex(null)}
-                aria-label={t("close")}
-                className="grid size-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
-              >
-                <X aria-hidden className="size-5" />
-              </button>
+              <div className="flex items-center gap-2">
+                {canFullscreen ? (
+                  <button
+                    type="button"
+                    onClick={toggleFullscreen}
+                    aria-label={isFullscreen ? t("exitFullscreen") : t("fullscreen")}
+                    title={isFullscreen ? t("exitFullscreen") : t("fullscreen")}
+                    className="grid size-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+                  >
+                    {isFullscreen ? (
+                      <Minimize aria-hidden className="size-5" />
+                    ) : (
+                      <Maximize aria-hidden className="size-5" />
+                    )}
+                  </button>
+                ) : null}
+
+                <button
+                  type="button"
+                  onClick={() => setActiveIndex(null)}
+                  aria-label={t("close")}
+                  className="grid size-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+                >
+                  <X aria-hidden className="size-5" />
+                </button>
+              </div>
             </div>
 
             {/* Stage: the media fills the screen, letterboxed over the dark
@@ -238,15 +433,31 @@ export function PhotoGrid({ photos, locale, className }: PhotoGridProps) {
                 </div>
               ) : (
                 <div className="relative mx-auto h-full w-full max-w-7xl">
-                  <Image
+                  <LightboxImage
                     key={activeIndex}
-                    src={activePhoto.image.url}
+                    photo={activePhoto}
                     alt={localize(activePhoto.image.alt, locale)}
-                    fill
-                    sizes="100vw"
-                    priority
-                    className="object-contain"
+                    loadingLabel={t("loading")}
                   />
+                  {/* The neighbours, fetched while this one is looked at, so
+                      the arrows usually land on a photograph already here. */}
+                  {photos.length > 1
+                    ? [1, -1].map((step) => {
+                        const near = photos[(activeIndex! + step + photos.length) % photos.length];
+                        return near.video ? null : (
+                          <Image
+                            key={`near-${near.id}`}
+                            src={near.image.url}
+                            alt=""
+                            aria-hidden
+                            fill
+                            sizes="100vw"
+                            loading="eager"
+                            className="pointer-events-none invisible object-contain"
+                          />
+                        );
+                      })
+                    : null}
                 </div>
               )}
 

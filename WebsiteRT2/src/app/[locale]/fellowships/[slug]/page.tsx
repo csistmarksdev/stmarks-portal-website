@@ -21,10 +21,10 @@ import { Container } from "@/components/ui/container";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { Eyebrow, Heading, Prose, Text } from "@/components/ui/typography";
 import { ROUTES } from "@/constants/site";
-import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbJsonLd, JsonLd } from "@/components/seo/json-ld";
+import { BackLink } from "@/components/common/back-link";
 import { localize, localizeAll } from "@/lib/localize";
 import {
   getAlbumsByFellowship,
@@ -36,6 +36,7 @@ import {
   getFellowshipSlugs,
 } from "@/services";
 import { initials } from "@/lib/initials";
+import { blurProps } from "@/lib/image-blur";
 
 /** Prerender every fellowship in every locale. */
 export async function generateStaticParams() {
@@ -155,6 +156,7 @@ export default async function FellowshipPage({
       >
         <Image
           src={fellowship.banner.url}
+          {...blurProps(fellowship.banner)}
           alt={localize(fellowship.banner.alt, locale)}
           fill
           priority
@@ -197,16 +199,19 @@ export default async function FellowshipPage({
         <ScrollCue className="pointer-events-none absolute inset-x-0 bottom-8" />
       </section>
 
-      {/* At a glance */}
-      <Section spacing="md">
-        <Reveal>
-          <p className="label mb-5 flex items-center gap-2.5 text-[var(--muted-foreground)]">
-            <span aria-hidden className="h-px w-6 rule-section" />
-            {t("atAGlance")}
-          </p>
-          <StatLedger items={glance} />
-        </Reveal>
-      </Section>
+      {/* At a glance - only what the Portal has figures for; nothing at all
+          when it has none, rather than a heading over an empty box. */}
+      {glance.length > 0 ? (
+        <Section spacing="md">
+          <Reveal>
+            <p className="label mb-5 flex items-center gap-2.5 text-[var(--muted-foreground)]">
+              <span aria-hidden className="h-px w-6 rule-section" />
+              {t("atAGlance")}
+            </p>
+            <StatLedger items={glance} />
+          </Reveal>
+        </Section>
+      ) : null}
 
       {/* About & Vision */}
       <Section spacing="lg">
@@ -259,6 +264,7 @@ export default async function FellowshipPage({
                         {member.image ? (
                           <Image
                             src={member.image.url}
+                            {...blurProps(member.image)}
                             alt={localize(member.image.alt, locale)}
                             fill
                             sizes="(max-width: 640px) 60vw, 13rem"
@@ -435,10 +441,10 @@ export default async function FellowshipPage({
             site has had one; this was the only one without. */}
         <div className="mt-14 flex justify-center">
           <Button asChild variant="secondary">
-            <Link href={ROUTES.fellowships}>
+            <BackLink href={ROUTES.fellowships}>
               <ArrowLeft aria-hidden />
               {tCommon("backTo", { page: tNav("fellowships") })}
-            </Link>
+            </BackLink>
           </Button>
         </div>
       </Section>

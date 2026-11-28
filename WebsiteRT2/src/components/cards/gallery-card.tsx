@@ -9,6 +9,7 @@ import type { Locale } from "@/i18n/routing";
 import { formatDate } from "@/lib/date";
 import { localize } from "@/lib/localize";
 import { cn } from "@/lib/utils";
+import { blurProps } from "@/lib/image-blur";
 import type { GalleryAlbum } from "@/types/content";
 
 export interface GalleryCardProps {
@@ -58,6 +59,7 @@ export async function GalleryCard({
     >
       <Image
         src={album.cover.url}
+        {...blurProps(album.cover)}
         alt={localize(album.cover.alt, locale)}
         fill
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

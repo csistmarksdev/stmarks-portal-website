@@ -10,6 +10,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger";
 import { Button } from "@/components/ui/button";
 import { Section, SectionHeading } from "@/components/ui/section";
+import { BackLink } from "@/components/common/back-link";
 import { ROUTES } from "@/constants/site";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
@@ -132,10 +133,10 @@ export default async function EventsPage({
 
         <div className="mt-14 flex justify-center">
           <Button asChild variant="secondary">
-            <Link href={ROUTES.events}>
+            <BackLink href={ROUTES.events}>
               <ArrowLeft aria-hidden />
               {tCommon("backTo", { page: tNav("events") })}
-            </Link>
+            </BackLink>
           </Button>
         </div>
       </Section>

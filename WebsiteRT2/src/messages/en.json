@@ -48,7 +48,11 @@
     "previousPhoto": "Previous photo",
     "nextPhoto": "Next photo",
     "pauseSlideshow": "Pause slideshow",
-    "playSlideshow": "Play slideshow"
+    "playSlideshow": "Play slideshow",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "pageNumber": "Page {page}",
+    "showing": "{from}–{to} of {total}"
   },
   "nav": {
     "primary": "Primary",
@@ -90,7 +94,11 @@
       "other": "Other Fellowships"
     },
     "serviceTimes": "Service Times",
-    "showSubmenu": "Show sub-menu: {section}"
+    "showSubmenu": "Show sub-menu: {section}",
+    "sermons": "Sermons",
+    "galleryItems": {
+      "albums": "Photo Albums"
+    }
   },
   "header": {
     "planVisit": "Plan your visit"
@@ -249,9 +257,9 @@
       "subtitle": "Called to shepherd, teach and care for this congregation."
     },
     "constellation": {
-      "eyebrow": "The whole company",
-      "title": "One body, many members",
-      "subtitle": "Presbyters, office bearers and staff - every one of them sent out from the same centre.",
+      "eyebrow": "1 Corinthians 12:12",
+      "title": "The body is one and has many members",
+      "subtitle": "and all the members of the body, though many, are one body, so it is with Christ.",
       "label": "Everyone who serves this church"
     },
     "currentPastors": {
@@ -293,9 +301,9 @@
       "subtitle": "Every age and season of life has a place to grow, serve and belong."
     },
     "constellation": {
-      "eyebrow": "Belong",
-      "title": "No one keeps the faith alone",
-      "subtitle": "Every fellowship is a light of its own. What makes them a church is the lines drawn between them.",
+      "eyebrow": "Psalm 133:1",
+      "title": "Behold, how good and pleasant it is",
+      "subtitle": "when brothers dwell in unity!",
       "label": "The fellowships of this church, drawn as a constellation"
     },
     "membersLabel": "{count, plural, one {# member} other {# members}}",
@@ -345,9 +353,9 @@
       "subtitle": "Services, festivals, retreats and celebrations through the year."
     },
     "light": {
-      "eyebrow": "Before the bell",
-      "title": "The church is open long before anyone arrives",
-      "subtitle": "Every morning the light crosses the empty nave and comes to rest in the same place. Everything below is what fills the room after it.",
+      "eyebrow": "Psalm 122:1",
+      "title": "I was glad when they said to me,",
+      "subtitle": "“Let us go to the house of the Lord!”",
       "label": "A shaft of sunlight crossing the empty nave of a church and coming to rest on the cross above the altar"
     },
     "upcoming": "Upcoming Events",
@@ -381,9 +389,9 @@
       "subtitle": "Reports on our gatherings, reflections from our pastors, and testimonies from the congregation."
     },
     "reading": {
-      "eyebrow": "Kept in writing",
-      "title": "Somebody wrote all of this down",
-      "subtitle": "A parish remembers itself on paper - what was preached, what was celebrated, and what people found they had to say afterwards.",
+      "eyebrow": "Habakkuk 2:2",
+      "title": "Write the vision; make it plain",
+      "subtitle": "on tablets, so he may run who reads it.",
       "label": "Loose sheets of paper falling slowly through darkness, turning over and catching the light"
     },
     "latest": "Latest Posts",
@@ -406,9 +414,9 @@
       "subtitle": "Moments from our worship, festivals, fellowships and outreach."
     },
     "reel": {
-      "eyebrow": "Kept in pictures",
-      "title": "Somebody was there with a camera",
-      "subtitle": "Festivals, ordinary Sundays, the choir practising, the queue for lunch - whatever the parish did, somebody photographed it.",
+      "eyebrow": "Psalm 77:11",
+      "title": "I will remember the deeds of the Lord",
+      "subtitle": "yes, I will remember your wonders of old.",
       "label": "A moving wall of photographs from the parish albums, set in tall arched openings"
     },
     "albums": "Albums",
@@ -421,9 +429,31 @@
       "next": "Next",
       "close": "Close viewer",
       "playVideo": "Play video",
-      "video": "Video"
+      "video": "Video",
+      "pages": "Album pages",
+      "showing": "{from}–{to} of {total} photos",
+      "loading": "Loading photo…",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen"
     },
-    "notFound": "We could not find that album."
+    "notFound": "We could not find that album.",
+    "albumPages": "Album pages"
+  },
+  "sermons": {
+    "hero": {
+      "eyebrow": "Sermons",
+      "title": "Hear the Word preached",
+      "subtitle": "Sunday messages from the pulpit of St. Mark's, to listen to wherever you are."
+    },
+    "stage": {
+      "eyebrow": "Romans 10:17",
+      "title": "Faith comes by hearing, and hearing by the word of God",
+      "subtitle": "What was preached on a Sunday in Madipakkam is still being said. Press play, and the church is with you.",
+      "label": "The wave of a voice drawn across a dark screen, lighting up from left to right as though it were being played, with rings of sound spreading from its centre"
+    },
+    "empty": "No sermons have been added yet.",
+    "badge": "Sermon",
+    "listen": "Listen"
   },
   "announcements": {
     "meta": {
@@ -436,9 +466,9 @@
       "subtitle": "Notices, news and updates for the congregation."
     },
     "vigil": {
-      "eyebrow": "Passed on",
-      "title": "It only travels one person at a time",
-      "subtitle": "Nothing here reaches the whole parish by being posted. It reaches them because somebody told somebody.",
+      "eyebrow": "Matthew 5:16",
+      "title": "Let your light shine before others",
+      "subtitle": "so that they may see your good works and give glory to your Father who is in heaven.",
       "label": "A dark congregation holding candles, one flame passing outward from the front until the whole room is alight"
     },
     "pinned": "Pinned",
@@ -457,9 +487,9 @@
       "subtitle": "Everything you need, ready to download."
     },
     "bulletin": {
-      "eyebrow": "Take one",
-      "title": "There is always a pile by the door",
-      "subtitle": "The week's bulletin, the order of service, the form for the thing you meant to sign up for. Everything on that table is here as well.",
+      "eyebrow": "Psalm 119:105",
+      "title": "Your word is a lamp to my feet",
+      "subtitle": "and a light to my path.",
       "label": "A pile of parish bulletins on a table under a lamp, the top one lifted and carried away, and then the next"
     },
     "categories": {
@@ -482,9 +512,9 @@
       "subtitle": "Questions, prayer requests, or a note to say hello - all are welcome."
     },
     "doors": {
-      "eyebrow": "Come in",
-      "title": "The door is opened from the inside",
-      "subtitle": "You do not need an appointment, an invitation or a reason. Below is where we are and how to reach us.",
+      "eyebrow": "Revelation 3:20",
+      "title": "Behold, I stand at the door and knock",
+      "subtitle": "If anyone hears my voice and opens the door, I will come in to him and eat with him, and he with me.",
       "label": "The dark doors of a church swinging open from the inside onto daylight"
     },
     "details": {
@@ -616,6 +646,11 @@
     "ashWednesday": {
       "greeting": "Remember that you are dust, and to dust you shall return",
       "reference": "Genesis 3:19"
+    },
+    "advent": {
+      "greeting": "Prepare the way of the Lord",
+      "reference": "Isaiah 40:3",
+      "week": "{week, select, 1 {First} 2 {Second} 3 {Third} other {Fourth}} week of Advent"
     }
   },
   "privacy": {
@@ -629,5 +664,34 @@
     "board": "You may also complain to the Data Protection Board of India.",
     "officer": "Grievance Officer (personal data): {officer}, CSI St. Mark's Church, Madipakkam —",
     "footerLink": "Privacy Notice"
+  },
+  "player": {
+    "region": "Audio player: {title}",
+    "play": "Play",
+    "pause": "Pause",
+    "loading": "Loading",
+    "back": "Back 15 seconds",
+    "forward": "Forward 30 seconds",
+    "seek": "Seek",
+    "speed": "Playback speed: {rate}×",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "remaining": "{time} left",
+    "error": "This recording could not be played. Please try again later.",
+    "badge": "Sermon",
+    "repeat": "Repeat",
+    "repeatOn": "Repeat on",
+    "like": "Like",
+    "dislike": "Dislike",
+    "volume": "Volume",
+    "pip": "Picture-in-picture",
+    "fullscreen": "Fullscreen",
+    "exitFullscreen": "Exit fullscreen",
+    "pipNotice": "Playing in a floating window.",
+    "bringBack": "Bring it back",
+    "lengthHM": "{h} hr {m} min",
+    "lengthH": "{h} hr",
+    "lengthM": "{m} min",
+    "lengthS": "{s} sec"
   }
 }

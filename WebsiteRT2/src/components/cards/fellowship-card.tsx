@@ -8,6 +8,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { localize } from "@/lib/localize";
 import { cn } from "@/lib/utils";
+import { blurProps } from "@/lib/image-blur";
 import type { Fellowship } from "@/types/content";
 
 export interface FellowshipCardProps {
@@ -65,6 +66,7 @@ export async function FellowshipCard({
     >
       <Image
         src={fellowship.banner.url}
+        {...blurProps(fellowship.banner)}
         alt={localize(fellowship.banner.alt, locale)}
         fill
         sizes={sizes}

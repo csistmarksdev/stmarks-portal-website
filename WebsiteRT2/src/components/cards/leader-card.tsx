@@ -8,6 +8,7 @@ import { localize } from "@/lib/localize";
 import { cn } from "@/lib/utils";
 import type { Leader } from "@/types/content";
 import { initials } from "@/lib/initials";
+import { blurProps } from "@/lib/image-blur";
 
 export interface LeaderCardProps {
   leader: Leader;
@@ -131,6 +132,7 @@ export async function LeaderCard({
             {leader.image ? (
               <Image
                 src={leader.image.url}
+                {...blurProps(leader.image)}
                 alt={localize(leader.image.alt, locale)}
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
@@ -227,6 +229,7 @@ export async function LeaderCard({
         <CardMedia ratio="portrait">
           <Image
             src={leader.image.url}
+            {...blurProps(leader.image)}
             alt={localize(leader.image.alt, locale)}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -323,6 +326,7 @@ function Avatar({
       >
         <Image
           src={leader.image.url}
+          {...blurProps(leader.image)}
           alt={localize(leader.image.alt, locale)}
           fill
           sizes={size === "sm" ? "48px" : "112px"}

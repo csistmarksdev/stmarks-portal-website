@@ -11,8 +11,9 @@ import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { Heading, Prose, Text } from "@/components/ui/typography";
+import { BackLink } from "@/components/common/back-link";
 import { ROUTES } from "@/constants/site";
-import { getPathname, Link } from "@/i18n/navigation";
+import { getPathname } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { pageMetadata, recordSeo, sizeOf } from "@/lib/seo";
 import {
@@ -23,6 +24,7 @@ import {
 } from "@/components/seo/json-ld";
 import { formatDateTime, getEventStatus } from "@/lib/date";
 import { localize, localizeAll } from "@/lib/localize";
+import { blurProps } from "@/lib/image-blur";
 import { getEventBySlug, getEventSlugs } from "@/services";
 
 export async function generateStaticParams() {
@@ -115,6 +117,7 @@ export default async function EventDetailPage({
           <>
             <Image
               src={event.image.url}
+              {...blurProps(event.image)}
               alt={localize(event.image.alt, locale)}
               fill
               priority
@@ -130,13 +133,13 @@ export default async function EventDetailPage({
 
         <Container className="relative">
           <Reveal className="max-w-3xl">
-            <Link
+            <BackLink
               href={ROUTES.eventArchive}
               className="inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white"
             >
               <ArrowLeft aria-hidden className="size-4" />
               {tCommon("backTo", { page: tNav("events") })}
-            </Link>
+            </BackLink>
 
             <Badge variant="onDark" size="md" className="mt-6">
               {t(`status.${status}`)}

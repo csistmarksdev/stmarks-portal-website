@@ -16,6 +16,7 @@ export const CLIENT_NAMESPACES = [
   "home.hero",
   "home.welcomeSequence",
   "nav",
+  "player",
   "scripture",
   "season",
   "site",

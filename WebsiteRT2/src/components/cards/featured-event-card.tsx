@@ -8,6 +8,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { formatTime, getDateParts } from "@/lib/date";
 import { localize } from "@/lib/localize";
+import { blurProps } from "@/lib/image-blur";
 import type { ChurchEvent } from "@/types/content";
 
 export interface FeaturedEventCardProps {
@@ -41,6 +42,7 @@ export async function FeaturedEventCard({
           {event.image ? (
             <Image
               src={event.image.url}
+              {...blurProps(event.image)}
               alt={localize(event.image.alt, locale)}
               fill
               priority

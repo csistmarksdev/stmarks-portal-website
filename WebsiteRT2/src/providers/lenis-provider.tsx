@@ -40,6 +40,51 @@ const LenisContext = createContext<LenisContextValue | null>(null);
 /** True until the document's first route arrival has been handled. */
 let isFirstArrival = true;
 
+/*
+ * Where the reader was, per page, for Back and Forward.
+ *
+ * The layout turns the browser's own scroll restoration off (see
+ * `SCROLL_RESTORATION_BOOTSTRAP`) and every arrival without a fragment starts
+ * at the top - right for a new visit or a reload, wrong for Back: opening a
+ * fellowship, an album or a sermon and coming back put the reader at the very
+ * top of a ~100,000px page, with the cinematic opening to scroll through again.
+ * So the offset is written down as the reader leaves a page, and read back when
+ * Back or Forward returns to it.
+ */
+const SCROLL_STORE = "scroll-positions";
+
+/** The path of the page the reader last left by a link - see `BackLink`. */
+export const PREVIOUS_PAGE = "previous-page";
+
+function pageKey(): string {
+  return window.location.pathname + window.location.search;
+}
+
+function rememberScroll(): void {
+  try {
+    const store = JSON.parse(sessionStorage.getItem(SCROLL_STORE) ?? "{}") as Record<string, number>;
+    store[pageKey()] = Math.round(window.scrollY);
+    sessionStorage.setItem(SCROLL_STORE, JSON.stringify(store));
+  } catch {
+    /* private mode - Back starts at the top, as before */
+  }
+}
+
+function rememberedScroll(): number | null {
+  try {
+    const store = JSON.parse(sessionStorage.getItem(SCROLL_STORE) ?? "{}") as Record<string, number>;
+    const top = store[pageKey()];
+    return typeof top === "number" && top > 0 ? top : null;
+  } catch {
+    return null;
+  }
+}
+
+/** When the last Back / Forward happened - the next route arrival is that one. */
+let poppedAt = -Infinity;
+/** A document opened by Back / Forward from another site or after a full load. */
+let arrivedByHistory = false;
+
 /** Breathing room between the header's underside and the section it lands on. */
 const ANCHOR_GAP = 16;
 
@@ -385,6 +430,67 @@ export function LenisProvider({ children }: { children: ReactNode }) {
           window.location.pathname + window.location.search,
         );
       }
+      arrivedByHistory = entry?.type === "back_forward";
+    }
+
+    /*
+     * Back or Forward to a page the reader had scrolled: put them back where
+     * they were - ahead of any fragment, which only says where they *first*
+     * went on this page, not where they had got to.
+     *
+     * Held rather than set once, for the reason the fragment arrival below is:
+     * the page is still growing for the first second or so (hero images,
+     * pinned chapters), and an offset set before it is long enough is clamped
+     * short. So it is re-applied every frame until the page is long enough and
+     * the offset has held for a few frames - or the reader takes over.
+     */
+    const byHistory = arrivedByHistory || performance.now() - poppedAt < 2000;
+    arrivedByHistory = false;
+    poppedAt = -Infinity;
+    const restoreTo = byHistory ? rememberedScroll() : null;
+
+    if (restoreTo !== null) {
+      let frame = 0;
+      let frames = 0;
+      let held = 0;
+      let cancelled = false;
+
+      const stop = () => {
+        cancelled = true;
+        cancelAnimationFrame(frame);
+      };
+
+      const hold = () => {
+        if (cancelled) return;
+        const reachable =
+          document.documentElement.scrollHeight - window.innerHeight >= restoreTo - 2;
+
+        if (Math.abs(window.scrollY - restoreTo) > 2) {
+          held = 0;
+          window.scrollTo({ top: restoreTo, behavior: "instant" });
+        } else if (reachable && ++held >= 10) {
+          lenisRef.current?.resize();
+          return;
+        }
+
+        // About ten seconds, so a slow phone's page still finishes growing.
+        if (++frames > 600) return;
+        frame = requestAnimationFrame(hold);
+      };
+
+      hold();
+
+      const opts = { passive: true } as const;
+      window.addEventListener("wheel", stop, opts);
+      window.addEventListener("touchstart", stop, opts);
+      window.addEventListener("keydown", stop, opts);
+
+      return () => {
+        stop();
+        window.removeEventListener("wheel", stop);
+        window.removeEventListener("touchstart", stop);
+        window.removeEventListener("keydown", stop);
+      };
     }
 
     const hash = window.location.hash;
@@ -565,6 +671,53 @@ export function LenisProvider({ children }: { children: ReactNode }) {
 
   // A landing correction must not outlive the provider.
   useEffect(() => () => cancelLandingRef.current(), []);
+
+  /*
+   * Writing the position down as the reader leaves.
+   *
+   * On the click that leaves the page (capture phase, before the router has
+   * changed anything - by the time a new route renders, the old offset is
+   * gone), and when the tab is hidden or closed. Back / Forward is noted here
+   * too, so the arrival effect above knows to restore.
+   */
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const anchor = (event.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const url = new URL(anchor.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+      rememberScroll();
+      // A back link reads the record below itself, after this listener has
+      // run (capture phase), and may turn into a history Back - leave both.
+      if (anchor.hasAttribute("data-back-link")) return;
+      // A click is a new navigation, never a Back - forget a recent pop.
+      poppedAt = -Infinity;
+      // Which page this was, for `BackLink` on the page being opened.
+      try {
+        sessionStorage.setItem(PREVIOUS_PAGE, window.location.pathname);
+      } catch {
+        /* ignore */
+      }
+    };
+    const onHide = () => {
+      if (document.visibilityState === "hidden") rememberScroll();
+    };
+    const onPop = () => {
+      poppedAt = performance.now();
+    };
+
+    document.addEventListener("click", onClick, true);
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("pagehide", rememberScroll);
+    window.addEventListener("popstate", onPop);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("pagehide", rememberScroll);
+      window.removeEventListener("popstate", onPop);
+    };
+  }, []);
 
   /* Back and forward between sections, which move the fragment without a
      click and so never reach the handler above. */

@@ -156,12 +156,43 @@ const nextConfig: NextConfig = {
     "*.local",
   ],
   images: {
+    /*
+     * In development, images are not optimised.
+     *
+     * The dev optimiser has no lasting cache to speak of and fetches each
+     * Portal original afresh, once for every width it is asked for, from the
+     * Portal's 1-core server across the world (~230 KB/s from here) - so pages
+     * filled with "upstream image response timed out" and broken photographs.
+     * Unoptimised, the browser fetches each original once, directly, with no
+     * time limit. Production keeps the optimiser, whose resized copies are
+     * cached for a month (`minimumCacheTTL`).
+     */
+    unoptimized: process.env.NODE_ENV === "development",
     formats: ["image/avif", "image/webp"],
+    /*
+     * Keep each resized image 31 days, not the default 4 hours.
+     *
+     * The Portal serves its uploads with `max-age=0`, so the optimiser's cache
+     * fell back to the 4-hour minimum - and every 4 hours the next reader to
+     * see a photograph waited while it was fetched again from the Portal's
+     * 1-core server (a 7 MB original is half a minute from there). A Portal
+     * file's URL never changes content: a replaced or renamed photograph gets
+     * a new filename. So a long cache cannot serve a stale picture.
+     */
+    minimumCacheTTL: 2_678_400,
     remotePatterns: portalMediaPatterns(),
     dangerouslyAllowLocalIP: apiIsOnPrivateNetwork(),
   },
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"],
+    /*
+     * How long the image optimiser waits for the Portal to send an original:
+     * 60 s, not the default 7. The Portal runs on a 1-core server and a large
+     * original (several MB) takes longer than 7 s to come from it, so photos
+     * failed with "upstream image response timed out" and showed broken.
+     * Once fetched, the resized copy is cached (see `minimumCacheTTL`).
+     */
+    imgOptTimeoutInSeconds: 60,
   },
   /**
    * The pages that became chapters.

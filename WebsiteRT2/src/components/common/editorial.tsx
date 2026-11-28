@@ -128,10 +128,22 @@ export function StatLedger({
 }: StatLedgerProps) {
   const onDark = tone === "onDark";
 
+  if (items.length === 0) return null;
+
+  /*
+   * As many columns as there are figures - the Portal decides which there are
+   * (a fellowship with members and a committee but no events yet has two), and
+   * a fixed four left the empty columns showing as a grey block, the rules'
+   * background with nothing on it. On a phone it is two to a row, and an odd
+   * last figure takes the whole row rather than leaving half of it empty.
+   */
   return (
     <dl
+      style={{ "--ledger-cols": Math.min(items.length, 4) } as React.CSSProperties}
       className={cn(
-        "grid grid-cols-2 gap-px overflow-hidden sm:grid-cols-4",
+        "grid grid-cols-2 gap-px overflow-hidden sm:grid-cols-[repeat(var(--ledger-cols),minmax(0,1fr))]",
+        "[&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1",
+        items.length === 1 && "grid-cols-1",
         onDark ? "bg-white/10" : "bg-[var(--border)]",
         className,
       )}

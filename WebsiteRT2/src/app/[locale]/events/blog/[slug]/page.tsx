@@ -8,6 +8,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { Heading, Prose } from "@/components/ui/typography";
+import { BackLink } from "@/components/common/back-link";
 import { ROUTES } from "@/constants/site";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
@@ -20,6 +21,7 @@ import {
 } from "@/components/seo/json-ld";
 import { formatDate } from "@/lib/date";
 import { localize, localizeAll } from "@/lib/localize";
+import { blurProps } from "@/lib/image-blur";
 import { getBlogPostBySlug, getBlogSlugs, getEventBySlug } from "@/services";
 
 export async function generateStaticParams() {
@@ -104,13 +106,13 @@ export default async function BlogPostPage({
         <header className="bg-sand-950 pb-16 pt-[calc(var(--header-height)+var(--safe-top)+4.5rem)] text-white sm:pb-20">
           <Container size="md">
             <Reveal>
-              <Link
+              <BackLink
                 href={ROUTES.blogArchive}
                 className="inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white"
               >
                 <ArrowLeft aria-hidden className="size-4" />
                 {t("backToBlog")}
-              </Link>
+              </BackLink>
 
               <Heading as="h1" level="h1" tone="onDark" className="mt-8">
                 {localize(post.title, locale)}
@@ -143,6 +145,7 @@ export default async function BlogPostPage({
               <div className="relative aspect-[16/9] overflow-hidden rounded-card bg-sand-200 shadow-card ring-1 ring-[var(--border)]">
                 <Image
                   src={post.coverImage.url}
+                  {...blurProps(post.coverImage)}
                   alt={localize(post.coverImage.alt, locale)}
                   fill
                   priority

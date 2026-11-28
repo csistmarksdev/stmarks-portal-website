@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { useId } from "react";
 
 import { useLiturgicalSeason } from "@/components/common/liturgical-season";
-import { isLentSeason, isSnowSeason } from "@/lib/liturgical-year";
+import { adventWeek, isLentSeason, isSnowSeason } from "@/lib/liturgical-year";
 import { cn } from "@/lib/utils";
 
 /**
@@ -1170,6 +1170,172 @@ const ASH_FALL = [
   { left: 93, drop: 36, hide: false },
 ] as const;
 
+/* ------------------------------------------------------------------ Advent
+ *
+ * Advent's dressing for the section edges: the waiting, not yet the feast.
+ * Christmas hangs baubles and stars and stands a forest of firs, gifts and
+ * bells along the foot; Advent hangs four stars and stands seven small things
+ * - a wreath, a taper, a sprig of evergreen - at roughly half the strength. No
+ * baubles, no gifts, no snow, nothing flickering: those come on Christmas Eve.
+ * Same hand as every other season - hairline strokes, a whisper of fill.
+ */
+
+/** Points of a star with `points` arms, centred on (cx, cy). */
+function starPath(cx: number, cy: number, outer: number, inner: number, points: number) {
+  const parts: string[] = [];
+  for (let i = 0; i < points * 2; i++) {
+    const r = i % 2 === 0 ? outer : inner;
+    const a = (Math.PI * i) / points - Math.PI / 2;
+    parts.push(`${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`);
+  }
+  return `M${parts.join("L")}Z`;
+}
+
+/* An Advent star on a thread - eight points, the star the waiting is for. */
+export function AdventStar({
+  drop,
+  className,
+  style,
+}: {
+  drop: number;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  return (
+    <svg
+      viewBox={`0 0 20 ${drop + 20}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      style={style}
+    >
+      <path d={`M10 0v${drop}`} className="opacity-45" />
+      <path d={starPath(10, drop + 9, 8.5, 3.6, 8)} className="fill-current/15" />
+      <circle cx="10" cy={drop + 9} r="1.4" className="fill-current/40 stroke-none" />
+    </svg>
+  );
+}
+
+/* A single taper standing in a ring of greenery, its flame still. */
+export function AdventCandle({
+  className,
+  style,
+}: {
+  className?: string;
+  style?: CSSProperties;
+}) {
+  return (
+    <svg
+      viewBox="0 0 30 72"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      style={style}
+    >
+      <path d="M15 16c2.8 3.6 4 6.4 4 8.8a4 4 0 0 1-8 0c0-2.4 1.2-5.2 4-8.8Z" className="fill-current/22" />
+      <path d="M15 28.8v2.4" className="opacity-60" />
+      <path d="M11.5 31h7v29h-7z" className="fill-current/10" />
+      <ellipse cx="15" cy="62" rx="12" ry="3.6" className="fill-current/[0.06]" />
+      <path d="M4 62l-2-2.5M8 64.6l-1.5 2.6M15 65.6v3M22 64.6l1.5 2.6M26 62l2-2.5" className="opacity-55" strokeWidth="1" />
+    </svg>
+  );
+}
+
+/* A sprig of evergreen - the green the wreath is made from. */
+export function EvergreenSprig({
+  className,
+  style,
+}: {
+  className?: string;
+  style?: CSSProperties;
+}) {
+  return (
+    <svg
+      viewBox="0 0 60 40"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.15"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      style={style}
+    >
+      <path d="M4 37C20 34 38 24 56 6" />
+      <path
+        d="M14 34.6l-3-6M14 34.6l6 2M24 31.4l-3-7M24 31.4l7 1.6M34 26.6l-2.4-7.2M34 26.6l7.2 0.6M44 18.8l-1.6-7M44 18.8l7-0.6"
+        className="opacity-60"
+        strokeWidth="1"
+      />
+    </svg>
+  );
+}
+
+/*
+ * The Advent wreath in miniature: four candles on a ring, lit as many as weeks
+ * of Advent have come - the same count as the wreath at the foot of the page.
+ */
+export function AdventWreathMini({
+  lit,
+  className,
+  style,
+}: {
+  lit: number;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  const candles = [17, 29, 41, 53];
+  return (
+    <svg
+      viewBox="0 0 70 48"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.15"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      style={style}
+    >
+      <ellipse cx="35" cy="40" rx="31" ry="6.5" className="fill-current/[0.06]" />
+      <ellipse cx="35" cy="40" rx="22" ry="3.6" className="opacity-45" strokeWidth="1" />
+      {candles.map((x, i) => (
+        <g key={x}>
+          <path d={`M${x - 3} 39V24h6v15`} className="fill-current/10" />
+          {i < lit ? (
+            <path d={`M${x} 22.4c-2-1.8-2.3-4 0-7.2c2.3 3.2 2 5.4 0 7.2z`} className="fill-current/30" strokeWidth="1" />
+          ) : (
+            <path d={`M${x} 24v-2`} className="opacity-60" strokeWidth="1" />
+          )}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** Advent's four stars at the head of the section. */
+const ADVENT_HANGING = [
+  { left: 12, drop: 30, hide: false },
+  { left: 37, drop: 50, hide: true },
+  { left: 63, drop: 22, hide: false },
+  { left: 88, drop: 42, hide: true },
+] as const;
+
+/** Advent's seven things along the foot. */
+const ADVENT_ROW = [
+  { left: 4, kind: "sprig", height: 20, hide: false },
+  { left: 17, kind: "candle", height: 38, hide: true },
+  { left: 31, kind: "wreath", height: 30, hide: false },
+  { left: 47, kind: "sprig", height: 18, hide: true },
+  { left: 63, kind: "candle", height: 42, hide: false },
+  { left: 79, kind: "wreath", height: 28, hide: true },
+  { left: 94, kind: "sprig", height: 20, hide: false },
+] as const;
+
 /** What hangs from the head of the section, and how far down. */
 const HANGING = [
   { left: 6, drop: 26, kind: "bauble", hide: true },
@@ -1196,9 +1362,13 @@ export function SectionOrnaments({ onDark = false }: SectionOrnamentsProps) {
   const goodFriday = season === "good-friday";
   const ashWednesday = season === "ash-wednesday";
   const easter = season === "easter";
+  const advent = season === "advent";
 
-  if (!christmas && !lent && !goodFriday && !easter && !ashWednesday)
+  if (!christmas && !advent && !lent && !goodFriday && !easter && !ashWednesday)
     return null;
+
+  // The miniature wreaths light as many candles as the footer's wreath does.
+  const adventCandles = advent ? adventWeek(new Date()) : 0;
 
   /*
    * The row is shifted along by a few positions per section, from the id React
@@ -1225,6 +1395,11 @@ export function SectionOrnaments({ onDark = false }: SectionOrnamentsProps) {
     ? onDark
       ? "text-accent-200/40"
       : "text-accent-600/25"
+    : advent
+      ? /* Advent: the same red, a good deal quieter than the feast. */
+        onDark
+        ? "text-accent-200/34"
+        : "text-accent-600/22"
     : lent || ashWednesday
       ? onDark
         ? "text-accent-200/25"
@@ -1279,6 +1454,39 @@ export function SectionOrnaments({ onDark = false }: SectionOrnamentsProps) {
             )}
             style={{ left: `${(item.left + shift) % 100}%` }}
             />
+          );
+        })}
+
+      {/* Advent: four stars at the head, and a wreath, a taper and a sprig
+          of evergreen along the foot. */}
+      {advent &&
+        ADVENT_HANGING.map((item, index) => (
+          <AdventStar
+            key={`advent-star-${index}`}
+            drop={item.drop}
+            className={cn(
+              "absolute top-0 w-4 -translate-x-1/2 sm:w-5",
+              item.hide && "hidden sm:block",
+            )}
+            style={{ left: `${(item.left + shift) % 100}%` }}
+          />
+        ))}
+      {advent &&
+        ADVENT_ROW.map((item, index) => {
+          const className = cn(
+            "absolute bottom-0 w-auto -translate-x-1/2",
+            item.hide && "hidden sm:block",
+          );
+          const style = {
+            left: `${(item.left + shift) % 100}%`,
+            height: `${item.height}px`,
+          };
+          return item.kind === "wreath" ? (
+            <AdventWreathMini key={`advent-${index}`} lit={adventCandles} className={className} style={style} />
+          ) : item.kind === "candle" ? (
+            <AdventCandle key={`advent-${index}`} className={className} style={style} />
+          ) : (
+            <EvergreenSprig key={`advent-${index}`} className={className} style={style} />
           );
         })}
 

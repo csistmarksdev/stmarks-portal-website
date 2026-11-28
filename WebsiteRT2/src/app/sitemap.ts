@@ -7,6 +7,7 @@ import { siteMediaUrl } from "@/lib/media-url";
 import { videoSources } from "@/lib/seo";
 import {
   getAlbumSlugs,
+  getDownloadsByCategory,
   getBlogPosts,
   getBlogSlugs,
   getEvents,
@@ -103,6 +104,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     events,
     albums,
     posts,
+    recordings,
   ] = await Promise.all([
     getFellowshipSlugs(),
     getEventSlugs(),
@@ -112,6 +114,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getEvents(),
     getGallery(),
     getBlogPosts(),
+    getDownloadsByCategory("sermon"),
   ]);
 
   /*
@@ -266,6 +269,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority,
       })),
     ),
+    ...recordings.flatMap((file) => locales.map((locale) => ({
+      url: url(ROUTES.recording(file.slug), locale),
+      lastModified: file.updatedAt ?? file.publishedAt,
+    }))),
     ...pages.flatMap((page) =>
       locales.map((locale) => {
         const videos = page.videos?.(locale) ?? [];

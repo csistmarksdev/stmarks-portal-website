@@ -24,7 +24,8 @@ import { join } from "node:path";
  * The files currently in those folders are the church's own photographs,
  * taken from the previous website (csistmarks.com) and cropped to 1920x1080.
  * Which original each one came from is listed in
- * docs/legacy-site-migration.md. Replace them with newer photography as it
+ * docs/legacy-site-migration.md (the Sermons folder holds the preaching and
+ * sanctuary photographs). Replace them with newer photography as it
  * comes in - no code change needed.
  */
 
@@ -35,6 +36,7 @@ export type HeroSlideKey =
   | "events"
   | "blog"
   | "gallery"
+  | "sermons"
   | "announcements"
   | "downloads"
   | "contact";
@@ -46,6 +48,7 @@ const SECTIONS: HeroSlideKey[] = [
   "events",
   "blog",
   "gallery",
+  "sermons",
   "announcements",
   "downloads",
   "contact",

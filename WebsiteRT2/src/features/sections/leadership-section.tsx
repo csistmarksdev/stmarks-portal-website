@@ -27,6 +27,7 @@ import {
   getStaff,
 } from "@/services";
 import { initials } from "@/lib/initials";
+import { blurProps } from "@/lib/image-blur";
 
 /**
  * F-058: the register's dates ("April 1993", "Aug. 1997") in the page's
@@ -92,6 +93,7 @@ function PortraitTile({
         {leader.image ? (
           <Image
             src={leader.image.url}
+            {...blurProps(leader.image)}
             alt={localize(leader.image.alt, locale)}
             fill
             sizes="(max-width: 640px) 60vw, 15rem"

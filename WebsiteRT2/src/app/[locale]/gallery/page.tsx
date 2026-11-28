@@ -5,11 +5,12 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { GalleryCard } from "@/components/cards/gallery-card";
 import { EmptyState } from "@/components/common/empty-state";
 import { PageMasthead } from "@/components/common/page-masthead";
-import { StaggerGroup, StaggerItem } from "@/components/motion/stagger";
+import { PaginatedGrid } from "@/components/common/paginated-grid";
+import { StaggerItem } from "@/components/motion/stagger";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
+import { BackLink } from "@/components/common/back-link";
 import { ROUTES } from "@/constants/site";
-import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo";
 import { getGallery } from "@/services";
@@ -77,21 +78,29 @@ export default async function GalleryPage({
           <EmptyState message={t("empty")} />
         ) : (
           // Uniform 4:3 tiles - the card's own aspect ratio sets the height.
-          <StaggerGroup className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {albums.map((album) => (
+          /*
+            Nine to a page - three rows on a desktop - with the page in the
+            address, so coming back from an album returns to the same page.
+          */
+          <PaginatedGrid
+            id="albums"
+            pageSize={9}
+            label={t("albumPages")}
+            className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+            items={albums.map((album) => (
               <StaggerItem key={album.id}>
                 <GalleryCard album={album} locale={locale} />
               </StaggerItem>
             ))}
-          </StaggerGroup>
+          />
         )}
 
         <div className="mt-14 flex justify-center">
           <Button asChild variant="secondary">
-            <Link href={ROUTES.gallery}>
+            <BackLink href={ROUTES.gallery}>
               <ArrowLeft aria-hidden />
               {tCommon("backTo", { page: tNav("gallery") })}
-            </Link>
+            </BackLink>
           </Button>
         </div>
       </Section>

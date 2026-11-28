@@ -274,6 +274,9 @@ export interface Announcement extends BaseEntity {
 export type DownloadCategory = "bulletin" | "form" | "document" | "sermon";
 
 export interface DownloadFile extends BaseEntity {
+  coverImage?: ImageAsset | null;
+  albumArtwork?: ImageAsset | null;
+  seo?: SeoMeta;
   title: LocalizedText;
   description?: LocalizedText;
   category: DownloadCategory;

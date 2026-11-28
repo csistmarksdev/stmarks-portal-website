@@ -22,6 +22,7 @@ import { EventsSection } from "@/features/sections/events-section";
 import { FellowshipsSection } from "@/features/sections/fellowships-section";
 import { GallerySection } from "@/features/sections/gallery-section";
 import { LeadershipSection } from "@/features/sections/leadership-section";
+import { SermonsSection } from "@/features/sections/sermons-section";
 import { ROUTES } from "@/constants/site";
 import type { Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo";
@@ -107,6 +108,7 @@ export default async function HomePage({
       <EventsSection />
       <BlogSection />
       <GallerySection />
+      <SermonsSection />
       <AnnouncementsSection />
       <DownloadsSection />
 

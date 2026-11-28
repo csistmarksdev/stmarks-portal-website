@@ -582,6 +582,7 @@ async function importDownload(download) {
     title: download.title,
     description: download.description,
     category: download.category,
+    ...(download.seo ? { seo: download.seo } : {}),
     fileUrl: media.url,
     format: media.format ?? "PDF",
     size: media.size,
@@ -619,15 +620,25 @@ async function takeBackup() {
 
 async function importEvent(event) {
   const existing = await findBySlug("events", event.slug);
-  if (existing) {
+  if (existing?.image || (existing && !event.coverPhoto)) {
     log.skip(`${event.slug} - exists`);
     return;
   }
   if (!APPLY) {
-    log.write(`${event.slug} - would create${PUBLISH ? " and publish" : " as a draft"}`);
+    log.write(`${event.slug} - would ${existing ? "check cover" : "create event"}`);
     return;
   }
-  const { slug, ...body } = event;
+  const { slug, coverPhoto, ...body } = event;
+  if (coverPhoto) {
+    const image = await albumPhoto(coverPhoto.album, coverPhoto.file);
+    if (!image) throw new Error(`Missing event cover: ${coverPhoto.album}/${coverPhoto.file}`);
+    body.image = image;
+  }
+  if (existing) {
+    await request("PATCH", `/admin/events/${existing.id}`, { image: body.image });
+    log.write(`${slug} - added cover`);
+    return;
+  }
   const created = await createDraft("events", slug, body);
   await publish("events", created.id);
   log.write(`${slug} - created${PUBLISH ? " and published" : " as a draft"}`);
@@ -696,6 +707,114 @@ async function archiveSamples(samples) {
   }
 }
 
+/**
+ * Search metadata (legacy-site/archive.json `seo`) for the imported records.
+ *
+ * Additive only: a title or description already written in the Portal is
+ * kept, language by language, and keywords are merged with any already set
+ * (to the Portal's limit of 20). Sermons, whose titles and descriptions were
+ * written by hand, only gain the general keywords.
+ */
+const SEO_KEYWORD_LIMIT = 20;
+
+function mergeSeo(existing = {}, ours = {}) {
+  const fill = (mine = {}, theirs = {}) => ({
+    en: mine.en?.trim() || theirs.en,
+    ta: mine.ta?.trim() || theirs.ta,
+  });
+  const keywords = [...new Set([...(existing.keywords ?? []), ...(ours.keywords ?? [])])].slice(
+    0,
+    SEO_KEYWORD_LIMIT,
+  );
+  return {
+    ...existing,
+    ...(ours.title || existing.title ? { title: fill(existing.title, ours.title) } : {}),
+    ...(ours.description || existing.description
+      ? { description: fill(existing.description, ours.description) }
+      : {}),
+    keywords,
+  };
+}
+
+async function applySeo(seo) {
+  for (const resource of ["events", "gallery", "downloads"]) {
+    const wanted = seo[resource] ?? {};
+    log.section(`Search metadata: ${resource}`);
+    const all = APPLY
+      ? itemsOf(await request("GET", `/admin/${resource}?pageSize=100`))
+      : itemsOf(await request("GET", `/${resource}?pageSize=100`));
+
+    for (const item of all) {
+      const ours =
+        wanted[item.slug] ??
+        (resource === "downloads" && item.category === "sermon"
+          ? { keywords: seo.sermonKeywords ?? [] }
+          : null);
+      if (!ours) continue;
+
+      const merged = mergeSeo(item.seo ?? {}, ours);
+      if (JSON.stringify(merged) === JSON.stringify(item.seo ?? {})) {
+        log.skip(`${item.slug} - already complete`);
+        continue;
+      }
+      if (!APPLY) {
+        log.write(`${item.slug} - would set search metadata`);
+        continue;
+      }
+      try {
+        await request("PATCH", `/admin/${resource}/${item.id}`, { seo: merged });
+        log.write(`${item.slug} - ${merged.keywords.length} keywords, title and description in both languages`);
+      } catch (error) {
+        log.fail(item.slug, error);
+      }
+    }
+  }
+}
+
+/**
+ * Blog posts written from the previous website's own pages and captions
+ * (legacy-site/archive.json `blog`). The cover is a photograph from the
+ * imported albums, reused from the media library rather than uploaded again.
+ */
+async function importBlogPost(post) {
+  const existing = await findBySlug("blog", post.slug);
+  if (existing) {
+    log.skip(`${post.slug} - exists`);
+    return;
+  }
+  if (!APPLY) {
+    log.write(`${post.slug} - would create with cover ${post.cover.join("/")}`);
+    return;
+  }
+  const image = await albumPhoto(...post.cover);
+  if (!image) throw new Error(`cover ${post.cover.join("/")} not found in the gallery`);
+  const { slug, cover, ...fields } = post;
+  void cover;
+  const created = await createDraft("blog", slug, {
+    ...fields,
+    author: fields.author ?? { en: "CSI St. Mark's Church", ta: "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம்" },
+    coverImage: { ...image, alt: post.title },
+  });
+  await publish("blog", created.id);
+  log.write(`${slug} - created${PUBLISH ? " and published" : " as a draft"}, cover from ${post.cover[0]}`);
+}
+
+async function importAnnouncement(notice) {
+  const existing = await findBySlug("announcements", notice.slug);
+  if (existing) {
+    log.skip(`${notice.slug} - exists`);
+    return;
+  }
+  if (!APPLY) {
+    log.write(`${notice.slug} - would create${notice.pinned ? " (pinned)" : ""}`);
+    return;
+  }
+  const { slug, ...fields } = notice;
+  const created = await createDraft("announcements", slug, fields);
+  await publish("announcements", created.id);
+  log.write(`${slug} - created${PUBLISH ? " and published" : " as a draft"}${notice.pinned ? ", pinned" : ""}`);
+}
+
 async function each(title, records, fn) {
   log.section(`${title} (${records.length})`);
   for (const record of records) {
@@ -748,6 +867,10 @@ async function main() {
   await fixFellowshipExtras(FELLOWSHIPS);
   await each("Events", archive.events ?? [], importEvent);
   if (archive.weeklyVerse) await importWeeklyVerse(archive.weeklyVerse);
+  if (archive.seo) await applySeo(archive.seo);
+  // After the albums: blog covers are photographs from them.
+  await each("Blog posts", archive.blog ?? [], importBlogPost);
+  await each("Announcements", archive.announcements ?? [], importAnnouncement);
   // Last, so the site is never left with neither the samples nor the real content.
   if (archive.samples) await archiveSamples(archive.samples);
 

@@ -14,6 +14,7 @@ import { SECTION_IDS, heroDirection } from "@/constants/site";
 import { HERO_SLIDES } from "@/content/hero-slides";
 import type { Locale } from "@/i18n/routing";
 import { localize, localizeAll } from "@/lib/localize";
+import { blurProps } from "@/lib/image-blur";
 import {
   getChurchHistory,
   getDioceseInfo,
@@ -99,6 +100,7 @@ export async function AboutSection() {
                 <div className="lancet-arch relative aspect-[4/5] overflow-hidden bg-sand-200 shadow-card ring-1 ring-[var(--border)]">
                   <Image
                     src={history.image.url}
+                    {...blurProps(history.image)}
                     alt={localize(history.image.alt, locale)}
                     fill
                     sizes="(max-width: 1024px) 100vw, 46vw"
@@ -256,6 +258,7 @@ export async function AboutSection() {
               <figure className="relative grid place-items-center overflow-hidden rounded-card bg-sand-100 p-10 shadow-card ring-1 ring-[var(--border)] sm:p-14">
                 <Image
                   src={diocese.image.url}
+                  {...blurProps(diocese.image)}
                   alt={localize(diocese.image.alt, locale)}
                   width={diocese.image.width}
                   height={diocese.image.height}

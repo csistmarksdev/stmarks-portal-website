@@ -9,7 +9,8 @@ import { isSnowSeason } from "@/lib/liturgical-year";
  * The Christmas frieze - a snowy scene along the foot of the site.
  *
  * Firs, a snowman, a lantern and the star, standing on a drift at the very
- * bottom of the page through Advent and Christmastide. It is the one piece of
+ * bottom of the page through Christmastide (Advent has its own wreath, in
+ * `advent-scene.tsx`). It is the one piece of
  * outright seasonal illustration on the site, and it earns that by being drawn
  * rather than borrowed: fine strokes in the season's own gold on the footer's
  * ink, closer to frost etched on a dark window than to clip art dropped onto a

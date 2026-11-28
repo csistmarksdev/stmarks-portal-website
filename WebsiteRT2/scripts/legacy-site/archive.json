@@ -2473,7 +2473,11 @@
         "en": "CSI St. Mark's Church, Madipakkam",
         "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
       },
-      "featured": false
+      "featured": false,
+      "coverPhoto": {
+        "album": "lent-2016",
+        "file": "2-1.jpg"
+      }
     },
     {
       "slug": "maundy-thursday-2018",
@@ -2497,7 +2501,11 @@
         "en": "CSI St. Mark's Church, Madipakkam",
         "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
       },
-      "featured": false
+      "featured": false,
+      "coverPhoto": {
+        "album": "church-in-2023",
+        "file": "CHURCH-ALTER-1.jpg"
+      }
     },
     {
       "slug": "good-friday-2018",
@@ -2521,7 +2529,11 @@
         "en": "CSI St. Mark's Church, Madipakkam",
         "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
       },
-      "featured": false
+      "featured": false,
+      "coverPhoto": {
+        "album": "lent-2016",
+        "file": "rsz_3.jpg"
+      }
     },
     {
       "slug": "easter-dawn-service-2018",
@@ -2545,7 +2557,11 @@
         "en": "CSI St. Mark's Church, Madipakkam",
         "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
       },
-      "featured": false
+      "featured": false,
+      "coverPhoto": {
+        "album": "church-in-2023",
+        "file": "FRONT-PAGE-PHOTO-scaled.jpg"
+      }
     },
     {
       "slug": "easter-prayer-walk-2018",
@@ -2569,7 +2585,11 @@
         "en": "CSI St. Mark's Church, Madipakkam",
         "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
       },
-      "featured": false
+      "featured": false,
+      "coverPhoto": {
+        "album": "palm-sunday-2019",
+        "file": "IMG-20190414-WA0007.jpg"
+      }
     },
     {
       "slug": "church-anniversary-2018",
@@ -2593,7 +2613,11 @@
         "en": "CSI St. Mark's Church, Madipakkam",
         "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
       },
-      "featured": false
+      "featured": false,
+      "coverPhoto": {
+        "album": "church-in-2023",
+        "file": "Flag-Hosting.jpg"
+      }
     },
     {
       "slug": "vacation-bible-school-2018",
@@ -2618,7 +2642,11 @@
         "en": "CSI St. Mark's Church, Madipakkam",
         "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
       },
-      "featured": false
+      "featured": false,
+      "coverPhoto": {
+        "album": "vbs-2015",
+        "file": "1-3.jpg"
+      }
     },
     {
       "slug": "mission-festival-2018",
@@ -2642,7 +2670,11 @@
         "en": "CSI St. Mark's Church, Madipakkam",
         "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
       },
-      "featured": false
+      "featured": false,
+      "coverPhoto": {
+        "album": "church-life-2013",
+        "file": "Mission_Festival_1.jpg"
+      }
     },
     {
       "slug": "harvest-festival-2018",
@@ -2666,7 +2698,11 @@
         "en": "CSI St. Mark's Church, Madipakkam",
         "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம், மடிப்பாக்கம்"
       },
-      "featured": false
+      "featured": false,
+      "coverPhoto": {
+        "album": "harvest-festival-2014",
+        "file": "Harvest-Festival-2014-011.jpg"
+      }
     }
   ],
   "weeklyVerse": {
@@ -2730,7 +2766,23 @@
         "ta": "2017 நவம்பர் 19 ஞாயிறு செய்தி - Mr. Joseph Stephen."
       },
       "category": "sermon",
-      "publishedAt": "2017-11-19"
+      "publishedAt": "2017-11-19",
+      "seo": {
+        "title": {
+          "en": "Treasure in Clay Jars | CSI St. Mark’s, Madipakkam",
+          "ta": "மண்பாண்டங்களில் பொக்கிஷம் | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "Listen to Mr. Joseph Stephen’s sermon “Treasure in Clay Jars,” recorded on Sunday, 19 November 2017 at CSI St. Mark’s Church, Madipakkam.",
+          "ta": "2017 நவம்பர் 19 அன்று மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் திரு. ஜோசப் ஸ்டீபன் வழங்கிய “மண்பாண்டங்களில் பொக்கிஷம்” ஒலிப்பதிவைக் கேளுங்கள்."
+        },
+        "keywords": [
+          "Treasure in Clay Jars",
+          "மண்பாண்டங்களில் பொக்கிஷம்",
+          "Mr. Joseph Stephen",
+          "CSI St. Mark’s Church Madipakkam"
+        ]
+      }
     },
     {
       "slug": "sermon-2017-11-12",
@@ -2744,7 +2796,23 @@
         "ta": "2017 நவம்பர் 12 ஞாயிறு செய்தி - Rev. J. Raja Freeman."
       },
       "category": "sermon",
-      "publishedAt": "2017-11-12"
+      "publishedAt": "2017-11-12",
+      "seo": {
+        "title": {
+          "en": "Nurturing in Faith | CSI St. Mark’s, Madipakkam",
+          "ta": "விசுவாசத்தில் வளர்த்தல் | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "Listen to “Nurturing in Faith,” the Sunday message by Rev. J. Raja Freeman from 12 November 2017 at CSI St. Mark’s Church, Madipakkam.",
+          "ta": "2017 நவம்பர் 12 அன்று மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் அருட்திரு ஜெ. ராஜா ஃப்ரீமன் வழங்கிய “விசுவாசத்தில் வளர்த்தல்” ஒலிப்பதிவைக் கேளுங்கள்."
+        },
+        "keywords": [
+          "Nurturing in Faith",
+          "விசுவாசத்தில் வளர்த்தல்",
+          "Rev. J. Raja Freeman",
+          "CSI St. Mark’s Church Madipakkam"
+        ]
+      }
     },
     {
       "slug": "sermon-2017-11-05",
@@ -2758,7 +2826,23 @@
         "ta": "2017 நவம்பர் 5 ஞாயிறு செய்தி - Mr. Vittal."
       },
       "category": "sermon",
-      "publishedAt": "2017-11-05"
+      "publishedAt": "2017-11-05",
+      "seo": {
+        "title": {
+          "en": "World Sunday School Day | CSI St. Mark’s, Madipakkam",
+          "ta": "உலக ஞாயிறு பள்ளி தினம் | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "Hear Mr. Vittal’s message for World Sunday School Day, recorded on 5 November 2017 at CSI St. Mark’s Church, Madipakkam.",
+          "ta": "2017 நவம்பர் 5 அன்று மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் திரு. விட்டல் வழங்கிய “உலக ஞாயிறு பள்ளி தினம்” ஒலிப்பதிவைக் கேளுங்கள்."
+        },
+        "keywords": [
+          "World Sunday School Day",
+          "உலக ஞாயிறு பள்ளி தினம்",
+          "Mr. Vittal",
+          "CSI St. Mark’s Church Madipakkam"
+        ]
+      }
     },
     {
       "slug": "sermon-2017-10-22",
@@ -2772,7 +2856,23 @@
         "ta": "2017 அக்டோபர் 22 ஞாயிறு செய்தி - Dr. C. Victor."
       },
       "category": "sermon",
-      "publishedAt": "2017-10-22"
+      "publishedAt": "2017-10-22",
+      "seo": {
+        "title": {
+          "en": "Keerthanai Song Service | CSI St. Mark’s, Madipakkam",
+          "ta": "கீர்த்தனைப் பாடல் ஆராதனை | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "Listen to the Keerthanai Song Service with Dr. C. Victor from Sunday, 22 October 2017, in the audio archive of CSI St. Mark’s Church, Madipakkam.",
+          "ta": "2017 அக்டோபர் 22 அன்று மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் டாக்டர் சி. விக்டர் வழங்கிய “கீர்த்தனைப் பாடல் ஆராதனை” ஒலிப்பதிவைக் கேளுங்கள்."
+        },
+        "keywords": [
+          "Keerthanai Song Service",
+          "கீர்த்தனைப் பாடல் ஆராதனை",
+          "Dr. C. Victor",
+          "CSI St. Mark’s Church Madipakkam"
+        ]
+      }
     },
     {
       "slug": "sermon-2017-10-08",
@@ -2786,7 +2886,23 @@
         "ta": "2017 அக்டோபர் 8 ஞாயிறு செய்தி - Rev. J. Raja Freeman."
       },
       "category": "sermon",
-      "publishedAt": "2017-10-08"
+      "publishedAt": "2017-10-08",
+      "seo": {
+        "title": {
+          "en": "Fruitfulness of the Elderly | CSI St. Mark’s, Madipakkam",
+          "ta": "முதியோரின் கனிதரும் வாழ்வு | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "Hear Rev. J. Raja Freeman’s message “Fruitfulness of the Elderly,” recorded on 8 October 2017 at CSI St. Mark’s Church, Madipakkam.",
+          "ta": "2017 அக்டோபர் 8 அன்று மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் அருட்திரு ஜெ. ராஜா ஃப்ரீமன் வழங்கிய “முதியோரின் கனிதரும் வாழ்வு” ஒலிப்பதிவைக் கேளுங்கள்."
+        },
+        "keywords": [
+          "Fruitfulness of the Elderly",
+          "முதியோரின் கனிதரும் வாழ்வு",
+          "Rev. J. Raja Freeman",
+          "CSI St. Mark’s Church Madipakkam"
+        ]
+      }
     },
     {
       "slug": "sermon-2017-10-01",
@@ -2800,7 +2916,1100 @@
         "ta": "2017 அக்டோபர் 1 ஞாயிறு செய்தி - Rev. Moses."
       },
       "category": "sermon",
-      "publishedAt": "2017-10-01"
+      "publishedAt": "2017-10-01",
+      "seo": {
+        "title": {
+          "en": "Witness of the People of God | CSI St. Mark’s, Madipakkam",
+          "ta": "தேவ மக்களின் சாட்சி | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "Listen to Rev. Moses’ Sunday sermon “Witness of the People of God” from 1 October 2017 at CSI St. Mark’s Church, Madipakkam.",
+          "ta": "2017 அக்டோபர் 1 அன்று மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் அருட்திரு மோசஸ் வழங்கிய “தேவ மக்களின் சாட்சி” ஒலிப்பதிவைக் கேளுங்கள்."
+        },
+        "keywords": [
+          "Witness of the People of God",
+          "தேவ மக்களின் சாட்சி",
+          "Rev. Moses",
+          "CSI St. Mark’s Church Madipakkam"
+        ]
+      }
+    }
+  ],
+  "seo": {
+    "events": {
+      "ash-wednesday-2018": {
+        "title": {
+          "en": "Ash Wednesday Service 2018 | CSI St. Mark’s, Madipakkam",
+          "ta": "சாம்பல் புதன் ஆராதனை 2018 | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "The dawn Ash Wednesday service that began Lent at CSI St. Mark’s Church, Madipakkam on 14 February 2018.",
+          "ta": "2018 பிப்ரவரி 14 அன்று மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் தவக்காலத்தைத் தொடங்கிய சாம்பல் புதன் அதிகாலை ஆராதனை."
+        },
+        "keywords": [
+          "ash wednesday service",
+          "lent",
+          "சாம்பல் புதன்",
+          "தவக்காலம்",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "maundy-thursday-2018": {
+        "title": {
+          "en": "Maundy Thursday Service 2018 | CSI St. Mark’s, Madipakkam",
+          "ta": "பெரிய வியாழன் ஆராதனை 2018 | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "An evening service remembering the Last Supper, held in Holy Week on 29 March 2018 at CSI St. Mark’s Church, Madipakkam.",
+          "ta": "2018 மார்ச் 29 பரிசுத்த வாரத்தில் மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் கர்த்தருடைய இராப்போஜனத்தை நினைவுகூர்ந்த மாலை ஆராதனை."
+        },
+        "keywords": [
+          "maundy thursday",
+          "holy week",
+          "last supper",
+          "பெரிய வியாழன்",
+          "பரிசுத்த வாரம்",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "good-friday-2018": {
+        "title": {
+          "en": "Good Friday Service 2018 | CSI St. Mark’s, Madipakkam",
+          "ta": "புனித வெள்ளி ஆராதனை 2018 | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "The three-hour Good Friday service of the Passion at CSI St. Mark’s Church, Madipakkam on 30 March 2018.",
+          "ta": "2018 மார்ச் 30 அன்று மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் இயேசுவின் பாடுகளை நினைவுகூர்ந்த மூன்று மணி நேர புனித வெள்ளி ஆராதனை."
+        },
+        "keywords": [
+          "good friday service",
+          "three hours service",
+          "passion of christ",
+          "புனித வெள்ளி",
+          "சிலுவை",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "easter-dawn-service-2018": {
+        "title": {
+          "en": "Easter Dawn Service 2018 | CSI St. Mark’s, Madipakkam",
+          "ta": "ஈஸ்டர் அதிகாலை ஆராதனை 2018 | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "Celebrating the Resurrection before sunrise on Easter Day, 1 April 2018, at CSI St. Mark’s Church, Madipakkam.",
+          "ta": "2018 ஏப்ரல் 1 ஈஸ்டர் திருநாளன்று மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் சூரிய உதயத்திற்கு முன் உயிர்த்தெழுதலைக் கொண்டாடிய ஆராதனை."
+        },
+        "keywords": [
+          "easter service",
+          "easter dawn service",
+          "resurrection",
+          "ஈஸ்டர்",
+          "உயிர்த்தெழுதல்",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "easter-prayer-walk-2018": {
+        "title": {
+          "en": "Easter Prayer Walk 2018 | CSI St. Mark’s, Madipakkam",
+          "ta": "ஈஸ்டர் ஜெப நடை 2018 | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "Members walked the Madipakkam neighbourhood together in prayer on the afternoon of Easter Day, 1 April 2018.",
+          "ta": "2018 ஏப்ரல் 1 ஈஸ்டர் திருநாள் பிற்பகலில் உறுப்பினர்கள் மடிப்பாக்கம் சுற்றுப்புறம் முழுவதும் ஒன்றாக ஜெபத்துடன் நடந்தனர்."
+        },
+        "keywords": [
+          "easter prayer walk",
+          "prayer walk",
+          "ஈஸ்டர் ஜெப நடை",
+          "ஜெபம்",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "church-anniversary-2018": {
+        "title": {
+          "en": "Church Anniversary 2018 | CSI St. Mark’s, Madipakkam",
+          "ta": "ஆலய ஆண்டு விழா 2018 | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "CSI St. Mark’s Church, Madipakkam celebrates the anniversary of its first service on St. Mark’s Day, 25 April 1993.",
+          "ta": "1993 ஏப்ரல் 25 தூய மாற்கு திருநாளன்று நடைபெற்ற முதல் ஆராதனையின் ஆண்டு நிறைவை மடிப்பாக்கம் தூய மாற்கு ஆலயம் கொண்டாடுகிறது."
+        },
+        "keywords": [
+          "church anniversary",
+          "st. mark’s day",
+          "ஆலய ஆண்டு விழா",
+          "தூய மாற்கு திருநாள்",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "vacation-bible-school-2018": {
+        "title": {
+          "en": "Vacation Bible School 2018 | CSI St. Mark’s, Madipakkam",
+          "ta": "விடுமுறை வேதாகமப் பள்ளி 2018 | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "Ten mornings of Bible stories, songs and activities for the children of Madipakkam, 3–12 May 2018, at CSI St. Mark’s Church.",
+          "ta": "2018 மே 3–12 வரை மடிப்பாக்கக் குழந்தைகளுக்காக தூய மாற்கு ஆலயத்தில் நடைபெற்ற பத்து நாள் வேதாகமக் கதைகள், பாடல்கள், செயல்பாடுகள்."
+        },
+        "keywords": [
+          "vacation bible school",
+          "vbs",
+          "vbs madipakkam",
+          "sunday school",
+          "children’s ministry",
+          "விடுமுறை வேதாகமப் பள்ளி",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "mission-festival-2018": {
+        "title": {
+          "en": "Mission Festival and Sales 2018 | CSI St. Mark’s, Madipakkam",
+          "ta": "மிஷன் பண்டிகை 2018 | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "Holy Communion and the fellowships’ stalls and sales raising funds for the missions of the CSI Diocese of Madras, 8 July 2018.",
+          "ta": "2018 ஜூலை 8 அன்று திருவிருந்து ஆராதனையும், சி.எஸ்.ஐ. சென்னைப் பேராயத்தின் மிஷன் பணிகளுக்காக ஐக்கியங்களின் கடைகளும் விற்பனையும்."
+        },
+        "keywords": [
+          "mission festival",
+          "mission sunday",
+          "church sales",
+          "மிஷன் பண்டிகை",
+          "திருவிருந்து",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "harvest-festival-2018": {
+        "title": {
+          "en": "Harvest Festival 2018 | CSI St. Mark’s, Madipakkam",
+          "ta": "அறுப்பின் பண்டிகை 2018 | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "Thanksgiving for the year’s blessings with worship, first-fruit offerings, stalls and the auction at CSI St. Mark’s Church, 9 September 2018.",
+          "ta": "2018 செப்டம்பர் 9 அன்று ஆராதனை, முதற்பலன் காணிக்கை, கடைகள், ஏலத்துடன் தூய மாற்கு ஆலயத்தின் அறுப்பின் ஸ்தோத்திரப் பண்டிகை."
+        },
+        "keywords": [
+          "harvest festival",
+          "harvest thanksgiving",
+          "church auction",
+          "அறுப்பின் பண்டிகை",
+          "ஸ்தோத்திரப் பண்டிகை",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      }
+    },
+    "gallery": {
+      "building-the-new-church": {
+        "title": {
+          "en": "Building the New Church | CSI St. Mark’s, Madipakkam",
+          "ta": "புதிய ஆலயக் கட்டுமானம் – படங்கள் | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "Photographs of the new CSI St. Mark’s Church, Madipakkam rising stage by stage, from the first foundations to the finished building.",
+          "ta": "முதல் அஸ்திபாரம் முதல் நிறைவுற்ற கட்டடம் வரை, நிலை நிலையாக எழுந்த மடிப்பாக்கம் தூய மாற்கு ஆலயத்தின் புகைப்படங்கள்."
+        },
+        "keywords": [
+          "new church building",
+          "church construction",
+          "church photos",
+          "ஆலயக் கட்டுமானம்",
+          "புதிய ஆலயம்",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "church-in-2023": {
+        "title": {
+          "en": "The Church in 2023 – Photos | CSI St. Mark’s, Madipakkam",
+          "ta": "2023-இல் ஆலயம் – படங்கள் | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "The altar, the advisory committee, Confirmation 2022, the flag hoisting and Women’s Sunday at CSI St. Mark’s Church, Madipakkam.",
+          "ta": "பலிபீடம், ஆலோசனைக் குழு, 2022 திடப்படுத்தல், கொடியேற்றம், பெண்கள் ஞாயிறு - மடிப்பாக்கம் தூய மாற்கு ஆலயம்."
+        },
+        "keywords": [
+          "church photos 2023",
+          "confirmation",
+          "church committee",
+          "women’s sunday",
+          "ஆலயப் படங்கள்",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "palm-sunday-2019": {
+        "title": {
+          "en": "Palm Sunday 2019 – Photos | CSI St. Mark’s, Madipakkam",
+          "ta": "குருத்தோலை ஞாயிறு 2019 – படங்கள் | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "The Palm Sunday procession and service at CSI St. Mark’s Church, Madipakkam on 14 April 2019.",
+          "ta": "2019 ஏப்ரல் 14 அன்று மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் குருத்தோலை ஞாயிறு பவனியும் ஆராதனையும்."
+        },
+        "keywords": [
+          "palm sunday",
+          "palm sunday procession",
+          "holy week",
+          "குருத்தோலை ஞாயிறு",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "united-fellowship-carols": {
+        "title": {
+          "en": "United Fellowship Carols | CSI St. Mark’s, Madipakkam",
+          "ta": "ஐக்கிய கிறிஸ்துமஸ் கீதங்கள் – படங்கள் | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "The fellowships of CSI St. Mark’s Church, Madipakkam singing Christmas carols together – women’s, men’s, youth and children.",
+          "ta": "மடிப்பாக்கம் தூய மாற்கு ஆலயத்தின் ஐக்கியங்கள் இணைந்து பாடிய கிறிஸ்துமஸ் கீதங்கள் - பெண்கள், ஆண்கள், வாலிபர், சிறுவர்."
+        },
+        "keywords": [
+          "christmas carols",
+          "carol service",
+          "church choir",
+          "கிறிஸ்துமஸ் கீதங்கள்",
+          "கிறிஸ்துமஸ்",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "lent-2016": {
+        "title": {
+          "en": "Lent 2016 – Photos | CSI St. Mark’s, Madipakkam",
+          "ta": "தவக்காலம் 2016 – படங்கள் | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "The season of Lent in 2016 at CSI St. Mark’s Church, Madipakkam.",
+          "ta": "2016 தவக்காலத்தில் மடிப்பாக்கம் தூய மாற்கு ஆலயம்."
+        },
+        "keywords": [
+          "lent",
+          "lenten service",
+          "தவக்காலம்",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "vbs-2015": {
+        "title": {
+          "en": "Vacation Bible School 2015 | CSI St. Mark’s, Madipakkam",
+          "ta": "விடுமுறை வேதாகமப் பள்ளி 2015 | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "Vacation Bible School for the children of Madipakkam at CSI St. Mark’s Church in May 2015.",
+          "ta": "2015 மே மாதம் மடிப்பாக்கக் குழந்தைகளுக்காக தூய மாற்கு ஆலயத்தில் நடைபெற்ற விடுமுறை வேதாகமப் பள்ளி."
+        },
+        "keywords": [
+          "vacation bible school",
+          "vbs 2015",
+          "sunday school",
+          "children",
+          "விடுமுறை வேதாகமப் பள்ளி",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "christmas-tree-2014": {
+        "title": {
+          "en": "Christmas Tree 2014 – Photos | CSI St. Mark’s, Madipakkam",
+          "ta": "கிறிஸ்துமஸ் மரம் 2014 – படங்கள் | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "The children’s Christmas tree celebration – nativity plays, songs and dances – at CSI St. Mark’s Church, Madipakkam, December 2014.",
+          "ta": "2014 டிசம்பர் - மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் கிறிஸ்துமஸ் மரக் கொண்டாட்டம்: நாடகங்கள், பாடல்கள், நடனங்கள்."
+        },
+        "keywords": [
+          "christmas tree celebration",
+          "christmas program",
+          "nativity play",
+          "கிறிஸ்துமஸ் மரம்",
+          "கிறிஸ்துமஸ்",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "world-sunday-school-day-2014": {
+        "title": {
+          "en": "World Sunday School Day 2014 | CSI St. Mark’s, Madipakkam",
+          "ta": "உலக ஞாயிறு பள்ளி தினம் 2014 | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "World Sunday School Day with the children of CSI St. Mark’s Church, Madipakkam, November 2014.",
+          "ta": "2014 நவம்பர் - மடிப்பாக்கம் தூய மாற்கு ஆலயக் குழந்தைகளுடன் உலக ஞாயிறு பள்ளி தினம்."
+        },
+        "keywords": [
+          "world sunday school day",
+          "sunday school",
+          "children",
+          "ஞாயிறு பள்ளி",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "harvest-festival-2014": {
+        "title": {
+          "en": "Harvest Festival 2014 – Photos | CSI St. Mark’s, Madipakkam",
+          "ta": "அறுப்பின் பண்டிகை 2014 – படங்கள் | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "The Harvest Festival thanksgiving, prize-giving and stalls at CSI St. Mark’s Church, Madipakkam in 2014.",
+          "ta": "2014 - மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் அறுப்பின் ஸ்தோத்திரப் பண்டிகை, பரிசளிப்பு, கடைகள்."
+        },
+        "keywords": [
+          "harvest festival",
+          "harvest thanksgiving",
+          "அறுப்பின் பண்டிகை",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "church-life-2014": {
+        "title": {
+          "en": "Church Life 2014 – Photos | CSI St. Mark’s, Madipakkam",
+          "ta": "ஆலய வாழ்வு 2014 – படங்கள் | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "A year at CSI St. Mark’s Church, Madipakkam: Women’s Sunday, VBS 2014, the choir and the felicitation of the pastor’s family.",
+          "ta": "மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் ஓராண்டு: பெண்கள் ஞாயிறு, விடுமுறை வேதாகமப் பள்ளி 2014, பாடகர் குழு, போதகர் குடும்பப் பாராட்டு."
+        },
+        "keywords": [
+          "church photos 2014",
+          "women’s sunday",
+          "vbs 2014",
+          "church choir",
+          "ஆலய வாழ்வு",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "vbs-2013": {
+        "title": {
+          "en": "Vacation Bible School 2013 | CSI St. Mark’s, Madipakkam",
+          "ta": "விடுமுறை வேதாகமப் பள்ளி 2013 | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "Vacation Bible School for the children of Madipakkam at CSI St. Mark’s Church, 1–11 May 2013, with its Bible exhibition.",
+          "ta": "2013 மே 1–11 வரை மடிப்பாக்கக் குழந்தைகளுக்காக தூய மாற்கு ஆலயத்தில் வேதாகமக் கண்காட்சியுடன் விடுமுறை வேதாகமப் பள்ளி."
+        },
+        "keywords": [
+          "vacation bible school",
+          "vbs 2013",
+          "bible exhibition",
+          "sunday school",
+          "விடுமுறை வேதாகமப் பள்ளி",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "church-life-2013": {
+        "title": {
+          "en": "Church Life 2013 – Photos | CSI St. Mark’s, Madipakkam",
+          "ta": "ஆலய வாழ்வு 2013 – படங்கள் | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "The Christmas feast, VBS, the Harvest and Mission Festivals and Women’s Sunday at CSI St. Mark’s Church, Madipakkam in 2013.",
+          "ta": "2013 - மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் கிறிஸ்துமஸ் விருந்து, விடுமுறை வேதாகமப் பள்ளி, அறுப்பின் மற்றும் மிஷன் பண்டிகைகள்."
+        },
+        "keywords": [
+          "church photos 2013",
+          "christmas feast",
+          "mission festival",
+          "harvest festival",
+          "ஆலய வாழ்வு",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "welcoming-rev-j-raja-freeman": {
+        "title": {
+          "en": "Welcoming Rev. J. Raja Freeman | CSI St. Mark’s, Madipakkam",
+          "ta": "அருள்திரு. ஜெ. ராஜா ஃப்ரீமேன் வரவேற்பு | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "The congregation of CSI St. Mark’s Church, Madipakkam welcomes its new presbyter, Rev. J. Raja Freeman, in June 2012.",
+          "ta": "2012 ஜூன் - புதிய போதகர் அருள்திரு. ஜெ. ராஜா ஃப்ரீமேன் அவர்களை மடிப்பாக்கம் தூய மாற்கு ஆலய சபை வரவேற்றது."
+        },
+        "keywords": [
+          "rev. j. raja freeman",
+          "presbyter",
+          "pastor welcome",
+          "போதகர் வரவேற்பு",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "christmas-2011": {
+        "title": {
+          "en": "Christmas 2011 – Photos | CSI St. Mark’s, Madipakkam",
+          "ta": "கிறிஸ்துமஸ் 2011 – படங்கள் | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "Carol rounds, the children’s choir and the Christmas tree at CSI St. Mark’s Church, Madipakkam, Christmas 2011.",
+          "ta": "2011 கிறிஸ்துமஸ் - மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் கீதப் பவனி, சிறுவர் பாடகர் குழு, கிறிஸ்துமஸ் மரம்."
+        },
+        "keywords": [
+          "christmas 2011",
+          "carol rounds",
+          "children’s choir",
+          "கிறிஸ்துமஸ்",
+          "கிறிஸ்துமஸ் கீதங்கள்",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "website-inauguration-2011": {
+        "title": {
+          "en": "Website Inauguration, 2011 | CSI St. Mark’s, Madipakkam",
+          "ta": "இணையதளத் தொடக்க விழா, 2011 | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "The inauguration of the first website of CSI St. Mark’s Church, Madipakkam on 27 November 2011.",
+          "ta": "2011 நவம்பர் 27 அன்று மடிப்பாக்கம் தூய மாற்கு ஆலயத்தின் முதல் இணையதளம் தொடங்கி வைக்கப்பட்டது."
+        },
+        "keywords": [
+          "church website",
+          "website inauguration",
+          "இணையதளம்",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "videos-from-the-archive": {
+        "title": {
+          "en": "Videos from the Archive | CSI St. Mark’s, Madipakkam",
+          "ta": "காப்பக வீடியோக்கள் | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "Women’s Fellowship carols, the Keerthanai song service and the dedication of the new church’s main door at CSI St. Mark’s, Madipakkam.",
+          "ta": "பெண்கள் ஐக்கியக் கிறிஸ்துமஸ் பாடல்கள், கீர்த்தனை பாடல் ஆராதனை, புதிய ஆலயப் பிரதான வாசல் அர்ப்பணிப்பு - வீடியோக்கள்."
+        },
+        "keywords": [
+          "church videos",
+          "keerthanai",
+          "christmas carols",
+          "church dedication",
+          "வீடியோக்கள்",
+          "கீர்த்தனை",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      }
+    },
+    "downloads": {
+      "family-membership-form-english": {
+        "title": {
+          "en": "Membership Form (English) | CSI St. Mark’s, Madipakkam",
+          "ta": "குடும்ப உறுப்பினர் படிவம் | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "Download the family membership form to join CSI St. Mark’s Church, Madipakkam. Fill it in and hand it to the church office.",
+          "ta": "மடிப்பாக்கம் தூய மாற்கு ஆலயத்தில் உறுப்பினராகக் குடும்ப உறுப்பினர் படிவத்தைப் பதிவிறக்கி, நிரப்பி ஆலய அலுவலகத்தில் ஒப்படையுங்கள்."
+        },
+        "keywords": [
+          "membership form",
+          "join the church",
+          "church membership",
+          "உறுப்பினர் படிவம்",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      },
+      "family-membership-form-tamil": {
+        "title": {
+          "en": "Family Membership Form (Tamil) | CSI St. Mark’s, Madipakkam",
+          "ta": "குடும்ப விவரப்பட்டியல் (தமிழ்) | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "The family membership form of CSI St. Mark’s Church, Madipakkam, in Tamil. Fill it in and hand it to the church office.",
+          "ta": "மடிப்பாக்கம் தூய மாற்கு ஆலயத்தின் குடும்ப விவரப்பட்டியல் படிவம், தமிழில். நிரப்பி ஆலய அலுவலகத்தில் ஒப்படையுங்கள்."
+        },
+        "keywords": [
+          "membership form tamil",
+          "church membership",
+          "குடும்ப விவரப்பட்டியல்",
+          "உறுப்பினர் படிவம்",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்",
+          "மடிப்பாக்கம் தேவாலயம்"
+        ]
+      }
+    },
+    "sermonKeywords": [
+      "sermon",
+      "sunday sermon",
+      "tamil sermon",
+      "listen online",
+      "church sermons madipakkam",
+      "பிரசங்கம்",
+      "ஞாயிறு செய்தி",
+      "csi church chennai",
+      "church of south india"
+    ]
+  },
+  "blog": [
+    {
+      "slug": "from-a-thatched-shed-to-a-new-church",
+      "cover": [
+        "building-the-new-church",
+        "DSC_0560.jpg"
+      ],
+      "publishedAt": "2026-11-28",
+      "title": {
+        "en": "From a thatched shed to a new church",
+        "ta": "ஓலைக் கொட்டகையிலிருந்து புதிய ஆலயம் வரை"
+      },
+      "excerpt": {
+        "en": "How six families meeting in a thatched shed on a Madipakkam terrace became the church of St. Mark's - the story from 1993 to the new building.",
+        "ta": "மடிப்பாக்கத்தில் ஒரு மொட்டை மாடி ஓலைக் கொட்டகையில் கூடிய ஆறு குடும்பங்கள் தூய மாற்கு ஆலயமாக வளர்ந்த கதை - 1993 முதல் புதிய கட்டடம் வரை."
+      },
+      "body": [
+        {
+          "en": "St. Mark's began in early 1993 with six families. The church at Moovarasampet was then working towards pastorate status, and the Rt. Rev. Dr. M. Azariah, Bishop in Madras, advised it to start new congregations nearby, in Madipakkam and Keelkattalai. Six families in Madipakkam came forward and put up a thatched shed on the terrace of Mr. Paulkanthan's house.",
+          "ta": "1993-இன் தொடக்கத்தில் ஆறு குடும்பங்களுடன் தூய மாற்கு ஆலயம் தொடங்கியது. அப்போது மூவரசம்பேட்டை ஆலயம் சேகரத் தகுதி பெற முயன்று வந்தது; அருகிலுள்ள மடிப்பாக்கத்திலும் கீழ்க்கட்டளையிலும் புதிய சபைகளைத் தொடங்குமாறு சென்னைப் பேராயர் பேரருள்திரு. முனைவர் எம். அசரியா அவர்கள் ஆலோசனை வழங்கினார். மடிப்பாக்கத்தைச் சேர்ந்த ஆறு குடும்பங்கள் முன்வந்து, திரு. பால்காந்தன் அவர்களின் வீட்டு மொட்டை மாடியில் ஓலைக் கொட்டகை அமைத்தனர்."
+        },
+        {
+          "en": "The first service held there, on 25 April 1993, was a Holy Communion. It was St. Mark's Day, and the congregation took his name.",
+          "ta": "அங்கு 1993 ஏப்ரல் 25 அன்று நடைபெற்ற முதல் ஆராதனை திருவிருந்து ஆராதனை. அன்று தூய மாற்கு திருநாள்; அதனால் சபைக்கு அவருடைய பெயர் சூட்டப்பட்டது."
+        },
+        {
+          "en": "As the congregation grew, five and a half grounds of land were bought at the present site on 9 April 1995. A semi-permanent church with a thatched roof followed, dedicated on 8 February 1997 by Bishop Azariah; the thatch was later replaced with a stronger asbestos roof.",
+          "ta": "சபை பெருகியதால் 1995 ஏப்ரல் 9 அன்று தற்போதைய இடத்தில் ஐந்தரை கிரவுண்ட் நிலம் வாங்கப்பட்டது. அதைத் தொடர்ந்து ஓலைக் கூரையுடன் கூடிய ஓர் அரை நிரந்தர ஆலயம் கட்டப்பட்டு, 1997 பிப்ரவரி 8 அன்று பேராயர் அசரியா அவர்களால் பிரதிஷ்டை செய்யப்பட்டது; பின்னர் ஓலைக் கூரைக்குப் பதிலாக உறுதியான ஆஸ்பெஸ்டாஸ் கூரை அமைக்கப்பட்டது."
+        },
+        {
+          "en": "The first Confirmation Service in the church was held on 19 September 2006 by the Rt. Rev. Dr. V. Devasahayam, when sixteen members were confirmed. Another one and a half grounds of adjoining land were bought on 25 January 2007, and through the efforts of Rev. D. Mohan Raj, then Presbyter-in-charge, St. Mark's became a Unit from 1 April 2007.",
+          "ta": "2006 செப்டம்பர் 19 அன்று பேரருள்திரு. முனைவர் வி. தேவசகாயம் அவர்களால் ஆலயத்தின் முதல் திடப்படுத்தல் ஆராதனை நடைபெற்று, பதினாறு உறுப்பினர்கள் திடப்படுத்தப்பட்டனர். 2007 ஜனவரி 25 அன்று அருகிலுள்ள ஒன்றரை கிரவுண்ட் நிலம் கூடுதலாக வாங்கப்பட்டது; அப்போதைய பொறுப்பு போதகர் அருள்திரு. டி. மோகன் ராஜ் அவர்களின் முயற்சியால் 2007 ஏப்ரல் 1 முதல் தூய மாற்கு ஆலயம் யூனிட் தகுதி பெற்றது."
+        },
+        {
+          "en": "In time the small church could no longer hold the congregation, and a new church was planned on stilts, with covered parking underneath. The gallery holds the photographs of its building, stage by stage - from the first breaking of the ground to the concrete of the stilt floor and the frame rising above it. The main door of the new church was dedicated on 23 October 2016.",
+          "ta": "காலப்போக்கில் அந்தச் சிறிய ஆலயம் சபை முழுவதையும் கொள்ள முடியாமல் போனது; அதனால் தரைத்தளத்தில் வாகன நிறுத்துமிடத்துடன் தூண்களின் மேல் புதிய ஆலயம் கட்டத் திட்டமிடப்பட்டது. முதல் மண்வெட்டு முதல் தூண் தளத்தின் கான்கிரீட், அதன் மேல் எழுந்த கட்டமைப்பு வரை - அதன் கட்டுமானப் புகைப்படங்கள் நிலை நிலையாகப் படங்கள் பகுதியில் உள்ளன. புதிய ஆலயத்தின் பிரதான வாசல் 2016 அக்டோபர் 23 அன்று அர்ப்பணிக்கப்பட்டது."
+        },
+        {
+          "en": "From six families in a thatched shed, St. Mark's has grown to more than 190 families. In the words of the church's own history, the Lord has blessed it abundantly from its very beginning.",
+          "ta": "ஓலைக் கொட்டகையில் கூடிய ஆறு குடும்பங்களிலிருந்து, தூய மாற்கு ஆலயம் இன்று 190-க்கும் மேற்பட்ட குடும்பங்களாக வளர்ந்துள்ளது. ஆலயத்தின் வரலாறு சொல்வது போல, தொடக்கம் முதலே கர்த்தர் இச்சபையை நிறைவாக ஆசீர்வதித்து வருகிறார்."
+        }
+      ],
+      "seo": {
+        "title": {
+          "en": "How St. Mark's began | CSI St. Mark’s, Madipakkam",
+          "ta": "ஓலைக் கொட்டகையிலிருந்து புதிய ஆலயம் | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "The story of CSI St. Mark's Church, Madipakkam: six families in a thatched shed in 1993, the first church in 1997, and the new church on stilts.",
+          "ta": "மடிப்பாக்கம் தூய மாற்கு ஆலயத்தின் கதை: 1993-இல் ஓலைக் கொட்டகையில் ஆறு குடும்பங்கள், 1997-இல் முதல் ஆலயம், புதிய ஆலயம்."
+        },
+        "keywords": [
+          "church history",
+          "st. mark’s church history",
+          "new church building",
+          "ஆலய வரலாறு",
+          "புதிய ஆலயம்",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்"
+        ]
+      },
+      "author": {
+        "en": "CSI St. Mark's Church",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம்"
+      }
+    },
+    {
+      "slug": "confirmation-day-and-foundation-stone-2022",
+      "cover": [
+        "church-in-2023",
+        "CONFIRMATION-2022.jpg"
+      ],
+      "publishedAt": "2022-04-25",
+      "fellowshipSlug": "sunday-school",
+      "title": {
+        "en": "Confirmation Day and a foundation stone: 25 April 2022",
+        "ta": "திடப்படுத்தல் தினமும் அடிக்கல்லும்: 25 ஏப்ரல் 2022"
+      },
+      "excerpt": {
+        "en": "On St. Mark's Day 2022, the church's 29th anniversary, young members were confirmed and the Bishop laid the foundation stone of the Sunday School building.",
+        "ta": "2022 தூய மாற்கு திருநாள் - ஆலயத்தின் 29-ஆம் ஆண்டு விழா - அன்று இளைஞர்கள் திடப்படுத்தப்பட்டனர்; ஞாயிறு பள்ளிக் கட்டடத்திற்குப் பேராயர் அடிக்கல் நாட்டினார்."
+      },
+      "body": [
+        {
+          "en": "25 April 2022 was St. Mark's Day and the 29th anniversary of the church, and it was a day to remember twice over.",
+          "ta": "2022 ஏப்ரல் 25 - தூய மாற்கு திருநாளும் ஆலயத்தின் 29-ஆம் ஆண்டு விழாவும் - இரண்டு காரணங்களுக்காக நினைவுகூரத்தக்க நாள்."
+        },
+        {
+          "en": "It was Confirmation Day for the young members of the congregation, who were confirmed and gathered afterwards with the clergy in the church for the photograph that marks the day.",
+          "ta": "சபையின் இளம் உறுப்பினர்களுக்கு அது திடப்படுத்தல் தினம்; திடப்படுத்தப்பட்ட பின் அவர்கள் ஆலயத்தில் குருமார்களுடன் சேர்ந்து அந்நாளின் நினைவுப் புகைப்படத்திற்காகக் கூடினர்."
+        },
+        {
+          "en": "On the same day the Rt. Rev. Dr. J. George Stephen, Bishop in Madras, laid the foundation stone of the Sunday School building. The stone records Rev. M. John Christopher, Presbyter and Chairman of the Advisory Committee, with Mr. Prakash P. N., Secretary, and Mr. Delphin P. Stanley, Treasurer, together with the members of the Advisory Committee and the congregation.",
+          "ta": "அதே நாளில் சென்னைப் பேராயர் பேரருள்திரு. முனைவர் ஜெ. ஜார்ஜ் ஸ்டீபன் அவர்கள் ஞாயிறு பள்ளிக் கட்டடத்திற்கு அடிக்கல் நாட்டினார். அந்த அடிக்கல்லில் ஆயரும் ஆலோசனைக் குழுத் தலைவருமான அருள்திரு. எம். ஜான் கிறிஸ்டோபர், செயலர் திரு. பிரகாஷ் பி. என்., பொருளர் திரு. டெல்பின் பி. ஸ்டான்லி, ஆலோசனைக் குழு உறுப்பினர்கள், திருச்சபை மக்கள் ஆகியோர் நினைவுகூரப்பட்டுள்ளனர்."
+        },
+        {
+          "en": "The Sunday School teaches more than fifty children every Sunday, and the building gives that work a home of its own.",
+          "ta": "ஒவ்வொரு ஞாயிறும் ஐம்பதுக்கும் மேற்பட்ட குழந்தைகளுக்கு ஞாயிறு பள்ளி கற்பிக்கிறது; அந்தப் பணிக்கு இந்தக் கட்டடம் தனக்கென ஓர் இல்லத்தைத் தருகிறது."
+        }
+      ],
+      "seo": {
+        "title": {
+          "en": "Confirmation Day 2022 | CSI St. Mark’s, Madipakkam",
+          "ta": "திடப்படுத்தல் தினம், அடிக்கல் 2022 | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "On 25 April 2022, the 29th anniversary of CSI St. Mark's Church, Madipakkam, young members were confirmed and a foundation stone was laid.",
+          "ta": "2022 ஏப்ரல் 25, மடிப்பாக்கம் தூய மாற்கு ஆலயத்தின் 29-ஆம் ஆண்டு விழா: திடப்படுத்தலும் ஞாயிறு பள்ளிக் கட்டட அடிக்கல்லும்."
+        },
+        "keywords": [
+          "confirmation day",
+          "foundation stone",
+          "sunday school building",
+          "church anniversary",
+          "bishop j. george stephen",
+          "திடப்படுத்தல்",
+          "அடிக்கல்",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்"
+        ]
+      },
+      "author": {
+        "en": "CSI St. Mark's Church",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம்"
+      }
+    },
+    {
+      "slug": "vacation-bible-school-every-may",
+      "cover": [
+        "vbs-2013",
+        "DSC_0132-1.jpg"
+      ],
+      "publishedAt": "2018-05-12",
+      "fellowshipSlug": "sunday-school",
+      "eventSlug": "vacation-bible-school-2018",
+      "title": {
+        "en": "Vacation Bible School, every May",
+        "ta": "ஒவ்வொரு மே மாதமும் விடுமுறை வேதாகமப் பள்ளி"
+      },
+      "excerpt": {
+        "en": "Each May the church opens a Vacation Bible School to the children of Madipakkam - children of every faith take part.",
+        "ta": "ஒவ்வொரு மே மாதமும் மடிப்பாக்கக் குழந்தைகளுக்காக ஆலயம் விடுமுறை வேதாகமப் பள்ளியை நடத்துகிறது - எல்லா மதத்தையும் சேர்ந்த குழந்தைகள் பங்கேற்கின்றனர்."
+      },
+      "body": [
+        {
+          "en": "Every year in May, St. Mark's runs a Vacation Bible School as an outreach to the children in and around Madipakkam. Children of all religions take part, and learn the truths of the living God through it.",
+          "ta": "ஒவ்வொரு ஆண்டும் மே மாதத்தில் மடிப்பாக்கத்திலும் சுற்றுவட்டாரத்திலும் உள்ள குழந்தைகளுக்கான ஊழியமாகத் தூய மாற்கு ஆலயம் விடுமுறை வேதாகமப் பள்ளியை நடத்துகிறது. எல்லா மதத்தையும் சேர்ந்த குழந்தைகள் இதில் பங்கேற்று, ஜீவனுள்ள தேவனின் சத்தியங்களைக் கற்றுக்கொள்கின்றனர்."
+        },
+        {
+          "en": "In 2013 it ran from 1 to 11 May, and the children staged a Bible exhibition of scenes and models alongside their songs and dances.",
+          "ta": "2013-இல் மே 1 முதல் 11 வரை நடைபெற்றது; பாடல்கள், நடனங்களுடன் குழந்தைகள் வேதாகமக் காட்சிகளும் மாதிரிகளும் கொண்ட ஒரு வேதாகமக் கண்காட்சியையும் அமைத்தனர்."
+        },
+        {
+          "en": "In 2014 the theme was “Seek peace and pursue it”. The final day, 10 May, brought songs, dances, skits and memory verses from every class, from the beginners to the seniors, and prizes for the best.",
+          "ta": "2014-இன் கருப்பொருள் “சமாதானத்தைத் தேடி, அதைத் தொடர்ந்துகொள்”. இறுதி நாளான மே 10 அன்று தொடக்க நிலை முதல் மூத்தோர் வரை ஒவ்வொரு வகுப்பும் பாடல்கள், நடனங்கள், நாடகங்கள், மனப்பாட வசனங்களை வழங்கின; சிறந்தவர்களுக்குப் பரிசுகள் வழங்கப்பட்டன."
+        },
+        {
+          "en": "In 2018 the school met each morning from 3 to 12 May.",
+          "ta": "2018-இல் மே 3 முதல் 12 வரை ஒவ்வொரு காலையும் வேதாகமப் பள்ளி நடைபெற்றது."
+        },
+        {
+          "en": "It is led by the teachers of the Sunday School, which teaches more than fifty children every Sunday through stories, choruses and action songs, memory verses, quizzes and games.",
+          "ta": "இதை ஞாயிறு பள்ளி ஆசிரியர்கள் வழிநடத்துகின்றனர்; ஞாயிறு பள்ளி ஒவ்வொரு ஞாயிறும் ஐம்பதுக்கும் மேற்பட்ட குழந்தைகளுக்குக் கதைகள், பாடல்கள், அபிநயப் பாடல்கள், மனப்பாட வசனங்கள், வினாடி வினாக்கள், விளையாட்டுகள் மூலம் கற்பிக்கிறது."
+        }
+      ],
+      "seo": {
+        "title": {
+          "en": "Vacation Bible School | CSI St. Mark’s, Madipakkam",
+          "ta": "விடுமுறை வேதாகமப் பள்ளி | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "Each May CSI St. Mark's Church, Madipakkam runs a Vacation Bible School for the children of the area - songs, stories, skits and a Bible exhibition.",
+          "ta": "ஒவ்வொரு மே மாதமும் மடிப்பாக்கம் தூய மாற்கு ஆலயம் குழந்தைகளுக்காக நடத்தும் விடுமுறை வேதாகமப் பள்ளி."
+        },
+        "keywords": [
+          "vacation bible school",
+          "vbs",
+          "vbs madipakkam",
+          "sunday school",
+          "children’s ministry",
+          "விடுமுறை வேதாகமப் பள்ளி",
+          "ஞாயிறு பள்ளி",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்"
+        ]
+      },
+      "author": {
+        "en": "CSI St. Mark's Church",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம்"
+      }
+    },
+    {
+      "slug": "harvest-festival-thanksgiving",
+      "cover": [
+        "harvest-festival-2014",
+        "Harvest_Festival_2014_030.jpg"
+      ],
+      "publishedAt": "2018-09-09",
+      "eventSlug": "harvest-festival-2018",
+      "title": {
+        "en": "The Harvest Festival",
+        "ta": "அறுப்பின் பண்டிகை"
+      },
+      "excerpt": {
+        "en": "The congregation's thanksgiving for the year's blessings - and a day every fellowship of the church works on together.",
+        "ta": "ஆண்டின் ஆசீர்வாதங்களுக்கான சபையின் ஸ்தோத்திரப் பண்டிகை - ஆலயத்தின் ஒவ்வொரு ஐக்கியமும் இணைந்து உழைக்கும் நாள்."
+      },
+      "body": [
+        {
+          "en": "The Harvest Festival is the congregation's thanksgiving for the year's blessings, and one of the days the whole church works on together.",
+          "ta": "அறுப்பின் பண்டிகை, ஆண்டின் ஆசீர்வாதங்களுக்காகச் சபை செலுத்தும் ஸ்தோத்திரம்; முழுத் திருச்சபையும் இணைந்து உழைக்கும் நாட்களில் இதுவும் ஒன்று."
+        },
+        {
+          "en": "The Men's Fellowship takes on the fund-raising and the arrangements for food, as it does for the Church Anniversary and the Christmas get-together. The Women's Fellowship sets up the breakfast, snack and juice stalls and helps with the auction sales, and the Youth Fellowship runs stalls of its own - games and things to eat - to raise funds for the missions of the Diocese.",
+          "ta": "ஆலய ஆண்டு விழா, கிறிஸ்துமஸ் ஒன்றுகூடல் போலவே இதற்கும் நிதி திரட்டலையும் உணவு ஏற்பாடுகளையும் ஆண்கள் ஐக்கியம் பொறுப்பேற்கிறது. பெண்கள் ஐக்கியம் காலை உணவு, சிற்றுண்டி, பழச்சாறு கடைகளை அமைத்து ஏல விற்பனைக்கு உதவுகிறது; பேராயத்தின் மிஷன் பணிகளுக்கு நிதி திரட்ட வாலிபர் ஐக்கியம் விளையாட்டுகள், தின்பண்டங்கள் கொண்ட தனிக் கடைகளை நடத்துகிறது."
+        },
+        {
+          "en": "In 2018 the festival was held on 9 September, from 8 AM to 1 PM. Photographs of the 2014 festival, with the presentations in the church, are in the gallery.",
+          "ta": "2018-இல் இப்பண்டிகை செப்டம்பர் 9 அன்று காலை 8 மணி முதல் மதியம் 1 மணி வரை நடைபெற்றது. 2014 பண்டிகையின் புகைப்படங்கள், ஆலயத்தில் நடைபெற்ற வழங்கல்களுடன், படங்கள் பகுதியில் உள்ளன."
+        }
+      ],
+      "seo": {
+        "title": {
+          "en": "The Harvest Festival | CSI St. Mark’s, Madipakkam",
+          "ta": "அறுப்பின் பண்டிகை | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "The Harvest Festival at CSI St. Mark's Church, Madipakkam: thanksgiving worship, the fellowships' stalls, food and the auction.",
+          "ta": "மடிப்பாக்கம் தூய மாற்கு ஆலயத்தின் அறுப்பின் பண்டிகை: ஸ்தோத்திர ஆராதனை, ஐக்கியங்களின் கடைகள், உணவு, ஏலம்."
+        },
+        "keywords": [
+          "harvest festival",
+          "harvest thanksgiving",
+          "church auction",
+          "அறுப்பின் பண்டிகை",
+          "ஸ்தோத்திரப் பண்டிகை",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்"
+        ]
+      },
+      "author": {
+        "en": "CSI St. Mark's Church",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம்"
+      }
+    },
+    {
+      "slug": "christmas-at-st-marks",
+      "cover": [
+        "united-fellowship-carols",
+        "United-Fellowship-Carols-003_LR.jpg"
+      ],
+      "publishedAt": "2026-11-28",
+      "title": {
+        "en": "Christmas at St. Mark's",
+        "ta": "தூய மாற்கு ஆலயத்தில் கிறிஸ்துமஸ்"
+      },
+      "excerpt": {
+        "en": "Advent gifts, carols from every fellowship, the Christmas Tree celebration and the choir's special numbers - how St. Mark's keeps the season.",
+        "ta": "திருவருகைக் காலப் பரிசுகள், ஒவ்வொரு ஐக்கியத்தின் கிறிஸ்துமஸ் கீதங்கள், கிறிஸ்துமஸ் மரக் கொண்டாட்டம், பாடகர் குழுவின் சிறப்புப் பாடல்கள் - தூய மாற்கு ஆலயம் இக்காலத்தைக் கொண்டாடும் விதம்."
+      },
+      "body": [
+        {
+          "en": "Christmas at St. Mark's begins well before the day. In Advent the Women's Fellowship brings saris, dhotis and new clothes as gifts for those in need, and they go to small village churches when Gift Sunday is kept. The youth decorate the church for the season.",
+          "ta": "தூய மாற்கு ஆலயத்தில் கிறிஸ்துமஸ் அந்நாளுக்கு வெகு முன்பே தொடங்கிவிடுகிறது. திருவருகைக் காலத்தில் தேவையுள்ளோருக்குப் பரிசாகப் பெண்கள் ஐக்கியம் சேலைகள், வேட்டிகள், புதிய ஆடைகளைக் கொண்டுவருகிறது; பரிசு ஞாயிறு அனுசரிக்கப்படும்போது அவை கிராமங்களிலுள்ள சிறிய ஆலயங்களுக்கு அனுப்பப்படுகின்றன. இக்காலத்திற்காக வாலிபர்கள் ஆலயத்தை அலங்கரிக்கின்றனர்."
+        },
+        {
+          "en": "Carols fill the weeks before Christmas: carol rounds through the parish, the children's choir, and the fellowships - women, men, youth and children - singing together at the United Fellowship Carols.",
+          "ta": "கிறிஸ்துமஸுக்கு முந்தைய வாரங்கள் கீதங்களால் நிறைகின்றன: சபை முழுவதும் கீதப் பவனி, சிறுவர் பாடகர் குழு, பெண்கள், ஆண்கள், வாலிபர், சிறுவர் என ஐக்கியங்கள் இணைந்து பாடும் ஐக்கிய கிறிஸ்துமஸ் கீதங்கள்."
+        },
+        {
+          "en": "Then comes the Christmas Tree celebration, when the Sunday School children put on the nativity, songs and dances on the stage, and gifts are handed out.",
+          "ta": "அதன் பின் கிறிஸ்துமஸ் மரக் கொண்டாட்டம்: ஞாயிறு பள்ளிக் குழந்தைகள் மேடையில் இயேசு பிறப்பு நாடகம், பாடல்கள், நடனங்களை வழங்குகின்றனர்; பரிசுகள் வழங்கப்படுகின்றன."
+        },
+        {
+          "en": "The choir prepares special numbers in Tamil and English for the season. The Women's Fellowship's Christmas songs from December 2017 are among the videos in the gallery.",
+          "ta": "இக்காலத்திற்காகப் பாடகர் குழு தமிழிலும் ஆங்கிலத்திலும் சிறப்புப் பாடல்களைத் தயாரிக்கிறது. 2017 டிசம்பரில் பெண்கள் ஐக்கியம் பாடிய கிறிஸ்துமஸ் பாடல்கள் படங்கள் பகுதியின் வீடியோக்களில் உள்ளன."
+        }
+      ],
+      "seo": {
+        "title": {
+          "en": "Christmas at St. Mark's | CSI St. Mark’s, Madipakkam",
+          "ta": "தூய மாற்கு ஆலயத்தில் கிறிஸ்துமஸ் | தூய மாற்கு ஆலயம்"
+        },
+        "description": {
+          "en": "Advent gifts, carols, the Christmas Tree celebration and the choir: how CSI St. Mark's Church, Madipakkam keeps Christmas.",
+          "ta": "திருவருகைப் பரிசுகள், கீதங்கள், கிறிஸ்துமஸ் மரக் கொண்டாட்டம், பாடகர் குழு - மடிப்பாக்கம் தூய மாற்கு ஆலயத்தின் கிறிஸ்துமஸ்."
+        },
+        "keywords": [
+          "christmas",
+          "christmas carols",
+          "advent",
+          "christmas tree celebration",
+          "கிறிஸ்துமஸ்",
+          "கிறிஸ்துமஸ் கீதங்கள்",
+          "திருவருகைக் காலம்",
+          "csi st. mark’s church madipakkam",
+          "church in madipakkam",
+          "csi church chennai",
+          "church of south india",
+          "csi diocese of madras",
+          "தூய மாற்கு ஆலயம் மடிப்பாக்கம்"
+        ]
+      },
+      "author": {
+        "en": "CSI St. Mark's Church",
+        "ta": "சி.எஸ்.ஐ. தூய மாற்கு ஆலயம்"
+      }
+    }
+  ],
+  "announcements": [
+    {
+      "slug": "sermons-now-online",
+      "pinned": true,
+      "title": {
+        "en": "Sermons now online",
+        "ta": "பிரசங்கங்கள் இப்போது இணையத்தில்"
+      },
+      "body": {
+        "en": "Six Sunday messages from October and November 2017 can now be heard on the website, in the Sermons section, after the photo albums. Each has its own player - press play to listen.",
+        "ta": "2017 அக்டோபர், நவம்பர் மாதங்களின் ஆறு ஞாயிறு செய்திகளை இப்போது இணையதளத்தில் புகைப்பட ஆல்பங்களுக்குப் பின் உள்ள பிரசங்கங்கள் பகுதியில் கேட்கலாம். ஒவ்வொன்றிற்கும் தனி இயக்கி உள்ளது - இயக்கிக் கேளுங்கள்."
+      },
+      "publishedAt": "2026-11-28"
+    },
+    {
+      "slug": "become-a-member",
+      "title": {
+        "en": "Become a member of St. Mark's",
+        "ta": "தூய மாற்கு ஆலயத்தில் உறுப்பினராகுங்கள்"
+      },
+      "body": {
+        "en": "Would you like to be a member of this church? Download the family membership form, in English or Tamil, from Downloads → Forms, fill it in and hand it to the church office.",
+        "ta": "இந்த ஆலயத்தில் உறுப்பினராக விரும்புகிறீர்களா? குடும்ப உறுப்பினர் படிவத்தை ஆங்கிலத்திலோ தமிழிலோ பதிவிறக்கங்கள் → படிவங்கள் பகுதியிலிருந்து பதிவிறக்கி, நிரப்பி ஆலய அலுவலகத்தில் ஒப்படையுங்கள்."
+      },
+      "publishedAt": "2026-11-28",
+      "pinned": false
+    },
+    {
+      "slug": "join-the-choir",
+      "fellowshipSlug": "choir",
+      "title": {
+        "en": "Join the choir",
+        "ta": "பாடகர் குழுவில் இணையுங்கள்"
+      },
+      "body": {
+        "en": "The choir practises every Saturday at 7 PM in the church, preparing special numbers in Tamil and English for the services and festivals. Would you like to sing with them? Please speak to the church office.",
+        "ta": "ஆராதனைகளுக்கும் பண்டிகைகளுக்கும் தமிழிலும் ஆங்கிலத்திலும் சிறப்புப் பாடல்களைத் தயாரிக்கப் பாடகர் குழு ஒவ்வொரு சனிக்கிழமையும் மாலை 7 மணிக்கு ஆலயத்தில் பயிற்சி செய்கிறது. அவர்களுடன் பாட விரும்புகிறீர்களா? ஆலய அலுவலகத்தைத் தொடர்புகொள்ளுங்கள்."
+      },
+      "publishedAt": "2026-11-28",
+      "pinned": false
+    },
+    {
+      "slug": "prayer-during-the-week",
+      "fellowshipSlug": "prayer-fellowship",
+      "title": {
+        "en": "Prayer during the week",
+        "ta": "வாரநாள் ஜெபக் கூட்டங்கள்"
+      },
+      "body": {
+        "en": "Campus Prayer is held every Wednesday at 7 PM, and the Monthly Fasting Prayer on the second Saturday of every month at 10 AM, both in the church. All are welcome.",
+        "ta": "ஒவ்வொரு புதன்கிழமையும் மாலை 7 மணிக்கு வளாக ஜெபமும், ஒவ்வொரு மாதமும் இரண்டாம் சனிக்கிழமை காலை 10 மணிக்கு மாதாந்திர உபவாச ஜெபமும் ஆலயத்தில் நடைபெறுகின்றன. அனைவரும் வரவேற்கப்படுகிறார்கள்."
+      },
+      "publishedAt": "2026-11-28",
+      "pinned": false
+    },
+    {
+      "slug": "sunday-school-every-sunday",
+      "fellowshipSlug": "sunday-school",
+      "title": {
+        "en": "Sunday School every Sunday",
+        "ta": "ஒவ்வொரு ஞாயிறும் ஞாயிறு பள்ளி"
+      },
+      "body": {
+        "en": "Sunday School meets every Sunday at 9 AM, during the sermon, so that while the adults study the Word the children do the same in their own way. Would your child like to join? Please speak to the church office.",
+        "ta": "ஞாயிறு பள்ளி ஒவ்வொரு ஞாயிறும் காலை 9 மணிக்கு, பிரசங்க நேரத்தில் நடைபெறுகிறது - பெரியவர்கள் வசனத்தைக் கற்கும்போது குழந்தைகளும் தங்கள் வழியில் அதையே செய்கின்றனர். உங்கள் பிள்ளை இணைய விரும்புகிறதா? ஆலய அலுவலகத்தைத் தொடர்புகொள்ளுங்கள்."
+      },
+      "publishedAt": "2026-11-28",
+      "pinned": false
+    },
+    {
+      "slug": "womens-fellowship-welcomes-all-women",
+      "fellowshipSlug": "womens-fellowship",
+      "title": {
+        "en": "The Women's Fellowship welcomes every woman",
+        "ta": "பெண்கள் ஐக்கியம் எல்லாப் பெண்களையும் வரவேற்கிறது"
+      },
+      "body": {
+        "en": "The Women's Fellowship meets every Sunday after the morning service for singing, testimonies and Bible study, and a team prays in the church every Friday. Registration is open to all women - please do join.",
+        "ta": "பெண்கள் ஐக்கியம் ஒவ்வொரு ஞாயிறும் காலை ஆராதனைக்குப் பின் பாடல், சாட்சிகள், வேதாகம வகுப்புக்காகக் கூடுகிறது; ஒவ்வொரு வெள்ளிக்கிழமையும் ஒரு குழுவினர் ஆலயத்தில் ஜெபிக்கின்றனர். எல்லாப் பெண்களும் பதிவு செய்யலாம் - எங்களுடன் இணையுங்கள்."
+      },
+      "publishedAt": "2026-11-28",
+      "pinned": false
+    },
+    {
+      "slug": "photos-and-videos-from-the-archive",
+      "title": {
+        "en": "Photos and videos from the church's archive",
+        "ta": "ஆலயக் காப்பகத்திலிருந்து படங்களும் வீடியோக்களும்"
+      },
+      "body": {
+        "en": "Sixteen albums from 2011 to 2023 are now in the gallery: the building of the new church, Christmas, the Harvest Festival, Vacation Bible School, Palm Sunday, Confirmation 2022 and more, with videos of special songs and the dedication of the main door.",
+        "ta": "2011 முதல் 2023 வரையிலான பதினாறு ஆல்பங்கள் இப்போது படங்கள் பகுதியில் உள்ளன: புதிய ஆலயக் கட்டுமானம், கிறிஸ்துமஸ், அறுப்பின் பண்டிகை, விடுமுறை வேதாகமப் பள்ளி, குருத்தோலை ஞாயிறு, 2022 திடப்படுத்தல் மற்றும் பல; சிறப்புப் பாடல்களின் வீடியோக்களும் பிரதான வாசல் அர்ப்பணிப்பும் உடன் உள்ளன."
+      },
+      "publishedAt": "2026-11-28",
+      "pinned": false
     }
   ]
 }

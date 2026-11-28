@@ -8,6 +8,7 @@ import { Section } from "@/components/ui/section";
 import { Eyebrow, Heading, Prose, Text } from "@/components/ui/typography";
 import type { Locale } from "@/i18n/routing";
 import { localize, localizeAll } from "@/lib/localize";
+import { blurProps } from "@/lib/image-blur";
 import { getPastorMessage } from "@/services";
 
 export async function PastorMessageSection() {
@@ -60,6 +61,7 @@ export async function PastorMessageSection() {
                 <span className="relative size-14 shrink-0 overflow-hidden rounded-full ring-2 ring-accent-400/40">
                   <Image
                     src={message.authorImage.url}
+                    {...blurProps(message.authorImage)}
                     alt={localize(message.authorImage.alt, locale)}
                     fill
                     sizes="56px"
