@@ -46,7 +46,7 @@ export async function SermonCard({ sermon, locale, className }: SermonCardProps)
       padded="none"
       interactive
       className={cn(
-        "relative aspect-[16/10] min-h-[19rem] w-full overflow-hidden rounded-2xl bg-sand-950",
+        "relative h-[19rem] w-full overflow-hidden rounded-2xl bg-sand-950 sm:h-auto sm:aspect-[16/10]",
         className,
       )}
     >
