@@ -338,6 +338,97 @@ async function importFellowships(fellowships) {
   }
 }
 
+/**
+ * Each fellowship's banner: a photograph from the imported albums, as
+ * [album slug, original filename]. Reused from the media library rather than
+ * uploaded again - the album import put it there.
+ */
+const FELLOWSHIP_BANNERS = {
+  "youth-fellowship": ["church-life-2014", "CS_07.jpg"],
+  "young-couple-fellowship": ["church-in-2023", "IMG_7699-scaled.jpg"],
+  "sunday-school": ["church-in-2023", "IMG_7833-scaled.jpg"],
+  choir: ["christmas-2011", "Church-Choir.jpg"],
+  "womens-fellowship": ["church-life-2014", "6_x_9_-_20_Print.jpg"],
+  "mens-fellowship": ["united-fellowship-carols", "United-Fellowship-Carols-015_LR-2.jpg"],
+  "prayer-fellowship": ["palm-sunday-2019", "IMG-20190414-WA0007.jpg"],
+};
+
+/** The sample banners the Portal was seeded with - safe to replace. */
+const SAMPLE_BANNERS = new Set([
+  "youth-fellowship.png",
+  "young-couples-gathering.jpg",
+  "sunday-school-class.jpg",
+  "church-choir-singing.jpg",
+  "womens-fellowship-meeting.jpg",
+  "mens-fellowship-gathering.jpg",
+  "prayer-meeting.jpg",
+  "placeholder.jpg",
+]);
+
+/**
+ * A schedule edited in English only leaves the Tamil saying something else.
+ * Known case: the youth fellowship's "Every Sunday, 11:00 AM" over the seed's
+ * Tamil "4:00 PM". The Tamil is brought into line with the English, which is
+ * the edit somebody actually made.
+ */
+const SCHEDULE_TAMIL = {
+  "Every Sunday, 11:00 AM": "ஒவ்வொரு ஞாயிறும், காலை 11:00",
+};
+
+async function albumPhoto(albumSlug, file) {
+  const album = archive.albums.find((a) => a.slug === albumSlug);
+  const index = album?.photos.findIndex((p) => p.source.endsWith(`/${file}`)) ?? -1;
+  if (index < 0) return null;
+  const listed = await findBySlug("gallery", albumSlug);
+  if (!listed) return null;
+  const detail = await request("GET", `/admin/gallery/${listed.id}`);
+  return detail.photos?.[index]?.image ?? null;
+}
+
+async function fixFellowshipExtras(fellowships) {
+  log.section("Fellowship banners and schedules");
+  const admin = APPLY ? itemsOf(await request("GET", "/admin/fellowships")) : [];
+
+  for (const record of fellowships) {
+    const live = await request("GET", `/fellowships/${record.slug}`).catch(() => null);
+    if (!live) continue;
+    const patch = {};
+
+    const current = live.banner?.url?.split("/").pop() ?? "";
+    const wanted = FELLOWSHIP_BANNERS[record.slug];
+    if (wanted && SAMPLE_BANNERS.has(current)) {
+      if (APPLY) {
+        const image = await albumPhoto(...wanted);
+        if (image) patch.banner = { ...image, alt: { en: `${record.name.en}`, ta: `${record.name.ta}` } };
+        else log.skip(`${record.slug} - banner photo not found in ${wanted[0]}`);
+      } else {
+        patch.banner = wanted.join("/");
+      }
+    } else if (wanted && current) {
+      log.keep(`${record.slug}.banner - ${current} is not a sample, left alone`);
+    }
+
+    const tamil = SCHEDULE_TAMIL[live.schedule?.en];
+    if (tamil && live.schedule.ta !== tamil) {
+      patch.schedule = { en: live.schedule.en, ta: tamil };
+    }
+
+    const fields = Object.keys(patch);
+    if (fields.length === 0) continue;
+    if (!APPLY) {
+      log.write(`${record.slug} - would set ${fields.join(", ")}`);
+      continue;
+    }
+    try {
+      const target = admin.find((f) => f.slug === record.slug);
+      await request("PATCH", `/admin/fellowships/${target.id}`, patch);
+      log.write(`${record.slug} - set ${fields.join(", ")}`);
+    } catch (error) {
+      log.fail(record.slug, error);
+    }
+  }
+}
+
 /* -------------------------------------------------------------------------- */
 /* Service timings                                                            */
 /* -------------------------------------------------------------------------- */
@@ -653,6 +744,8 @@ async function main() {
   // Sermon recordings: downloads in the `sermon` category - "Listen online"
   // in the Portal. Needs a Portal that accepts audio uploads.
   await each("Sermons (Listen online)", archive.sermons ?? [], importDownload);
+  // After the albums: the banners are photographs from them.
+  await fixFellowshipExtras(FELLOWSHIPS);
   await each("Events", archive.events ?? [], importEvent);
   if (archive.weeklyVerse) await importWeeklyVerse(archive.weeklyVerse);
   // Last, so the site is never left with neither the samples nor the real content.
