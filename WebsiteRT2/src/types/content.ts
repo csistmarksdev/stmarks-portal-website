@@ -270,7 +270,8 @@ export interface Announcement extends BaseEntity {
 /* Downloads                                                                  */
 /* -------------------------------------------------------------------------- */
 
-export type DownloadCategory = "bulletin" | "form" | "document";
+/** `sermon`: a recorded sermon, an audio file - see `DownloadCard`. */
+export type DownloadCategory = "bulletin" | "form" | "document" | "sermon";
 
 export interface DownloadFile extends BaseEntity {
   title: LocalizedText;

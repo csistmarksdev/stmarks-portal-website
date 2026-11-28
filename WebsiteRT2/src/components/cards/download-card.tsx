@@ -1,4 +1,4 @@
-import { ArrowDownToLine, FileText } from "lucide-react";
+import { ArrowDownToLine, AudioLines, FileText } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { Card, CardTitle } from "@/components/ui/card";
@@ -35,6 +35,13 @@ export async function DownloadCard({
     ? localize(file.description, locale)
     : null;
 
+  /*
+   * A sermon is listened to, not filed: it gets a player in the card. The
+   * whole-card download link would sit over the player's controls, so for a
+   * recording only the round button downloads.
+   */
+  const isRecording = file.category === "sermon";
+
   return (
     <Card
       as="article"
@@ -57,7 +64,11 @@ export async function DownloadCard({
         // A slot cut into the leaf rather than a tile laid on it.
         className="relative flex size-14 shrink-0 flex-col items-center justify-center gap-1.5 rounded-lg bg-[var(--surface-muted)] text-brand-800 ring-1 ring-[var(--border)] transition-[color,background-color,box-shadow] duration-500 group-hover/card:bg-brand-50 group-hover/card:ring-brand-200 sm:size-16"
       >
-        <FileText strokeWidth={1.25} className="size-6 sm:size-7" />
+        {isRecording ? (
+          <AudioLines strokeWidth={1.25} className="size-6 sm:size-7" />
+        ) : (
+          <FileText strokeWidth={1.25} className="size-6 sm:size-7" />
+        )}
         <span className="label text-[0.5rem] leading-none">{file.format}</span>
       </div>
 
@@ -68,6 +79,18 @@ export async function DownloadCard({
           <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[var(--muted-foreground)]">
             {description}
           </p>
+        ) : null}
+
+        {isRecording ? (
+          // `preload="none"`: a sermon is tens of megabytes, and a page of
+          // them must not start downloading until someone presses play.
+          <audio
+            src={file.fileUrl}
+            controls
+            preload="none"
+            aria-label={title}
+            className="relative z-20 mt-4 w-full"
+          />
         ) : null}
 
         <p className="numeric label mt-auto pt-4 text-[var(--muted-foreground)]">
@@ -97,7 +120,13 @@ export async function DownloadCard({
         href={file.fileUrl}
         download
         aria-label={`${tCommon("download")}: ${title}`}
-        className="absolute inset-0 z-10 rounded-card focus-visible:outline-2 focus-visible:outline-offset-2"
+        className={cn(
+          "z-10 focus-visible:outline-2 focus-visible:outline-offset-2",
+          isRecording
+            ? // Just the round button, so the player above stays usable.
+              "absolute right-5 top-1/2 size-10 -translate-y-1/2 rounded-full sm:right-6"
+            : "absolute inset-0 rounded-card",
+        )}
       />
     </Card>
   );

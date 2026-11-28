@@ -45,6 +45,7 @@ export function getDownloadsGrouped(): Promise<
         bulletin: all.filter((d) => d.category === "bulletin"),
         form: all.filter((d) => d.category === "form"),
         document: all.filter((d) => d.category === "document"),
+        sermon: all.filter((d) => d.category === "sermon"),
       };
     },
   });

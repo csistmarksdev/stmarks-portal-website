@@ -465,7 +465,8 @@
     "categories": {
       "bulletin": "Bulletins",
       "form": "Forms",
-      "document": "Documents"
+      "document": "Documents",
+      "sermon": "Sermons"
     },
     "fileMeta": "{format} · {size}",
     "empty": "No files are available in this category yet."

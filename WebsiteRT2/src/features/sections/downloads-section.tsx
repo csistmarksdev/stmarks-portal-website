@@ -8,7 +8,7 @@ import type { Locale } from "@/i18n/routing";
 import { getDownloadsGrouped } from "@/services";
 import type { DownloadCategory } from "@/types/content";
 
-const CATEGORIES: DownloadCategory[] = ["bulletin", "form", "document"];
+const CATEGORIES: DownloadCategory[] = ["bulletin", "form", "document", "sermon"];
 
 /**
  * Bulletins, forms and documents to take away.
@@ -27,7 +27,9 @@ export async function DownloadsSection() {
   return (
     <div id="downloads">
       {CATEGORIES.map((category, index) => {
-        const files = grouped[category];
+        // `?? []`: a Portal older than the `sermon` category returns no such
+        // group, and the site must not fall over while the two are upgraded.
+        const files = grouped[category] ?? [];
 
         return (
           <Section

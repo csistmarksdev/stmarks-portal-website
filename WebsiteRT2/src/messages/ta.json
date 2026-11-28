@@ -465,7 +465,8 @@
     "categories": {
       "bulletin": "அறிக்கைகள்",
       "form": "படிவங்கள்",
-      "document": "ஆவணங்கள்"
+      "document": "ஆவணங்கள்",
+      "sermon": "பிரசங்கங்கள்"
     },
     "fileMeta": "{format} · {size}",
     "empty": "இந்தப் பிரிவில் இன்னும் கோப்புகள் இல்லை."
