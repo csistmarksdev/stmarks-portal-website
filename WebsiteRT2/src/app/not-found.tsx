@@ -53,17 +53,16 @@ export default function GlobalNotFound() {
         {/*
           A plain anchor, not `next/link`. This page renders outside the locale
           layout and outside the router's locale context, so the locale-aware
-          Link would have no prefix to resolve against. `/` is correct in both
-          languages regardless: Tamil is the default and is served from the
-          root, and the proxy sends an English reader on from there.
+          Link would have no prefix to resolve against. English is the default
+          and is served from the root; Tamil lives under `/ta`.
         */}
         {/* eslint-disable @next/next/no-html-link-for-pages -- a client-side
             Link would try to hydrate into a router this page does not have. */}
         <a href="/" style={fallbackStyles.primaryAction}>
-          முகப்புக்குத் திரும்பு
-        </a>
-        <a href="/en" style={fallbackStyles.secondaryAction}>
           Return home
+        </a>
+        <a href="/ta" style={fallbackStyles.secondaryAction}>
+          முகப்புக்குத் திரும்பு
         </a>
         {/* eslint-enable @next/next/no-html-link-for-pages */}
       </div>

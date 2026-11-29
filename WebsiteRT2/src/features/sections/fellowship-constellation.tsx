@@ -2,7 +2,6 @@
 
 import {
   motion,
-  useAnimationFrame,
   useInView,
   useMotionTemplate,
   useMotionValue,
@@ -13,7 +12,8 @@ import {
 import type { ReactElement, ReactNode } from "react";
 import { useRef } from "react";
 
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useIdleClock } from "@/hooks/use-idle-clock";
+import { useStillScene } from "@/hooks/use-reduced-motion";
 import { Container } from "@/components/ui/container";
 import { Eyebrow, Heading, Text } from "@/components/ui/typography";
 import { useHeroUnderHeader } from "@/hooks/use-hero-under-header";
@@ -286,7 +286,8 @@ export function FellowshipConstellation({
    */
   useHeroUnderHeader(outerRef);
 
-  const shouldReduceMotion = useReducedMotion();
+  // Still on the lite device tier too, not only under reduced motion.
+  const shouldReduceMotion = useStillScene();
   const pinned = !shouldReduceMotion;
 
   const { scrollYProgress } = useScroll({
@@ -322,6 +323,14 @@ export function FellowshipConstellation({
   });
 
   /*
+   * Arrived already, when still. The still version has nothing to bring in,
+   * and a fade tied to the scroll is a restyle on every frame of the approach -
+   * the work the lite tier exists to save on a phone.
+   */
+  const settled = useMotionValue(1);
+  const approach = pinned ? arrival : settled;
+
+  /*
    * The finished chart, as a number.
    *
    * Everything on the stage reads its state off one value between 0 and 1, so
@@ -342,10 +351,7 @@ export function FellowshipConstellation({
   const inView = useInView(outerRef, { amount: 0.05 });
   const clock = useMotionValue(0);
 
-  useAnimationFrame((_, delta) => {
-    if (!inView || !pinned || scrollYProgress.get() <= 0) return;
-    clock.set(clock.get() + (delta / 1000) * IDLE_SPEED);
-  });
+  useIdleClock(clock, inView && pinned, IDLE_SPEED, () => scrollYProgress.get() > 0);
 
   const tilt = useTransform(
     clock,
@@ -366,11 +372,11 @@ export function FellowshipConstellation({
    * the pin, so nothing about the composition changes; only the question of
    * when the sky is allowed to exist moves.
    */
-  const dawn = useTransform(arrival, [0.1, 0.6], [0, 1], { clamp: true });
+  const dawn = useTransform(approach, [0.1, 0.6], [0, 1], { clamp: true });
 
   /* The copy, which arrives with the sky and stays for the rest of the pin. */
-  const copyOpacity = useTransform(arrival, [0.15, 0.7], [0, 1], { clamp: true });
-  const copyLift = useTransform(arrival, [0.15, 0.7], [18, 0], { clamp: true });
+  const copyOpacity = useTransform(approach, [0.15, 0.7], [0, 1], { clamp: true });
+  const copyLift = useTransform(approach, [0.15, 0.7], [18, 0], { clamp: true });
   const copyTransform = useMotionTemplate`translate3d(0, ${copyLift}px, 0)`;
 
   /* Sanctuary light behind the completed figure - the last thing to happen. */
@@ -557,7 +563,7 @@ export function FellowshipConstellation({
                   index={index}
                   lit={ARRIVALS[index]}
                   drive={drive}
-                  arrival={arrival}
+                  arrival={approach}
                 />
               ))}
             </motion.div>

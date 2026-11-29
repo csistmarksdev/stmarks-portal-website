@@ -5,7 +5,11 @@ import { useTranslations } from "next-intl";
 
 import { usePathname } from "@/i18n/navigation";
 
-import { isMotionReduced, skipsSplash } from "@/lib/motion-preference";
+import {
+  isLiteMode,
+  isMotionReduced,
+  skipsSplash,
+} from "@/lib/motion-preference";
 
 import {
   AshBowl,
@@ -313,6 +317,9 @@ function CinematicSplash({ reel, pool }: CinematicSplashProps) {
      * to economise has told us plainly enough.
      */
     const isLite =
+      // The device tier (HPOE, `lib/device-tier.ts`) already judged this a
+      // lite device - before paint on any visit after the first.
+      isLiteMode() ||
       (navigator.hardwareConcurrency ?? 8) <= 4 ||
       (
         navigator as Navigator & { connection?: { saveData?: boolean } }

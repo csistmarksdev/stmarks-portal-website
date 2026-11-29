@@ -28,6 +28,7 @@ import { CLIENT_NAMESPACES, pickMessages } from "@/lib/client-messages";
 import { localize } from "@/lib/localize";
 import { IOS_GLASS_BOOTSTRAP } from "@/lib/ios-glass";
 import { MOTION_BOOTSTRAP } from "@/lib/motion-preference";
+import { PREVIEW_BOOTSTRAP } from "@/lib/preview-params";
 import { getFellowshipsForNav } from "@/services";
 
 import "@/styles/globals.css";
@@ -243,7 +244,7 @@ export default async function LocaleLayout({
           hidden
           suppressHydrationWarning
           dangerouslySetInnerHTML={{
-            __html: `<script>${SEASON_BOOTSTRAP};${SCROLL_RESTORATION_BOOTSTRAP};${MOTION_BOOTSTRAP};${IOS_GLASS_BOOTSTRAP}</script>`,
+            __html: `<script>${PREVIEW_BOOTSTRAP};${SEASON_BOOTSTRAP};${SCROLL_RESTORATION_BOOTSTRAP};${MOTION_BOOTSTRAP};${IOS_GLASS_BOOTSTRAP}</script>`,
           }}
         />
 

@@ -7,7 +7,7 @@ import {
 } from "framer-motion";
 import { useRef, type ReactNode } from "react";
 
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useStillScene } from "@/hooks/use-reduced-motion";
 import { cn } from "@/lib/utils";
 
 /**
@@ -26,7 +26,9 @@ export function Parallax({
   strength?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
+  // Still on the lite device tier too: a scroll-linked effect re-positioned on
+  // every frame, decoration rather than content.
+  const shouldReduceMotion = useStillScene();
 
   const { scrollYProgress } = useScroll({
     target: ref,

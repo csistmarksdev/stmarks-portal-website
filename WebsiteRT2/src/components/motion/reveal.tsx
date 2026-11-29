@@ -3,9 +3,28 @@
 import { motion, type Variants } from "framer-motion";
 import type { ElementType, ReactNode } from "react";
 
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useLiteTier, useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { cn } from "@/lib/utils";
+
+/**
+ * The lite tier's reveal: the fade alone, without the slide.
+ *
+ * Framer hands an animation of opacity alone to the browser (the Web
+ * Animations API), which runs it on the compositor; add `x` or `y` and the
+ * whole animation runs in script instead, writing the element's style on
+ * every frame. On a phone the page's dozens of reveals then add up to a
+ * restyle on most frames of a scroll - the same work the full tier does, which
+ * is what left lite no lighter than full on a phone's CPU. The slide the
+ * server rendered is cancelled in CSS (`html[data-perf="lite"] [data-reveal]`).
+ */
+export const LITE_VARIANTS = (duration: number, delay = 0): Variants => ({
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { duration, delay, ease: [0.16, 1, 0.3, 1] },
+  },
+});
 
 export type RevealDirection = "up" | "down" | "left" | "right" | "none";
 
@@ -44,6 +63,7 @@ export function Reveal({
   as = "div",
 }: RevealProps) {
   const shouldReduceMotion = useReducedMotion();
+  const lite = useLiteTier();
 
   /*
    * On a phone a sideways reveal has nowhere to come from.
@@ -79,7 +99,7 @@ export function Reveal({
   const offset =
     narrow && OFFSET[direction].x !== 0 ? OFFSET.up : OFFSET[direction];
 
-  const variants: Variants = {
+  const variants: Variants = lite ? LITE_VARIANTS(duration, delay) : {
     // Fade-and-rise, driven purely by opacity + transform so the whole reveal
     // runs on the compositor and stays smooth on low-end GPUs. An animated
     // `filter: blur` gave a softer focus-in but forced a full re-raster every

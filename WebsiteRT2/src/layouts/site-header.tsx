@@ -22,7 +22,8 @@ import { useHeroScroll, usePastOpening } from "@/providers/hero-scroll-provider"
 import { LanguageSwitcher } from "@/components/common/language-switcher";
 import { MotionToggle } from "@/components/common/motion-toggle";
 import { useActiveSection } from "@/hooks/use-active-section";
-import { useReducedMotion, useSimpleMode } from "@/hooks/use-reduced-motion";
+import { useMediaQuery } from "@/hooks/use-media-query";
+import { useLiteTier, useReducedMotion, useSimpleMode } from "@/hooks/use-reduced-motion";
 import { Container } from "@/components/ui/container";
 import {
   MAIN_NAV,
@@ -218,13 +219,20 @@ export function SiteHeader({ overHero, fellowships }: SiteHeaderProps = {}) {
    */
   const { heroUnderHeader } = useHeroScroll();
   const simpleMode = useSimpleMode();
+  const lite = useLiteTier();
   /*
    * The bar's own layout animations - the pill gliding between its two widths,
    * the clusters sliding to their new places - are framer `layout` animations,
    * which `MotionConfig`'s reduced-motion setting does not reach. Turned off
    * here under reduced motion and Simple mode: the bar snaps to its new shape.
+   *
+   * And on the lite tier. A `layout` animation is script: framer measures the
+   * bar and every cluster in it on each render and writes a correcting
+   * transform on every frame of the glide - at each of the chapter heroes the
+   * bar opens out over, and on a phone's CPU that is most of a frame each time.
+   * The bar's colour and glass still change, by CSS transition.
    */
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotion() || lite;
 
   /*
    * Does this page open on media at all?
@@ -275,7 +283,13 @@ export function SiteHeader({ overHero, fellowships }: SiteHeaderProps = {}) {
    * page, and null at the very top of the home page, where the cinematic hero
    * belongs to no chapter.
    */
-  const activeSection = useActiveSection(SECTION_ORDER);
+  /* Where the bar shows its items - `--breakpoint-nav` in globals.css. */
+  const wideNav = useMediaQuery("(min-width: 75rem)");
+  const activeSection = useActiveSection(
+    SECTION_ORDER,
+    // The desktop bar's items (`nav:flex`), or the phone menu when open.
+    wideNav || mobileOpen,
+  );
 
   const onHome = pathname === ROUTES.home;
 
@@ -407,6 +421,7 @@ export function SiteHeader({ overHero, fellowships }: SiteHeaderProps = {}) {
           */}
           <motion.div
             layout={reduceMotion ? false : "position"}
+            data-header-brand
             className="min-w-0 flex-1 nav:basis-0"
           >
             <Link
@@ -446,7 +461,10 @@ export function SiteHeader({ overHero, fellowships }: SiteHeaderProps = {}) {
                 `sr-only` there rather than removed, so the link home is still
                 announced by name to a screen reader.
               */}
-              <span className="flex min-w-0 flex-col text-center leading-[1.15] max-sm:sr-only">
+              <span
+                data-wordmark-lockup
+                className="flex min-w-0 flex-col text-center leading-[1.15] max-sm:sr-only"
+              >
                 <span
                   data-wordmark
                   className="truncate font-display text-[0.8rem] font-semibold sm:text-[0.875rem]"

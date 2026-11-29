@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
 
-import messages from "@/messages/ta.json";
+import messages from "@/messages/en.json";
 
 /**
  * Home-screen install. `standalone` is what lets iOS run the site full screen,
  * with the hero behind the status bar, when launched from its icon. Named in
- * Tamil because Tamil is the locale served from `/`, the `start_url`.
+ * English because English is the locale served from `/`, the `start_url`.
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {

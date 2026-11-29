@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
-import { isMotionReduced } from "@/lib/motion-preference";
+import { isLiteMode, isMotionReduced } from "@/lib/motion-preference";
 
 type Drawable = HTMLImageElement | ImageBitmap;
 
@@ -26,6 +26,49 @@ export interface FrameSet {
    * so a set of small frames can afford a longer reach than a set of large.
    */
   decodeAhead: number;
+}
+
+/**
+ * Closes evicted bitmaps when the main thread is idle rather than inside the
+ * scroll frame that evicted them. Profiled, `ImageBitmap.close()` was the
+ * largest single cost of scrolling the hero on every tier - ~450 ms in ten
+ * seconds of scrolling - because it releases GPU memory synchronously, and it
+ * was landing in exactly the frames the reader was watching.
+ */
+const retiring: ImageBitmap[] = [];
+let retireScheduled = false;
+
+/**
+ * A few at a time, inside whatever idle time the frame has left. Closing the
+ * whole queue at once when the idle callback timed out - which on a busy
+ * device it always does mid-scroll - just moved the cost into one bigger
+ * stall.
+ */
+function flushRetiring(deadline?: IdleDeadline): void {
+  retireScheduled = false;
+  let closed = 0;
+  while (retiring.length) {
+    const roomy = deadline ? deadline.timeRemaining() > 1 : false;
+    if (!roomy && closed >= 2) break;
+    retiring.shift()?.close();
+    closed++;
+  }
+  if (retiring.length) scheduleRetire();
+}
+
+function scheduleRetire(): void {
+  if (retireScheduled) return;
+  retireScheduled = true;
+  if (typeof requestIdleCallback === "function") {
+    requestIdleCallback(flushRetiring, { timeout: 250 });
+  } else {
+    setTimeout(() => flushRetiring(), 100);
+  }
+}
+
+function retire(bitmap: ImageBitmap): void {
+  retiring.push(bitmap);
+  scheduleRetire();
 }
 
 export interface UseFrameSequenceOptions {
@@ -202,10 +245,11 @@ export function useFrameSequence({
 
     for (const [index, bitmap] of bitmaps) {
       if (!inWindow(index)) {
-        bitmap.close();
+        retire(bitmap);
         bitmaps.delete(index);
       }
     }
+
 
     // Nearest first, leading side first, so the next frame needed is first.
     const order: number[] = [center];
@@ -223,7 +267,7 @@ export function useFrameSequence({
         .then((bitmap) => {
           // A newer load owns `pending` now; this decode belongs to nothing.
           if (generation !== generationRef.current) {
-            bitmap.close();
+            retire(bitmap);
             return;
           }
           /*
@@ -238,7 +282,7 @@ export function useFrameSequence({
            */
           pending.delete(index);
           if (!inWindow(index)) {
-            bitmap.close();
+            retire(bitmap);
             return;
           }
           bitmaps.set(index, bitmap);
@@ -290,6 +334,23 @@ export function useFrameSequence({
     aheadRef.current = active.decodeAhead;
     const onlyStill = isMotionReduced();
 
+    /*
+     * Lite tier: every second frame. Half the download, half the decoding
+     * and half the frames held in memory - on a phone on mobile data that is
+     * ~5 MB of the hero's ~11 MB never fetched - while `sourceFor` already
+     * draws the nearest frame it has, so a frame not fetched shows its
+     * neighbour for one scroll step. Motion stays continuous; it is simply
+     * 15 steps a second's worth of scroll instead of 30. (Decoding frames at a
+     * smaller size was tried instead and made lite *slower* - resized bitmaps
+     * are not kept on the GPU.)
+     */
+    const lite = isLiteMode();
+    const loads = (i: number) => !lite || i % 2 === 0 || i === frameCount - 1;
+    let expectedInitial = 0;
+    for (let i = 0; i < Math.min(INITIAL_FRAMES, frameCount); i++) {
+      if (loads(i)) expectedInitial++;
+    }
+
     releaseAll();
     const blobs: (Blob | undefined)[] = new Array(frameCount);
     const images: (HTMLImageElement | undefined)[] = new Array(frameCount);
@@ -312,7 +373,7 @@ export function useFrameSequence({
       // Under reduced motion the still is the only frame, so it alone reveals.
       if (onlyStill || index < INITIAL_FRAMES) {
         initialLoaded++;
-        if (initialLoaded === (onlyStill ? 1 : Math.min(INITIAL_FRAMES, frameCount))) {
+        if (initialLoaded === (onlyStill ? 1 : expectedInitial)) {
           setIsReady(true);
         }
       }
@@ -402,21 +463,23 @@ export function useFrameSequence({
      * are fetched, so the rest never compete with the page's own loading.
      */
     if (!supportsBitmaps()) {
-      for (let i = 1; i <= frameCount; i++) loadFrame(i, i <= INITIAL_FRAMES);
+      for (let i = 1; i <= frameCount; i++) {
+        if (loads(i - 1)) loadFrame(i, i <= INITIAL_FRAMES);
+      }
       return () => {
         cancelled = true;
       };
     }
 
     const missing = new Set<number>();
-    for (let i = 0; i < frameCount; i++) missing.add(i);
+    for (let i = 0; i < frameCount; i++) if (loads(i)) missing.add(i);
     let inFlight = 0;
     let opened = openedOnceRef.current;
 
     const isKeyframe = (i: number) =>
       i % KEYFRAME_STRIDE === 0 || i === frameCount - 1;
     let keyframesLeft = 0;
-    for (let i = 0; i < frameCount; i++) if (isKeyframe(i)) keyframesLeft++;
+    for (let i = 0; i < frameCount; i++) if (isKeyframe(i) && loads(i)) keyframesLeft++;
 
     const nearestMissing = (keysOnly: boolean) => {
       const center = frameIndexRef.current;
@@ -507,7 +570,9 @@ export function useFrameSequence({
     if (!canvas) return;
 
     const resizeCanvas = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, set.maxDpr);
+      // Lite tier: one canvas pixel per CSS pixel. Retina density is four
+      // times the fill on every scroll frame, which is what a weak GPU drops.
+      const dpr = Math.min(window.devicePixelRatio || 1, isLiteMode() ? 1 : set.maxDpr);
       const { width, height } = canvas.getBoundingClientRect();
       if (width === 0 || height === 0) return;
 

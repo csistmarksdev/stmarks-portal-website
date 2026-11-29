@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { usePathname } from "@/i18n/navigation";
 
@@ -24,8 +24,30 @@ const READING_BAND = "-45% 0px -50% 0px";
  * The observer is torn down and rebuilt whenever it changes, and rebuilding it
  * on every render would mean never observing anything.
  */
-export function useActiveSection(ids: readonly string[]): string | null {
+export function useActiveSection(
+  ids: readonly string[],
+  /**
+   * Whether anything showing the answer is on screen. While false the
+   * sections are still watched, but quietly - the caller is not re-rendered
+   * as the reader crosses from one to the next - and the latest answer is
+   * handed over the moment it turns true.
+   *
+   * For the header: on a phone the bar shows no menu items until the menu is
+   * opened, yet every chapter boundary re-rendered the whole header, and its
+   * `layout` animations measure the bar on every render - ~100 ms of script on
+   * a phone's CPU at each chapter, on every tier, for a highlight nobody
+   * could see.
+   */
+  visible = true,
+): string | null {
   const [active, setActive] = useState<string | null>(null);
+  const latest = useRef<string | null>(null);
+  const visibleRef = useRef(visible);
+
+  useEffect(() => {
+    visibleRef.current = visible;
+    if (visible) setActive(latest.current);
+  }, [visible]);
 
   const pathname = usePathname();
 
@@ -72,7 +94,10 @@ export function useActiveSection(ids: readonly string[]): string | null {
 
         const next = ids.find((id) => crossing.has(id)) ?? null;
 
-        setActive((current) => (current === next ? current : next));
+        latest.current = next;
+        if (visibleRef.current) {
+          setActive((current) => (current === next ? current : next));
+        }
       },
       { rootMargin: READING_BAND },
     );

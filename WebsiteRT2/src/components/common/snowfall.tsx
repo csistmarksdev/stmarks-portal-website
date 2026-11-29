@@ -1,5 +1,7 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
+
 import { isMotionReduced } from "@/lib/motion-preference";
 import { useLiturgicalSeason } from "@/components/common/liturgical-season";
 import { isSnowSeason } from "@/lib/liturgical-year";
@@ -148,8 +150,11 @@ function snowOverride(): boolean | null {
    * snow out when something else on the page looks wrong.
    *
    * A query parameter and nothing else. No cookie, no stored preference, no
-   * build flag: it lives exactly as long as the URL that carries it, so there
-   * is no state anywhere that can leave the site quietly snowing in June.
+   * build flag. The preview script keeps it for the rest of the tab (see
+   * `lib/preview-params.ts`) so it can be checked across the site alongside
+   * `?season=` and `?forceTier=`, but only in `sessionStorage` - it ends with
+   * the tab, and `?preview=reset` ends it sooner - so there is no state
+   * anywhere that can leave the site quietly snowing in June.
    *
    * `null` means "no opinion" - fall through to the season.
    */
@@ -163,6 +168,9 @@ function snowOverride(): boolean | null {
   return override;
 }
 
+/** Nothing to subscribe to: the answer is fixed for the life of the page. */
+const NEVER_CHANGES = () => () => {};
+
 export function Snowfall() {
   /*
    * The season is `"ordinary"` on the server and on the first client render -
@@ -171,7 +179,15 @@ export function Snowfall() {
    * arrives complete, and the snow starts after it.
    */
   const season = useLiturgicalSeason();
-  const asked = typeof window === "undefined" ? null : snowOverride();
+  /*
+   * Through `useSyncExternalStore` with a server answer of "no opinion", the
+   * same way the season is read: the server and the hydrating render agree,
+   * and `?snow` takes effect on the pass after. Reading the URL straight in
+   * render made the first client render differ from the server's, React
+   * threw the page away and rebuilt it - taking with it the `data-tier` and
+   * `data-perf` the before-paint script had set on `<html>`.
+   */
+  const asked = useSyncExternalStore(NEVER_CHANGES, snowOverride, () => null);
   const falling = asked ?? isSnowSeason(season);
 
   if (!falling) return null;

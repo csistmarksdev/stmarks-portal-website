@@ -213,7 +213,7 @@ const nextConfig: NextConfig = {
    * the status code that actually means "this moved".
    *
    * Two rules per path, because the locale prefix is not part of the pattern:
-   * Tamil is served from `/` and so has no prefix to match, every other locale
+   * the default locale is served from `/` and so has no prefix to match, every other locale
    * has one and must keep it across the redirect.
    */
   async redirects() {

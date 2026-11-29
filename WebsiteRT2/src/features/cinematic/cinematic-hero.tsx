@@ -106,6 +106,13 @@ function scheduleEdgeSample(
   );
 }
 
+let lastTop: string | null = null;
+let lastBottom: string | null = null;
+
+/** Safari, the one browser whose bars are tinted from <html>'s background. */
+const TINTS_FROM_ROOT = () =>
+  typeof CSS !== "undefined" && CSS.supports("font", "-apple-system-body");
+
 function sampleEdges(
   img: CanvasImageSource & { width: number; height: number },
   visibleWidth: number,
@@ -131,9 +138,31 @@ function sampleEdges(
     );
     const top = rowColour(ctx, 0, TOP_LIGHT);
     const bottom = rowColour(ctx, SAMPLE_SIZE - 1, BOTTOM_LIGHT);
-    const root = document.documentElement.style;
-    if (top) root.setProperty("--hero-edge-top", top);
-    if (bottom) root.setProperty("--hero-edge-bottom", bottom);
+    /*
+     * Each colour is set only where it is read, and only when it changed.
+     * Measured on a phone-class CPU, any inline style change on <html> costs
+     * 1.5-2.6 s of style recalculation for the whole document - on <body>,
+     * 12-29 ms - and this ran every time the scroll settled on the hero. The
+     * top goes on <body>, and on <html> only in Safari, which tints its bars
+     * from it; the foot goes on the hero's section and its sticky stage, the
+     * only two elements that read it. Both properties are registered as
+     * non-inheriting (globals.css), so setting them restyles no descendants.
+     */
+    if (top && top !== lastTop) {
+      lastTop = top;
+      document.body.style.setProperty("--hero-edge-top", top);
+      if (TINTS_FROM_ROOT()) {
+        document.documentElement.style.setProperty("--hero-edge-top", top);
+      }
+    }
+    if (bottom && bottom !== lastBottom) {
+      lastBottom = bottom;
+      for (const el of document.querySelectorAll<HTMLElement>(
+        "[data-frame-sequence], [data-frame-stage]",
+      )) {
+        el.style.setProperty("--hero-edge-bottom", bottom);
+      }
+    }
   } catch {
     // A tainted or unavailable image: keep the colours already set.
   }

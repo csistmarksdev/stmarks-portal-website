@@ -12,7 +12,7 @@ import {
 } from "react";
 
 import { usePathname } from "@/i18n/navigation";
-import { isMotionReduced } from "@/lib/motion-preference";
+import { TIER_EVENT, isLiteMode, isMotionReduced } from "@/lib/motion-preference";
 
 interface LenisContextValue {
   /**
@@ -226,8 +226,10 @@ const SMOOTH_REAIMS = 2;
  * Lenis drives `window.scrollY` itself, so the cinematic hero's scroll
  * listener keeps working unchanged - it still reads real scroll positions.
  *
- * Disabled entirely when the user prefers reduced motion, and on touch
- * devices, where native momentum scrolling feels better than an emulated one.
+ * Disabled entirely when the user prefers reduced motion, on the lite device
+ * tier (an emulated scroll costs a main-thread frame that a weak machine needs
+ * for the page itself), and on touch devices, where native momentum scrolling
+ * feels better than an emulated one.
  *
  * It also owns fragment navigation, and has to: the site is one page, so the
  * menu is now a list of anchors, and a native anchor jump sets the scroll
@@ -731,35 +733,90 @@ export function LenisProvider({ children }: { children: ReactNode }) {
   }, [scrollToHash]);
 
   useEffect(() => {
-    // The device setting or the site's Simple mode: either leaves native scroll.
-    const prefersReducedMotion = isMotionReduced();
-
-
-    if (prefersReducedMotion) return;
-
-    const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      // Native scrolling on touch; emulated momentum feels wrong on mobile.
-      syncTouch: false,
-    });
-
-    lenisRef.current = lenis;
-
+    /*
+     * Native scrolling whenever Lenis would cost more than it gives: the
+     * device setting, the site's Simple mode, the lite device tier (Lenis
+     * re-sets the scroll position on every frame - the largest single
+     * main-thread cost of a scroll in the full tier's profile), and any
+     * touch-first device. On a phone or tablet Lenis never smoothed anything -
+     * touch scrolling stays native (`syncTouch: false`) - yet its frame loop
+     * ran sixty times a second for as long as the page was open, which is
+     * battery spent on nothing.
+     *
+     * Where it does run, its frame loop sleeps whenever nothing is scrolling
+     * and wakes on the next wheel, key, pointer or scroll event (or a
+     * `scrollTo` from this provider), so an idle page costs nothing.
+     *
+     * Started and stopped again whenever the hardware profiler changes the
+     * tier mid-visit (`TIER_EVENT`), in either direction.
+     */
+    let lenis: Lenis | null = null;
     let frame = 0;
+    let stillFrames = 0;
+
+    const touchFirst = () =>
+      window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
     const raf = (time: number) => {
+      frame = 0;
+      if (!lenis) return;
       lenis.raf(time);
-      frame = requestAnimationFrame(raf);
+      // Half a second without movement: sleep until something wakes it.
+      stillFrames = lenis.isScrolling ? 0 : stillFrames + 1;
+      if (stillFrames < 30) frame = requestAnimationFrame(raf);
     };
 
-    frame = requestAnimationFrame(raf);
+    const wake = () => {
+      stillFrames = 0;
+      if (lenis && !frame) frame = requestAnimationFrame(raf);
+    };
+
+    const WAKE_EVENTS = ["wheel", "keydown", "pointerdown", "scroll"] as const;
+
+    const start = () => {
+      if (lenis || isMotionReduced() || isLiteMode() || touchFirst()) return;
+      const instance = new Lenis({
+        duration: 1.05,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        // Native scrolling on touch; emulated momentum feels wrong on mobile.
+        syncTouch: false,
+      });
+      // A programmatic scroll has to wake the loop too, or it would wait
+      // for the reader's next input to start moving.
+      const scrollTo = instance.scrollTo.bind(instance);
+      instance.scrollTo = (...args: Parameters<Lenis["scrollTo"]>) => {
+        wake();
+        return scrollTo(...args);
+      };
+      lenis = instance;
+      lenisRef.current = instance;
+      for (const type of WAKE_EVENTS) {
+        window.addEventListener(type, wake, { passive: true, capture: true });
+      }
+      wake();
+    };
+
+    const stop = () => {
+      if (!lenis) return;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      for (const type of WAKE_EVENTS) {
+        window.removeEventListener(type, wake, { capture: true });
+      }
+      lenis.destroy();
+      if (lenisRef.current === lenis) lenisRef.current = null;
+      lenis = null;
+    };
+
+    const onTierChange = () => (isLiteMode() ? stop() : start());
+
+    start();
+    window.addEventListener(TIER_EVENT, onTierChange);
 
     return () => {
-      cancelAnimationFrame(frame);
-      lenis.destroy();
-      lenisRef.current = null;
+      window.removeEventListener(TIER_EVENT, onTierChange);
+      stop();
     };
   }, []);
 

@@ -3,8 +3,11 @@
 import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { LITE_VARIANTS } from "@/components/motion/reveal";
+import { useLiteTier, useReducedMotion } from "@/hooks/use-reduced-motion";
 import { cn } from "@/lib/utils";
+
+const LITE_ITEM_VARIANTS = LITE_VARIANTS(0.7);
 
 const containerVariants: Variants = {
   hidden: {},
@@ -65,6 +68,7 @@ export function StaggerItem({
   className?: string;
 }) {
   const shouldReduceMotion = useReducedMotion();
+  const lite = useLiteTier();
 
   if (shouldReduceMotion) {
     return <div className={className}>{children}</div>;
@@ -73,7 +77,8 @@ export function StaggerItem({
   return (
     <motion.div
       className={cn(className)}
-      variants={itemVariants}
+      // The fade alone on the lite tier - see `LITE_VARIANTS`.
+      variants={lite ? LITE_ITEM_VARIANTS : itemVariants}
       // Server-rendered hidden; shown by CSS without motion - see globals.css.
       data-reveal
     >

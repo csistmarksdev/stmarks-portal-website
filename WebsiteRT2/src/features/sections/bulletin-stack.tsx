@@ -2,7 +2,6 @@
 
 import {
   motion,
-  useAnimationFrame,
   useInView,
   useMotionTemplate,
   useMotionValue,
@@ -12,7 +11,8 @@ import {
 } from "framer-motion";
 import { useRef } from "react";
 
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useIdleClock } from "@/hooks/use-idle-clock";
+import { useStillScene } from "@/hooks/use-reduced-motion";
 import { Container } from "@/components/ui/container";
 import { Eyebrow, Heading, Text } from "@/components/ui/typography";
 import { useHeroUnderHeader } from "@/hooks/use-hero-under-header";
@@ -148,7 +148,8 @@ export function BulletinStack({
    */
   useHeroUnderHeader(outerRef);
 
-  const shouldReduceMotion = useReducedMotion();
+  // Still on the lite device tier too, not only under reduced motion.
+  const shouldReduceMotion = useStillScene();
   const pinned = !shouldReduceMotion;
 
   const { scrollYProgress } = useScroll({
@@ -166,6 +167,14 @@ export function BulletinStack({
   });
 
   /*
+   * Arrived already, when still. The still version has nothing to bring in,
+   * and a fade tied to the scroll is a restyle on every frame of the approach -
+   * the work the lite tier exists to save on a phone.
+   */
+  const settled = useMotionValue(1);
+  const approach = pinned ? arrival : settled;
+
+  /*
    * Nothing taken, as a number.
    *
    * Zero rather than one here, unlike the other stages: the finished state of
@@ -180,10 +189,7 @@ export function BulletinStack({
   const inView = useInView(outerRef, { amount: 0.05 });
   const clock = useMotionValue(0);
 
-  useAnimationFrame((_, delta) => {
-    if (!inView || !pinned) return;
-    clock.set(clock.get() + (delta / 1000) * IDLE_SPEED);
-  });
+  useIdleClock(clock, inView && pinned, IDLE_SPEED);
 
   /*
    * The lamp's wander.
@@ -198,14 +204,14 @@ export function BulletinStack({
   );
 
   /* The room comes up on the approach, the pile untouched. */
-  const dawn = useTransform(arrival, [0.1, 0.6], [0, 1], { clamp: true });
+  const dawn = useTransform(approach, [0.1, 0.6], [0, 1], { clamp: true });
 
   const pool = useTransform(drive, [0, 0.6], [0.82, 1], { clamp: true });
   const poolGlow = useTransform(() => pool.get() * lamp.get());
 
   /* The caption, which arrives with the room and stays for the rest of the pin. */
-  const copyOpacity = useTransform(arrival, [0.2, 0.75], [0, 1], { clamp: true });
-  const copyLift = useTransform(arrival, [0.2, 0.75], [22, 0], { clamp: true });
+  const copyOpacity = useTransform(approach, [0.2, 0.75], [0, 1], { clamp: true });
+  const copyLift = useTransform(approach, [0.2, 0.75], [22, 0], { clamp: true });
   const copyTransform = useMotionTemplate`translate3d(0, ${copyLift}px, 0)`;
 
   return (

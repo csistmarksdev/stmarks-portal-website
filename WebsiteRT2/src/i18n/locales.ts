@@ -17,12 +17,11 @@ export const locales = ["en", "ta"] as const;
 export type Locale = (typeof locales)[number];
 
 /**
- * Tamil is the default.
+ * English is the default.
  *
- * This is a Tamil-speaking congregation in Madipakkam, and the site should open
- * in the language most of them read. Tamil is therefore served from `/` and
- * English from `/en` - the reverse of the usual arrangement, and the reason the
- * sitemap, the canonical tags and the legacy-path redirects derive their
- * prefixes from this constant rather than hard-coding "en".
+ * English is served from `/` and Tamil from `/ta`. The sitemap, the canonical
+ * tags, the legacy-path redirects, the proxy and the fallback pages all derive
+ * their prefixes from this constant rather than hard-coding a locale, so the
+ * default can be switched back here in one line.
  */
-export const defaultLocale: Locale = "ta";
+export const defaultLocale: Locale = "en";

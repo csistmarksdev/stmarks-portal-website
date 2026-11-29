@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 
+import { defaultLocale, isLocale } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
 
 import "@/styles/globals.css";
@@ -25,7 +26,8 @@ export const viewport: Viewport = {
 };
 
 export default async function MaintenanceLayout({ children }: { children: React.ReactNode }) {
-  const locale = (await headers()).get("x-maintenance-locale") === "en" ? "en" : "ta";
+  const requested = (await headers()).get("x-maintenance-locale");
+  const locale = requested && isLocale(requested) ? requested : defaultLocale;
 
   return (
     <html lang={locale} className={fontVariables}>

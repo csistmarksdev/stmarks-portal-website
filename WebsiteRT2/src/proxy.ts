@@ -2,7 +2,7 @@ import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { privacyNoticeReady } from "@/content/church-office";
-import { routing } from "@/i18n/routing";
+import { defaultLocale, isLocale, routing } from "@/i18n/routing";
 import { maintenanceState, writeMaintenanceHeader } from "@/lib/maintenance";
 
 /**
@@ -29,13 +29,15 @@ export async function proxy(request: NextRequest) {
     // bookmark or a shared link to it goes home instead.
     const notice = request.nextUrl.pathname.match(/^\/(?:(en|ta)\/)?maintenance\/?$/);
     if (notice) {
-      return NextResponse.redirect(new URL(notice[1] === "en" ? "/en" : "/", request.url), 307);
+      const home = notice[1] && notice[1] !== defaultLocale ? `/${notice[1]}` : "/";
+      return NextResponse.redirect(new URL(home, request.url), 307);
     }
     const response = intl(request);
     return isKnownPath(request.nextUrl.pathname) ? response : asNotFound(response, request);
   }
 
-  const locale = /^\/en(?:\/|$)/.test(request.nextUrl.pathname) ? "en" : "ta";
+  const prefix = request.nextUrl.pathname.match(/^\/(en|ta)(?:\/|$)/)?.[1];
+  const locale = prefix && isLocale(prefix) ? prefix : defaultLocale;
   const backIn = state.until ? Math.ceil((Date.parse(state.until) - Date.now()) / 1000) : NaN;
   const retryAfter = Number.isFinite(backIn) && backIn > 0 ? Math.min(backIn, 86_400) : 300;
 
@@ -57,7 +59,7 @@ export async function proxy(request: NextRequest) {
 }
 
 /**
- * F-052: the paths the site actually has, after the optional `/en` prefix.
+ * F-052: the paths the site actually has, after the optional locale prefix.
  *
  * An unmatched path is caught by `[locale]/[...rest]`, which renders the
  * branded, translated 404 - but that segment streams, so Next can only send it
@@ -88,7 +90,7 @@ function isKnownPath(pathname: string): boolean {
 
 /**
  * The same response next-intl produced, answered with 404. A redirect (e.g.
- * `/ta/x` → `/x`) is left alone so it can land first; a pass-through becomes a
+ * `/en/x` → `/x`) is left alone so it can land first; a pass-through becomes a
  * rewrite to itself, because only a rewrite carries its status to the page.
  */
 function asNotFound(response: NextResponse, request: NextRequest): NextResponse {

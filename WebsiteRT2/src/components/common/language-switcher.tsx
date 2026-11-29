@@ -43,8 +43,8 @@ const ORDERED_LOCALES: readonly Locale[] = [
  *
  * Now each option is an `<a href>` to the twin URL - resolved with
  * `getPathname` rather than next-intl's `Link locale=...`, because that forces
- * a prefix when it changes locale, and the Tamil twin of `/en/x` would have
- * been `/ta/x`: a redirect, not the canonical address a crawler should be
+ * a prefix when it changes locale, and the English twin of `/ta/x` would have
+ * been `/en/x`: a redirect, not the canonical address a crawler should be
  * handed. `hrefLang` names the language of the destination, `lang` the
  * language of the label. The query and fragment are not part of the rendered
  * href (reading the query during render would need `useSearchParams`, which

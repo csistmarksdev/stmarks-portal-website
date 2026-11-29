@@ -246,9 +246,33 @@
   /* The home hero's edges as they appear on screen, under its overlays -
      what Safari paints its status bar and tab bar while the hero is up. These
      are only the starting values: `cinematic-hero.tsx` samples the actual
-     edges after every frame it draws and overwrites them on <html>. */
+     edges after every frame it draws and overwrites them - the top on <html>
+     and <body>, the foot on the hero's own section (see `sampleEdges`). */
   --hero-edge-top: #5c5d61;
   --hero-edge-bottom: #292929;
+}
+
+/*
+ * Not inherited, on purpose. A custom property set on <html> is otherwise
+ * inherited by every element in the document, so each live re-sample of the
+ * hero's colour re-styled all ~6,700 of them. Measured on a phone-class CPU:
+ * any inline style change on <html> - registered property or not - costs
+ * 1.5-2.6 s of style recalculation; on <body>, 12-29 ms. So this is set on
+ * <body> everywhere and on <html> only in Safari, whose bar tint reads it
+ * there (see `sampleEdges` in cinematic-hero.tsx).
+ */
+@property --hero-edge-top {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #5c5d61;
+}
+
+/* The same for the foot, which only the hero's section and its sticky stage
+   read - each is given it directly. */
+@property --hero-edge-bottom {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #292929;
 }
 
 @media (min-width: 640px) {
@@ -440,9 +464,22 @@
     background-color: var(--background);
   }
 
-  html[data-over-hero],
+  /*
+   * Only <body> changes in every browser. Changing the background of <html>
+   * itself re-paints and re-styles the entire document - measured, 250-370 ms
+   * on a slow CPU against 2-5 ms for <body>, and it happened at every chapter
+   * hero the reader scrolled into, in every tier. The <html> half is kept for
+   * Safari alone (`-apple-system-body` is a WebKit-only font keyword), which
+   * is the browser whose bars it tints.
+   */
   html[data-over-hero] body {
     background-color: var(--hero-edge-top);
+  }
+
+  @supports (font: -apple-system-body) {
+    html[data-over-hero] {
+      background-color: var(--hero-edge-top);
+    }
   }
 
 
@@ -728,12 +765,13 @@ html[lang="ta"] :lang(ta)::after {
 /*
  * F-045: Tamil labels, eyebrows, dates and meta were 9-12px - too small for an
  * elderly, phone-first congregation, and Tamil needs more size than Latin at
- * the same nominal value. Under Tamil every label and every sub-14px size
- * utility is raised to 14px (0.875rem); `text-sm` too, which a Tamil
- * scale-down otherwise takes to 13px. Unlayered, so it beats the utilities
+ * the same nominal value. Under Tamil every label and every small size
+ * utility is raised to 13px (0.8125rem) - 14px read noticeably larger than the
+ * English beside it, so it was brought down a step. The desktop nav is left
+ * out: it has its own Tamil size, tuned to sit level with the English labels. Unlayered, so it beats the utilities
  * and their responsive variants. The 8px file-format badge ("PDF") is Latin
  * and left alone. The header's locality line is a separate case: it sits under
- * the wordmark and is raised to 12px.
+ * the wordmark and is raised to 11px.
  */
 html[lang="ta"] :is(
     .label,
@@ -748,13 +786,13 @@ html[lang="ta"] :is(
     [class*="text-[0.78rem]"],
     [class*="text-[0.8rem]"],
     [class*="text-[0.8125rem]"]
-  ):lang(ta):not([class*="text-[0.5rem]"]) {
-  font-size: 0.875rem;
+  ):lang(ta):not([class*="text-[0.5rem]"], [data-site-nav] *) {
+  font-size: 0.8125rem;
   line-height: 1.5;
 }
 
 html[lang="ta"] [data-wordmark-sub] {
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
 }
 
 /*
@@ -811,7 +849,10 @@ html[lang="ta"]
  * landscape block, so every other viewport - portrait phones and the whole
  * desktop range included - was still being served 1.15.
  */
-html[lang="ta"] :has(> [data-wordmark]) {
+/* `[data-wordmark-lockup]`, not `:has(> [data-wordmark])`: a `:has()` with
+   no element before it is tested on every element in the document on every
+   style recalculation. */
+html[lang="ta"] [data-wordmark-lockup] {
   line-height: 1.5;
 }
 
@@ -1568,6 +1609,9 @@ html[lang="ta"] [data-verse-text="closing"] {
   border-radius: 1px;
   background: var(--color-accent-300);
   animation: scroll-cue-descend 2.2s var(--ease-in-out-soft) infinite;
+  /* Its own layer, so the loop runs on the compositor: without it, profiled
+     on a phone, it re-styled the page sixty times a second while it showed. */
+  will-change: translate, opacity;
 }
 
 /*
@@ -6130,7 +6174,7 @@ html:where([data-motion="off"]) {
  * beneath carries the name at display size, and screen readers still hear it.
  */
 @media (min-width: 75rem) {
-  [data-header-pill] :has(> [data-wordmark]) {
+  [data-header-pill] [data-wordmark-lockup] {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -6140,6 +6184,74 @@ html:where([data-motion="off"]) {
     clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
+  }
+}
+
+/*
+ * The expanded bar - full-bleed and transparent over a hero - is not width
+ * capped, so on a wide enough desktop it has room for the full lockup: parish
+ * crest, church name over locality, diocese arms. The name comes back there,
+ * set larger, and only there; the contracted glass pill keeps the two crests.
+ *
+ * "Room" is measured, not guessed from the viewport: the brand slot takes an
+ * equal share of the row with the right cluster (`flex-1 basis-0`), so its own
+ * width is exactly what the lockup has to fit in. A container query on that
+ * slot brings the name back only once the whole lockup fits untruncated - a
+ * smaller desktop simply keeps the two crests. Tamil sets wider, so it waits
+ * for a wider slot.
+ */
+@media (min-width: 75rem) {
+  [data-header-brand] {
+    container-type: inline-size;
+  }
+
+  @container (min-width: 17.5rem) {
+    html:not([lang="ta"]) [data-header-pill]:not(.glass) [data-wordmark-lockup] {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
+    }
+
+    html:not([lang="ta"]) [data-header-pill]:not(.glass) [data-wordmark] {
+      font-size: 1.125rem;
+    }
+
+    html:not([lang="ta"]) [data-header-pill]:not(.glass) [data-wordmark-sub] {
+      font-size: 0.625rem;
+      letter-spacing: 0.22em;
+    }
+
+    html:not([lang="ta"]) [data-header-pill]:not(.glass) a:has([data-header-crest]) {
+      gap: 0.875rem;
+    }
+  }
+
+  @container (min-width: 21rem) {
+    html[lang="ta"] [data-header-pill]:not(.glass) [data-wordmark-lockup] {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
+    }
+
+    html[lang="ta"] [data-header-pill]:not(.glass) [data-wordmark] {
+      font-size: 0.875rem;
+    }
+
+    html[lang="ta"] [data-header-pill]:not(.glass) [data-wordmark-sub] {
+      font-size: 0.625rem;
+    }
+
+    html[lang="ta"] [data-header-pill]:not(.glass) a:has([data-header-crest]) {
+      gap: 0.625rem;
+    }
   }
 }
 
@@ -7055,6 +7167,14 @@ section:where([id]) {
   transform: none !important;
 }
 
+/*
+ * The lite tier's reveals fade without their slide (`LITE_VARIANTS` in
+ * reveal.tsx); this takes back the offset the server rendered them at.
+ */
+:where(html[data-perf="lite"]) [data-reveal] {
+  transform: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :is([data-reveal], [data-hero-veil]) {
     opacity: 1 !important;
@@ -7458,11 +7578,25 @@ html[data-ios-glass] [data-header-scrim] {
   }
 }
 
-/* The page background follows the photograph while over the hero; easing
-   each of those changes over 1.2s kept the whole root repainting through the
-   scroll. The season's slow change of light still applies everywhere else. */
-html[data-over-hero] {
-  transition: none;
+/*
+ * Safari's page background follows the photograph while over the hero (see
+ * `html[data-over-hero]` near the top of this file), and easing each of those
+ * changes over 1.2s kept the whole root repainting through the scroll - so
+ * there the root never eases its background; only its text colour changes
+ * with the season's light.
+ *
+ * This used to be `html[data-over-hero] { transition: none }`, switched on and
+ * off at every chapter hero. A change to the root's own style is a restyle of
+ * every element in the document - measured at ~240 ms a switch on a phone's
+ * CPU, three times down the home page, on every tier - while the attribute
+ * alone, with nothing on the root keyed to it, costs 1-3 ms. Everywhere but
+ * Safari the root's background never changes over a hero at all, so there
+ * was never anything for it to switch off.
+ */
+@supports (font: -apple-system-body) {
+  html {
+    transition: color 1.2s var(--ease-in-out-soft);
+  }
 }
 
 
@@ -7500,4 +7634,79 @@ html[data-over-hero] {
     font-size: clamp(0.8125rem, 1.6svh + 0.1rem, 0.96875rem);
     line-height: 1.65;
   }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Lite device tier                                                           */
+/*                                                                            */
+/* `<html data-perf="lite">`: a device judged able to run the animated site,   */
+/* but not all of it at full cost (see `TIERS` in `lib/motion-preference.ts`). */
+/* The animations that carry meaning - entrances, the hero sequence, the       */
+/* chapter scenes - stay. What goes is what a weak GPU pays for on every frame */
+/* without the reader gaining anything they would miss:                        */
+/*                                                                            */
+/* - Backdrop blurs. Each is recomputed whenever anything behind it moves,     */
+/*   which while scrolling is always. A firmer translucent fill reads the same.*/
+/* - CSS and SVG filters on moving things (the same set the touch-device block */
+/*   above removes).                                                           */
+/* - Decorative loops that run forever: blooms, Ken Burns drift, motes,        */
+/*   twinkles, seasonal lights. Each holds a compositor layer and repaints     */
+/*   for as long as the page is open. They come to rest the way Simple mode    */
+/*   leaves them.                                                              */
+/*                                                                            */
+/* Unlayered, so it outranks the Tailwind utilities it overrides.             */
+/* -------------------------------------------------------------------------- */
+
+html[data-perf="lite"] .glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: color-mix(in oklab, var(--surface) 94%, transparent);
+}
+
+html[data-perf="lite"] .glass-dark {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: color-mix(in oklab, var(--color-sand-950) 86%, transparent);
+}
+
+html[data-perf="lite"] [class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-perf="lite"] [data-hero-overlay] [class*="backdrop-blur"] {
+  background-color: color-mix(in oklab, var(--color-sand-950) 48%, transparent);
+}
+
+html[data-perf="lite"] .gallery-wall-column {
+  filter: none !important;
+}
+
+html[data-perf="lite"] main svg [filter] {
+  filter: none;
+}
+
+html[data-perf="lite"] :is(.verse-bloom, .sanctuary-bloom, .ken-burns, .splash-halo),
+html[data-perf="lite"][data-season="christmas"] .splash-shell::before {
+  animation: none;
+  will-change: auto;
+}
+
+html[data-perf="lite"] .christmas-bulb {
+  animation: none;
+  opacity: 1;
+}
+
+html[data-perf="lite"] :is(.christmas-bokeh, .christmas-flame) {
+  animation: none;
+  opacity: 0.8;
+}
+
+html[data-perf="lite"] .christmas-star {
+  display: none;
+}
+
+html[data-perf="lite"] :is(.nave-mote, .constellation-star) {
+  animation: none;
+  opacity: 0.6;
 }

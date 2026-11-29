@@ -2,7 +2,6 @@
 
 import {
   motion,
-  useAnimationFrame,
   useInView,
   useMotionTemplate,
   useMotionValue,
@@ -13,7 +12,8 @@ import {
 import Image from "next/image";
 import { useRef } from "react";
 
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useIdleClock } from "@/hooks/use-idle-clock";
+import { useStillScene } from "@/hooks/use-reduced-motion";
 import { Container } from "@/components/ui/container";
 import { Eyebrow, Heading, Text } from "@/components/ui/typography";
 import { useHeroUnderHeader } from "@/hooks/use-hero-under-header";
@@ -181,7 +181,8 @@ export function GalleryWall({
    */
   useHeroUnderHeader(outerRef);
 
-  const shouldReduceMotion = useReducedMotion();
+  // Still on the lite device tier too, not only under reduced motion.
+  const shouldReduceMotion = useStillScene();
   const pinned = !shouldReduceMotion && frames.length > 1;
 
   const { scrollYProgress } = useScroll({
@@ -202,13 +203,18 @@ export function GalleryWall({
     offset: approachRange(),
   });
 
+  /*
+   * Arrived already, when still. The still version has nothing to bring in,
+   * and a fade tied to the scroll is a restyle on every frame of the approach -
+   * the work the lite tier exists to save on a phone.
+   */
+  const settled = useMotionValue(1);
+  const approach = pinned ? arrival : settled;
+
   const inView = useInView(outerRef, { amount: 0.05 });
   const clock = useMotionValue(0);
 
-  useAnimationFrame((_, delta) => {
-    if (!inView || !pinned) return;
-    clock.set(clock.get() + (delta / 1000) * IDLE_SPEED);
-  });
+  useIdleClock(clock, inView && pinned, IDLE_SPEED);
 
   /*
    * One number for the whole wall: how far the arcade has travelled.
@@ -225,7 +231,7 @@ export function GalleryWall({
   );
 
   /* The wall comes up on the approach, before the pin owns the screen. */
-  const dawn = useTransform(arrival, [0.1, 0.6], [0, 1], { clamp: true });
+  const dawn = useTransform(approach, [0.1, 0.6], [0, 1], { clamp: true });
 
   /*
    * The camera.
@@ -251,8 +257,8 @@ export function GalleryWall({
   );
 
   /* The caption, which arrives with the wall and stays for the rest of the pin. */
-  const copyOpacity = useTransform(arrival, [0.2, 0.75], [0, 1], { clamp: true });
-  const copyLift = useTransform(arrival, [0.2, 0.75], [22, 0], { clamp: true });
+  const copyOpacity = useTransform(approach, [0.2, 0.75], [0, 1], { clamp: true });
+  const copyLift = useTransform(approach, [0.2, 0.75], [22, 0], { clamp: true });
   const copyTransform = useMotionTemplate`translate3d(0, ${copyLift}px, 0)`;
 
   if (frames.length === 0) return null;

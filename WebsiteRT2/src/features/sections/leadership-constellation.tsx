@@ -2,7 +2,6 @@
 
 import {
   motion,
-  useAnimationFrame,
   useInView,
   useMotionTemplate,
   useMotionValue,
@@ -13,7 +12,8 @@ import {
 import Image from "next/image";
 import { useMemo, useRef } from "react";
 
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useIdleClock } from "@/hooks/use-idle-clock";
+import { useStillScene } from "@/hooks/use-reduced-motion";
 import { useLiturgicalSeason } from "@/components/common/liturgical-season";
 import { Eyebrow, Heading, Text } from "@/components/ui/typography";
 import { useHeroUnderHeader } from "@/hooks/use-hero-under-header";
@@ -401,7 +401,8 @@ export function LeadershipConstellation({
    */
   useHeroUnderHeader(outerRef);
 
-  const shouldReduceMotion = useReducedMotion();
+  // Still on the lite device tier too, not only under reduced motion.
+  const shouldReduceMotion = useStillScene();
 
   /*
    * The season is read on the client - it depends on the reader's clock and on
@@ -467,20 +468,17 @@ export function LeadershipConstellation({
   const inView = useInView(outerRef, { amount: 0.05 });
   const clock = useMotionValue(0);
 
-  useAnimationFrame((_, delta) => {
-    /*
-     * Turns for as long as the stage is on screen, including while it is still
-     * climbing into view.
-     *
-     * This used to wait for `scrollYProgress` to leave zero - that is, for the
-     * pin to start. Now that the company is visible during the approach, that
-     * guard would hold them frozen for the screen before the pin and start them
-     * moving the instant it began, which is a worse tell than the blank screen
-     * it replaced.
-     */
-    if (!inView || !pinned) return;
-    clock.set(clock.get() + (delta / 1000) * IDLE_SPEED);
-  });
+  /*
+   * Turns for as long as the stage is on screen, including while it is still
+   * climbing into view.
+   *
+   * This used to wait for `scrollYProgress` to leave zero - that is, for the
+   * pin to start. Now that the company is visible during the approach, that
+   * guard would hold them frozen for the screen before the pin and start them
+   * moving the instant it began, which is a worse tell than the blank screen
+   * it replaced.
+   */
+  useIdleClock(clock, inView && pinned, IDLE_SPEED);
 
   /*
    * One number for the whole stage: how many complete passes have gone by. Each

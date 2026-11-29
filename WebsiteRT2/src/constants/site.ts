@@ -78,7 +78,7 @@ export function heroDirection(id: SectionId): "left" | "right" {
   return SECTION_ORDER.indexOf(id) % 2 === 0 ? "left" : "right";
 }
 
-/** An in-page anchor as a link target: `/#about`, and `/en/#about` after routing. */
+/** An in-page anchor as a link target: `/#about`, and `/ta/#about` after routing. */
 export function sectionHref(id: string): string {
   return `/#${id}`;
 }

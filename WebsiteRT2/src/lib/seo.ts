@@ -19,14 +19,14 @@ import type { SeoMeta } from "@/types/common";
  * share preview never points at the Portal's plain-HTTP origin.
  */
 
-/** `/events` in `ta` → `/events`; in `en` → `/en/events`. `/` → `/` / `/en`. */
+/** `/events` in `en` → `/events`; in `ta` → `/ta/events`. `/` → `/` / `/ta`. */
 export function localePath(path: string, locale: Locale): string {
   const clean = path === "/" ? "" : path;
   if (locale === defaultLocale) return clean || "/";
   return `/${locale}${clean}`;
 }
 
-/** hreflang map for a path: ta, en, and x-default → Tamil. */
+/** hreflang map for a path: ta, en, and x-default → the default locale (English). */
 export function languageAlternates(path: string): Record<string, string> {
   return {
     ...Object.fromEntries(locales.map((l) => [l, localePath(path, l)])),

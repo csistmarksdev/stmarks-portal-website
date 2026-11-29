@@ -8,7 +8,7 @@ import {
 } from "framer-motion";
 import { Children, useEffect, useRef, useState, type ReactNode } from "react";
 
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useStillScene } from "@/hooks/use-reduced-motion";
 import { pinnedRange } from "@/lib/scroll-offsets";
 import { cn } from "@/lib/utils";
 
@@ -98,7 +98,9 @@ export function HorizontalScroll({
   /** How far the track overhangs its frame; also the length of the pin. */
   const [distance, setDistance] = useState(0);
 
-  const shouldReduceMotion = useReducedMotion();
+  // Still on the lite device tier too: a scroll-linked effect re-positioned on
+  // every frame, decoration rather than content.
+  const shouldReduceMotion = useStillScene();
 
   /*
    * Panels are pinned from the first paint; cards once they are measured.
@@ -109,7 +111,7 @@ export function HorizontalScroll({
    * phone - shoving every chapter below it down the page mid-read, and leaving
    * anyone who had opened at `/#events` thousands of pixels short of it. The
    * panels' budget is counted in slides, not measured, so there is nothing to
-   * wait for. Reduced motion through `useReducedMotion`, which answers `false` on
+   * wait for. Reduced motion (and the lite tier) through `useStillScene`, which answers `false` on
    * the server and during hydration, so the markup always matches.
    */
   const pinned =

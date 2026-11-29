@@ -7,6 +7,7 @@ import type { CSSProperties } from "react";
 
 import { IlluminatedDivider } from "@/components/common/ornament";
 import { Container } from "@/components/ui/container";
+import { defaultLocale, isLocale } from "@/i18n/routing";
 import { Eyebrow, Heading, Text } from "@/components/ui/typography";
 import { readMaintenanceHeader, type MaintenanceState } from "@/lib/maintenance";
 import { cn } from "@/lib/utils";
@@ -64,9 +65,10 @@ const LANG_FACES: Record<Lang, CSSProperties> = {
 
 async function request(): Promise<{ state: MaintenanceState; lang: Lang }> {
   const h = await headers();
+  const requested = h.get("x-maintenance-locale");
   return {
     state: readMaintenanceHeader(h.get("x-maintenance-state")),
-    lang: h.get("x-maintenance-locale") === "en" ? "en" : "ta",
+    lang: requested && isLocale(requested) ? requested : defaultLocale,
   };
 }
 

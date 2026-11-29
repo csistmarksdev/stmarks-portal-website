@@ -2,7 +2,6 @@
 
 import {
   motion,
-  useAnimationFrame,
   useInView,
   useMotionTemplate,
   useMotionValue,
@@ -12,7 +11,8 @@ import {
 } from "framer-motion";
 import { useRef } from "react";
 
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useIdleClock } from "@/hooks/use-idle-clock";
+import { useStillScene } from "@/hooks/use-reduced-motion";
 import { Container } from "@/components/ui/container";
 import { Eyebrow, Heading, Text } from "@/components/ui/typography";
 import { useHeroUnderHeader } from "@/hooks/use-hero-under-header";
@@ -199,7 +199,8 @@ export function NaveLight({ eyebrow, title, subtitle, label }: NaveLightProps) {
    */
   useHeroUnderHeader(outerRef);
 
-  const shouldReduceMotion = useReducedMotion();
+  // Still on the lite device tier too, not only under reduced motion.
+  const shouldReduceMotion = useStillScene();
   const pinned = !shouldReduceMotion;
 
   const { scrollYProgress } = useScroll({
@@ -235,6 +236,14 @@ export function NaveLight({ eyebrow, title, subtitle, label }: NaveLightProps) {
   });
 
   /*
+   * Arrived already, when still. The still version has nothing to bring in,
+   * and a fade tied to the scroll is a restyle on every frame of the approach -
+   * the work the lite tier exists to save on a phone.
+   */
+  const settled = useMotionValue(1);
+  const approach = pinned ? arrival : settled;
+
+  /*
    * The shot at its last frame, as a number.
    *
    * Everything on the stage reads its state off one value between 0 and 1, so
@@ -256,10 +265,7 @@ export function NaveLight({ eyebrow, title, subtitle, label }: NaveLightProps) {
   const inView = useInView(outerRef, { amount: 0.05 });
   const clock = useMotionValue(0);
 
-  useAnimationFrame((_, delta) => {
-    if (!inView || !pinned || scrollYProgress.get() <= 0) return;
-    clock.set(clock.get() + (delta / 1000) * IDLE_SPEED);
-  });
+  useIdleClock(clock, inView && pinned, IDLE_SPEED, () => scrollYProgress.get() > 0);
 
   const weather = useTransform(
     clock,
@@ -317,7 +323,7 @@ export function NaveLight({ eyebrow, title, subtitle, label }: NaveLightProps) {
    * of the blank-screen fix: gated on the pin, the frame was a flat sheet of
    * wall colour for the entire screen it took to climb into view.
    */
-  const dawn = useTransform(arrival, [0.1, 0.6], [0, 1], { clamp: true });
+  const dawn = useTransform(approach, [0.1, 0.6], [0, 1], { clamp: true });
 
   /* The shafts fade in at the wall rather than switching on. */
   const shaftFade = useTransform(drive, [0.06, 0.2], [0, 1], { clamp: true });
@@ -348,8 +354,8 @@ export function NaveLight({ eyebrow, title, subtitle, label }: NaveLightProps) {
   const vignette = useTransform(drive, [0.2, 1], [0.4, 0.92], { clamp: true });
 
   /* The caption, which arrives with the room and stays for the rest of the pin. */
-  const copyOpacity = useTransform(arrival, [0.2, 0.75], [0, 1], { clamp: true });
-  const copyLift = useTransform(arrival, [0.2, 0.75], [22, 0], { clamp: true });
+  const copyOpacity = useTransform(approach, [0.2, 0.75], [0, 1], { clamp: true });
+  const copyLift = useTransform(approach, [0.2, 0.75], [22, 0], { clamp: true });
   const copyTransform = useMotionTemplate`translate3d(0, ${copyLift}px, 0)`;
 
   return (

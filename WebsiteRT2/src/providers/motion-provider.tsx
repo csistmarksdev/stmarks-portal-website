@@ -4,6 +4,7 @@ import { MotionConfig } from "framer-motion";
 import { useEffect, type ReactNode } from "react";
 
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { startDeviceTierProbe } from "@/lib/device-tier";
 
 /**
  * The switching message stays at least this long, so it can be read and its
@@ -27,6 +28,10 @@ const SWITCHING_FADE_MS = 320;
 
 export function MotionProvider({ children }: { children: ReactNode }) {
   const reduced = useReducedMotion();
+
+  // Asks the GPU and watches the scrolling frame rate once the page is idle,
+  // lowering the device tier if either says so (see `lib/device-tier.ts`).
+  useEffect(() => startDeviceTierProbe(), []);
 
   /*
    * Takes down the "Switching to ..." message on the page a mode switch

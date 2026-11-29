@@ -16,8 +16,8 @@
  *
  *   "off"    the reader chose Simple mode
  *   "on"     the reader chose the animated site
- *   (none)   no choice yet - the device decides: a low-end phone opens in
- *            Simple mode, anything else animated (see `LOW_END_TEST`)
+ *   (none)   no choice yet - the device decides: a very low-end device opens
+ *            in Simple mode, anything else animated (see `TIERS`)
  *
  * "on" has to be stored rather than the key removed, or a reader on a low-end
  * phone who switched the animations back on would be put back into Simple mode
@@ -27,30 +27,72 @@
 export const MOTION_STORAGE_KEY = "site-motion";
 
 /**
- * A low-end phone, judged before the first paint, as a JavaScript expression.
+ * How much motion the device can carry: one of three tiers, from HPOE - the
+ * Hardware Profiler, as on the Delphin Associates site (see
+ * `lib/device-tier.ts` for the profiler itself). HPOE's four tiers fold into
+ * three here:
  *
- * Simple mode becomes the default here because the cinematic sections - frame
- * sequences, smooth scrolling, pinned scenes - are what a budget Android on
- * prepaid data struggles with (F-033). Only a default: the reader's own choice
- * in the switch always wins.
+ *   0  "full"    HPOE high + mid: the cinematic site as designed
+ *   1  "lite"    HPOE low: still animated, but without what costs a weak GPU
+ *                or CPU every frame - smooth scrolling, frosted-glass blurs,
+ *                the decorative loops, retina-density hero frames
+ *                (`<html data-perf="lite">`)
+ *   2  "simple"  HPOE very-low: Simple mode by default
+ *                (`<html data-motion="off">`)
  *
- * Touch devices only (`pointer: coarse`), and then any of:
+ * Decided before the first paint from three things, the worst of which wins:
  *
- * - **Data Saver / Lite mode** is on (`connection.saveData`): the reader has
- *   already told the browser to spend less.
- * - **A 2G connection** (`effectiveType` "slow-2g" or "2g"). 3G is left out on
- *   purpose: Chrome measures it from the connection of the moment, and busy
- *   Indian networks report it on good phones, which would flip the site between
- *   the two modes from one visit to the next.
- * - **Little memory**: `deviceMemory` of 2 GB or less, or 4 GB with four or
- *   fewer processor cores. Chrome reports memory as a rounded bucket (0.25 ...
- *   8), so these are the budget tiers.
+ * - HPOE's hard limits, which need no GPU (`STATIC_TIER_TEST`);
+ * - the GPU verdict HPOE stored on an earlier visit (`site-gpu`, 30 days);
+ * - a watchdog demotion earlier in this tab (`site-perf`, `sessionStorage`).
+ *   Only the tab, as on HPOE, where a demotion lasts one page load: a machine
+ *   that was busy for a few seconds once is not a slow machine, and keeping
+ *   that verdict for a week served capable laptops the lite site for nothing.
  *
- * Safari and Firefox expose none of these signals, so an iPhone or a Firefox
- * reader always opens animated unless they choose otherwise.
+ * On a first visit only the hard limits are known before paint; HPOE then
+ * classifies the GPU as the page mounts and lowers the tier at once if it
+ * should be lower. Only a default: the reader's own Simple mode choice always
+ * wins over "simple".
+ *
+ * `?forceTier=high|mid|low|very-low` (HPOE's) or `?perf=full|lite|simple`
+ * pins the tier for one load, for testing on a real device.
  */
-const LOW_END_TEST =
-  '(function(){try{var n=navigator,c=n.connection||{},d=n.deviceMemory,k=n.hardwareConcurrency||8;if(!matchMedia("(pointer: coarse)").matches)return false;return c.saveData===true||/(^|-)2g$/.test(c.effectiveType||"")||(typeof d==="number"&&(d<=2||(d<=4&&k<=4)))}catch(e){return false}})()';
+export const TIERS = ["full", "lite", "simple"] as const;
+export type Tier = (typeof TIERS)[number];
+
+/** `<tier index>|<time measured>`: the watchdog's verdict, in `sessionStorage`. */
+export const PERF_STORAGE_KEY = "site-perf";
+
+/** `<tier index>|<time measured>`: HPOE's GPU verdict (`lib/device-tier`). */
+export const GPU_STORAGE_KEY = "site-gpu";
+export const GPU_VERDICT_TTL = 30 * 24 * 60 * 60 * 1000;
+
+/** Fired on `window` when the tier is lowered mid-visit (`lib/device-tier`). */
+export const TIER_EVENT = "site-tier-change";
+
+/**
+ * The before-paint tier, as a JavaScript expression returning 0 or 2.
+ *
+ * HPOE's hard limit: under 3 GB of memory or under 3 processor cores is
+ * very-low - Simple mode - whatever the GPU. Two network signals join it, as
+ * this site always had them: **Data Saver / Lite mode** (`saveData`, the
+ * reader has told the browser to spend less) and **a 2G connection** (3G is
+ * left out on purpose - Chrome measures it from the connection of the moment,
+ * and busy Indian networks report it on good phones).
+ *
+ * Chrome reports memory as a rounded bucket (0.25 ... 8); Safari and Firefox
+ * omit it, so there only the core count speaks.
+ */
+const STATIC_TIER_TEST =
+  '(function(){try{var n=navigator,c=n.connection||{},d=n.deviceMemory,k=n.hardwareConcurrency||4;if(c.saveData===true||/(^|-)2g$/.test(c.effectiveType||"")||(typeof d==="number"&&d<3)||k<3)return 2;return 0}catch(e){return 0}})()';
+
+/** Reads a `<tier>|<time>` verdict inside the bootstrap; 0 when absent or stale. */
+const STORED_TIER = (store: "localStorage" | "sessionStorage", key: string, ttl: number) =>
+  `(function(){try{var v=(${store}.getItem(${JSON.stringify(key)})||"").split("|");return v.length===2&&Date.now()-Number(v[1])<${ttl}?Number(v[0])||0:0}catch(e){return 0}})()`;
+
+/** `?forceTier=` (HPOE's names) or `?perf=` (this site's), as a tier index or -1. */
+const FORCED_TIER =
+  '(function(){var q=location.search,h=/[?&]forceTier=(high|mid|low|very-low)(&|$)/.exec(q),p=/[?&]perf=(full|lite|simple)(&|$)/.exec(q);if(h)return{high:0,mid:0,low:1,"very-low":2}[h[1]];if(p)return["full","lite","simple"].indexOf(p[1]);return -1})()';
 
 /**
  * Set for exactly one load: the reload `setSimpleMode` causes. The reader has
@@ -74,9 +116,15 @@ const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
  * reader who has turned it off. Wrapped in `try` because storage can throw
  * (private browsing on older Safari, blocked site data).
  */
-export const MOTION_BOOTSTRAP = `try{var s=null;try{s=localStorage.getItem(${JSON.stringify(
+export const MOTION_BOOTSTRAP = `try{var r=document.documentElement,s=null,t=Math.max(${STATIC_TIER_TEST},${STORED_TIER(
+  "localStorage",
+  GPU_STORAGE_KEY,
+  GPU_VERDICT_TTL,
+)},${STORED_TIER("sessionStorage", PERF_STORAGE_KEY, 864e5)}),f=${FORCED_TIER};try{s=localStorage.getItem(${JSON.stringify(
   MOTION_STORAGE_KEY,
-)})}catch(e){}if(s==="off"||(s!=="on"&&${LOW_END_TEST}))document.documentElement.dataset.motion="off"}catch(e){}try{var m=sessionStorage.getItem(${JSON.stringify(
+)})}catch(e){}if(f>=0){t=f;s=null;r.dataset.tierForced=""}r.dataset.tier=${JSON.stringify(
+  TIERS,
+)}[t];if(s==="off"||(s!=="on"&&t===2))r.dataset.motion="off";else if(t>0)r.dataset.perf="lite"}catch(e){}try{var m=sessionStorage.getItem(${JSON.stringify(
   SWITCH_KEY,
 )});if(m){sessionStorage.removeItem(${JSON.stringify(
   SWITCH_KEY,
@@ -102,6 +150,18 @@ export function isSimpleMode(): boolean {
   );
 }
 
+/**
+ * True on the lite tier: animated, but without smooth scrolling, frosted
+ * blurs, decorative loops or retina-density hero frames. Never true together
+ * with Simple mode, which already goes further.
+ */
+export function isLiteMode(): boolean {
+  return (
+    typeof document !== "undefined" &&
+    document.documentElement.dataset.perf === "lite"
+  );
+}
+
 /** True when anything - the device or the site switch - asks for no motion. */
 export function isMotionReduced(): boolean {
   if (typeof window === "undefined") return false;
@@ -122,8 +182,9 @@ export function isMotionReduced(): boolean {
  */
 export function setSimpleMode(on: boolean, message: string): void {
   try {
-    // "on" is stored, not removed: with no choice stored, a low-end phone
-    // would open in Simple mode again on the next page.
+    // "on" is stored, not removed: with no choice stored, a low-end device
+    // would open in Simple mode again on the next page. Choosing the animated
+    // site on such a device gives the lite tier, not the full one.
     localStorage.setItem(MOTION_STORAGE_KEY, on ? "off" : "on");
   } catch {
     // Storage blocked: the choice still applies to this page view.

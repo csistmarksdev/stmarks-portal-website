@@ -1,5 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 
+import { defaultLocale } from "@/i18n/locales";
+
 /**
  * The chrome for the two pages that render *outside* the locale layout.
  *
@@ -29,9 +31,9 @@ const COLORS = {
 } as const;
 
 /**
- * Tamil first in every stack. The default locale is Tamil, and a fallback page
- * that cannot say which locale it is in should still render the congregation's
- * own script rather than dropping it to a tofu box.
+ * Tamil first in every stack. These fallback pages print both languages, and
+ * the Tamil lines should render in the congregation's own script rather than
+ * dropping to a tofu box; Latin text falls through to the system fonts.
  */
 const SANS = '"Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif';
 const SERIF = '"Noto Serif Tamil", Georgia, ui-serif, serif';
@@ -110,7 +112,7 @@ export const fallbackStyles = {
 } satisfies Record<string, CSSProperties>;
 
 export function ChromelessFallback({
-  lang = "ta",
+  lang = defaultLocale,
   children,
 }: {
   /** Only meaningful when the failure itself tells us the locale. Defaults to

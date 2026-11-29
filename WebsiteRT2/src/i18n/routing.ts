@@ -16,20 +16,19 @@ export { defaultLocale, locales, type Locale };
 export const routing = defineRouting({
   locales,
   defaultLocale,
-  // The default locale is served from `/` rather than `/ta`.
+  // The default locale is served from `/` rather than `/en`.
   localePrefix: "as-needed",
 
   /*
    * Negotiation off, so "default" means default.
    *
    * With detection on, next-intl reads the `NEXT_LOCALE` cookie and then the
-   * `accept-language` header. Most browsers in Chennai send `en-IN`, so a
-   * Tamil-first site with detection enabled would redirect the majority of its
-   * congregation straight to English - which is the opposite of the intent.
+   * `accept-language` header, so the language a visitor lands on would depend
+   * on their browser settings rather than on the site's chosen default.
    *
    * The cost is real and worth stating: the flag covers the cookie as well as
-   * the header, so a reader who switches to English is not remembered on their
-   * next visit. They land on Tamil again and switch again. That is the price of
+   * the header, so a reader who switches to Tamil is not remembered on their
+   * next visit. They land on English again and switch again. That is the price of
    * a deterministic default, and it is reversible in one line if the church
    * would rather have the memory than the certainty.
    */

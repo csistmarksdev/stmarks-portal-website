@@ -2,7 +2,6 @@
 
 import {
   motion,
-  useAnimationFrame,
   useInView,
   useMotionTemplate,
   useMotionValue,
@@ -15,7 +14,8 @@ import { useRef } from "react";
 import { Container } from "@/components/ui/container";
 import { Eyebrow, Heading, Text } from "@/components/ui/typography";
 import { useHeroUnderHeader } from "@/hooks/use-hero-under-header";
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useIdleClock } from "@/hooks/use-idle-clock";
+import { useStillScene } from "@/hooks/use-reduced-motion";
 import { approachRange, pinnedRange } from "@/lib/scroll-offsets";
 import { cn } from "@/lib/utils";
 
@@ -96,21 +96,27 @@ export function SermonWave({ eyebrow, title, subtitle, label }: SermonWaveProps)
   // The bar opens back out over this stage, as over every dark stage.
   useHeroUnderHeader(outerRef);
 
-  const shouldReduceMotion = useReducedMotion();
+  // Still on the lite device tier too, not only under reduced motion.
+  const shouldReduceMotion = useStillScene();
   const pinned = !shouldReduceMotion;
 
   const { scrollYProgress } = useScroll({ target: outerRef, offset: pinnedRange() });
   const { scrollYProgress: arrival } = useScroll({ target: outerRef, offset: approachRange() });
+
+  /*
+   * Arrived already, when still. The still version has nothing to bring in,
+   * and a fade tied to the scroll is a restyle on every frame of the approach -
+   * the work the lite tier exists to save on a phone.
+   */
+  const settled = useMotionValue(1);
+  const approach = pinned ? arrival : settled;
 
   const still = useMotionValue(1);
   const drive = pinned ? scrollYProgress : still;
 
   const inView = useInView(outerRef, { amount: 0.05 });
   const clock = useMotionValue(0);
-  useAnimationFrame((_, delta) => {
-    if (!inView || !pinned) return;
-    clock.set(clock.get() + (delta / 1000) * RING_SPEED);
-  });
+  useIdleClock(clock, inView && pinned, RING_SPEED);
 
   /* 0 at the left edge, 1 at the right. */
   const played = useTransform(drive, [PLAY_START, PLAY_END], [0, 1], { clamp: true });
@@ -124,11 +130,11 @@ export function SermonWave({ eyebrow, title, subtitle, label }: SermonWaveProps)
   });
 
   /* The wave comes up on the approach, before anything plays. */
-  const dawn = useTransform(arrival, [0.1, 0.6], [0, 1], { clamp: true });
+  const dawn = useTransform(approach, [0.1, 0.6], [0, 1], { clamp: true });
 
   /* The words come with the wave, like the other stages' captions. */
-  const copyOpacity = useTransform(arrival, [0.35, 0.8], [0, 1], { clamp: true });
-  const copyLift = useTransform(arrival, [0.35, 0.8], [20, 0], { clamp: true });
+  const copyOpacity = useTransform(approach, [0.35, 0.8], [0, 1], { clamp: true });
+  const copyLift = useTransform(approach, [0.35, 0.8], [20, 0], { clamp: true });
   const copyTransform = useMotionTemplate`translate3d(0, ${copyLift}px, 0)`;
 
   return (
