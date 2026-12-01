@@ -6943,8 +6943,38 @@ section:where([id]) {
 .constellation-star {
   opacity: 0.55;
   box-shadow: 0 0 6px 1px color-mix(in oklab, white 45%, transparent);
+  /*
+   * No `will-change`. The browser promotes a star for as long as its twinkle
+   * actually runs; `will-change` held all thirty-two as GPU layers for the
+   * whole visit, paused or not, and forced the cards below the sky onto layers
+   * of their own for overlapping them.
+   */
   animation: constellation-twinkle 5.6s var(--ease-in-out-soft) infinite;
-  will-change: opacity;
+}
+
+/*
+ * Shown only while the page scrolls (see `MotionProvider`): the resting mouse
+ * is over this rather than the content, so nothing passing under it starts -
+ * or reverses - a hover. Above the content and the snow (z-30), under the
+ * header (z-50), so the header and its menus stay live. Transparent, and
+ * never a layer of its own: nothing is drawn.
+ */
+.scroll-shield {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+
+/*
+ * Off screen (see `fellowship-constellation.tsx`, `nave-light.tsx`): no
+ * animation at all, so the stars hold no GPU layers and the motes cost the
+ * main thread nothing. Removed rather than paused - Chrome keeps a *paused*
+ * compositor animation, and its layer, alive. Each restarts on its own delay
+ * when the scene comes back, so the sky still wakes out of step.
+ */
+[data-sky-asleep] :is(.constellation-star, .nave-mote) {
+  animation: none;
 }
 
 @keyframes constellation-twinkle {
@@ -7140,14 +7170,18 @@ section:where([id]) {
 }
 
 /*
- * The committee: a carousel normally, a plain grid in Simple mode. Both are in
- * the markup (see `leadership-section.tsx`); this picks one.
+ * The committee: a carousel normally, a plain grid in Simple mode and on the
+ * lite tier. Both are in the markup (see `leadership-section.tsx`); this picks
+ * one. Lite shows the scroll scenes still, and a still carousel is a sideways
+ * strip that hides all but one member - the grid shows the whole committee at
+ * once. Keyed on `data-perf`, so a device lowered to lite mid-visit gets it
+ * at once too.
  */
-:where(html[data-motion="off"]) [data-motion-carousel] {
+:where(html[data-motion="off"], html[data-perf="lite"]) [data-motion-carousel] {
   display: none;
 }
 
-:where(html[data-motion="off"]) [data-motion-grid] {
+:where(html[data-motion="off"], html[data-perf="lite"]) [data-motion-grid] {
   display: block;
 }
 
@@ -7704,6 +7738,23 @@ html[data-perf="lite"] :is(.christmas-bokeh, .christmas-flame) {
 
 html[data-perf="lite"] .christmas-star {
   display: none;
+}
+
+/*
+ * The Advent snow: a fixed layer over the whole page with every flake animating
+ * forever, so the compositor never gets an idle frame for as long as the page
+ * is open - on a tile-based mobile GPU (Mali, Xclipse) that is the full screen
+ * recomposited sixty times a second while the reader is only reading. Lite
+ * keeps a light fall - every second one of the sixteen spread across the width,
+ * so eight - with no blurred near flakes and no standing layer promotion.
+ */
+html[data-perf="lite"] .snowflake:is(:nth-child(even), .sm-only) {
+  display: none;
+}
+
+html[data-perf="lite"] .snowflake {
+  filter: none !important;
+  will-change: auto;
 }
 
 html[data-perf="lite"] :is(.nave-mote, .constellation-star) {

@@ -13,7 +13,7 @@
  * 1. **Classification on mount.** The WebGL renderer string, core count,
  *    memory, maximum texture size, WebGL2 support and whether this is a
  *    phone or tablet go through `classifyHardware` (`lib/hpoe-classifier`,
- *    ported unchanged) - a per-vendor matrix that parses model numbers
+ *    ported apart from its Mali and Samsung matchers) - a per-vendor matrix that parses model numbers
  *    numerically, so future GPUs classify without a code change.
  * 2. **Hard limits.** Under 3 GB of memory or under 3 cores is very-low
  *    whatever the GPU; 3 GB or less caps a high verdict at mid. (HPOE's
@@ -35,12 +35,15 @@
  *   bootstrap applies it on the next load, before anything is drawn. It is
  *   re-checked on every load: a stale verdict (an older classifier, a driver
  *   update) is corrected upward as well as down (`raiseTo`).
- * - **One correction to the matrix**, for Intel and AMD integrated graphics
- *   on a modern platform - see `profileHardware`.
+ * - **Corrections to the matrix**: Intel and AMD integrated graphics on a
+ *   modern platform are read up (see `profileHardware`); Mali and Exynos
+ *   Xclipse parts are read by shader-core count and generation, which puts
+ *   the budget ones on lite (see `matchMali`, `matchSamsung`).
  * - **The watchdog starts after the splash screen**, not at mount: the
  *   opening is the heaviest moment of any visit and says nothing about how
  *   the device scrolls. Its demotions last for the tab (`sessionStorage`),
- *   as HPOE's last for the page load - never for days.
+ *   as HPOE's last for the page load - unless the same device is demoted on
+ *   two separate visits, which holds it on lite for a week (`recordStrike`).
  * - **The watchdog only watches on the dev server**: development React runs
  *   several times slower than production and was demoting capable laptops.
  *   `?watchdog=on` makes it act there.
@@ -62,6 +65,8 @@ import {
 } from "@/lib/hpoe-classifier";
 import {
   GPU_STORAGE_KEY,
+  HELD_STORAGE_KEY,
+  HELD_TTL,
   PERF_STORAGE_KEY,
   TIER_EVENT,
   TIERS,
@@ -241,7 +246,8 @@ function raiseTo(tier: number, staticTier: number): void {
   const root = document.documentElement;
   const current = tierIndex(root.dataset.tier);
   const demoted = readStamped(PERF_STORAGE_KEY, 864e5, "session") ?? FULL;
-  const floor = Math.max(tier, staticTier, demoted);
+  const held = Math.min(LITE, readStamped(HELD_STORAGE_KEY, HELD_TTL) ?? FULL);
+  const floor = Math.max(tier, staticTier, demoted, held);
   if (floor >= current || root.dataset.motion === "off") return;
 
   root.dataset.tier = TIERS[floor];
@@ -267,6 +273,40 @@ function staticTier(): number {
     return SIMPLE;
   }
   return FULL;
+}
+
+/**
+ * Counts this visit as a strike against the device, once per tab; on the
+ * second strike within `STRIKE_WINDOW`, holds it on lite for `HELD_TTL`.
+ *
+ * HPOE's demotion lasts the page load, and this site's the tab - right for a
+ * capable machine that was busy once, wrong for a phone the matrix overrates:
+ * it opened on the full site every visit and stuttered for five seconds of
+ * scrolling before being let off. Two separate visits that both ended in a
+ * demotion are no longer a busy moment; they are the device.
+ */
+const STRIKES_KEY = "site-perf-strikes";
+const STRUCK_THIS_TAB = "site-perf-struck";
+const STRIKE_WINDOW = 14 * 24 * 60 * 60 * 1000;
+
+function recordStrike(): void {
+  try {
+    if (sessionStorage.getItem(STRUCK_THIS_TAB)) return;
+    sessionStorage.setItem(STRUCK_THIS_TAB, "1");
+
+    const [count, since] = (localStorage.getItem(STRIKES_KEY) ?? "").split("|").map(Number);
+    const fresh = Number.isFinite(since) && Date.now() - since < STRIKE_WINDOW;
+    const strikes = (fresh && Number.isFinite(count) ? count : 0) + 1;
+    localStorage.setItem(STRIKES_KEY, `${strikes}|${fresh ? since : Date.now()}`);
+
+    if (strikes >= 2) {
+      writeStamped(HELD_STORAGE_KEY, LITE);
+      localStorage.removeItem(STRIKES_KEY);
+      console.info(`${LOG} Demoted on two visits: lite is now remembered for 7 days.`);
+    }
+  } catch {
+    // Storage blocked: the demotion still holds for this tab.
+  }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -528,6 +568,7 @@ export function startDeviceTierProbe(): () => void {
 
       // Remembered for this tab, which is where simple takes effect.
       writeStamped(PERF_STORAGE_KEY, next, "session");
+      recordStrike();
       lowerTo(next, reason);
       if (next === SIMPLE) {
         console.warn(`${LOG} Simple mode will be on from the next page.`);

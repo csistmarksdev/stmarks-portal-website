@@ -41,7 +41,8 @@ export async function FellowshipCard({
   fellowship,
   locale,
   fill = false,
-  sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw",
+  // `66vw` on phones: about 2x density, not 3x - see `BENTO_TILE`.
+  sizes = "(max-width: 640px) 66vw, (max-width: 1024px) 50vw, 33vw",
   className,
 }: FellowshipCardProps) {
   const [t, tCommon] = await Promise.all([
@@ -86,10 +87,16 @@ export async function FellowshipCard({
           </h3>
 
           {/* Always visible in the foot, clear of the arched corners; nudges
-              on hover. */}
+              on hover.
+
+              A plain translucent fill, not a frosted one. It sits on the
+              darkest part of the foot scrim, where a blur of the photograph
+              shows as nothing - but a backdrop blur is recomputed on every
+              scroll frame, one per card, and a phone GPU paid for all of them
+              while the reader scrolled the bento. */}
           <span
             aria-hidden
-            className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-md transition-all duration-500 ease-[var(--ease-out-expo)] group-hover/card:bg-white/25 sm:size-10"
+            className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-white/20 text-white ring-1 ring-white/25 transition-[background-color] duration-500 ease-[var(--ease-out-expo)] group-hover/card:bg-white/30 sm:size-10"
           >
             <ArrowUpRight className="size-4 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover/card:-translate-y-0.5 group-hover/card:translate-x-0.5 sm:size-5" />
           </span>

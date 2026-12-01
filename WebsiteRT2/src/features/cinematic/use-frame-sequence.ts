@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
-import { isLiteMode, isMotionReduced } from "@/lib/motion-preference";
+import { TIER_EVENT, isLiteMode, isMotionReduced } from "@/lib/motion-preference";
 
 type Drawable = HTMLImageElement | ImageBitmap;
 
@@ -111,6 +111,30 @@ const INITIAL_FRAMES = 12;
  */
 const DECODE_BEHIND = 6;
 
+/**
+ * The lite tier's share of a set's `decodeAhead`.
+ *
+ * Lite already fetches every second frame, so the same window in frame
+ * numbers holds half the bitmaps; this narrows it further. Each mobile hero
+ * frame is ~2.4 MB decoded and each desktop one ~8 MB, so on full the two
+ * sequences together keep well over 100 MB of bitmaps resident - more than a
+ * 4 GB phone can give one tab without the browser starting to evict tiles and
+ * throttle, which is exactly the slowdown lite exists to avoid.
+ */
+const LITE_DECODE_SHARE = 0.6;
+
+const decodeAheadFor = (set: FrameSet) =>
+  isLiteMode()
+    ? Math.max(4, Math.ceil(set.decodeAhead * LITE_DECODE_SHARE))
+    : set.decodeAhead;
+
+/**
+ * How far off-screen the sequence may be before its decoded frames are let go.
+ * One screen either side: far enough that coming back finds them decoded again
+ * before the canvas is in view.
+ */
+const RESIDENT_MARGIN = "100% 0px 100% 0px";
+
 /** Frame downloads in flight at once. */
 const FETCH_CONCURRENCY = 6;
 
@@ -177,6 +201,13 @@ export function useFrameSequence({
    * turned on its side mid-sequence) must fetch around the reader at once.
    */
   const openedOnceRef = useRef(false);
+  /**
+   * Whether the canvas is within `RESIDENT_MARGIN` of the screen. Off it, no
+   * frame is decoded and none is kept: a reader past the hero used to carry its
+   * whole decode window - tens of megabytes of bitmaps, on the GPU - for the
+   * rest of the visit, and the welcome sequence's on top of it.
+   */
+  const residentRef = useRef(true);
   const [isReady, setIsReady] = useState(false);
 
   const reducedMotion = useReducedMotion();
@@ -234,7 +265,7 @@ export function useFrameSequence({
 
   /** Decodes the window around the current frame and releases the rest. */
   const decodeAround = useCallback(() => {
-    if (!supportsBitmaps()) return;
+    if (!supportsBitmaps() || !residentRef.current) return;
 
     const center = frameIndexRef.current;
     const direction = directionRef.current;
@@ -281,7 +312,7 @@ export function useFrameSequence({
            * after the first.
            */
           pending.delete(index);
-          if (!inWindow(index)) {
+          if (!residentRef.current || !inWindow(index)) {
             retire(bitmap);
             return;
           }
@@ -331,7 +362,7 @@ export function useFrameSequence({
     const active = window.matchMedia(mobileQuery).matches ? mobile : desktop;
     const { src } = active;
     const fallbackSrc = desktop.src;
-    aheadRef.current = active.decodeAhead;
+    aheadRef.current = decodeAheadFor(active);
     const onlyStill = isMotionReduced();
 
     /*
@@ -555,6 +586,50 @@ export function useFrameSequence({
   ]);
 
   useEffect(() => releaseAll, [releaseAll]);
+
+  /*
+   * Lets the decoded frames go once the canvas is well off-screen, and decodes
+   * around the current frame again on the way back. The compressed blobs stay -
+   * they are a few tens of KB each - so returning costs decodes, not downloads.
+   * Not a `releaseAll`: that also abandons the load's in-flight decodes, which
+   * belong to the fetch effect.
+   */
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || typeof IntersectionObserver !== "function") return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        residentRef.current = entry.isIntersecting;
+        if (entry.isIntersecting) {
+          decodeAround();
+          paint();
+          return;
+        }
+        for (const bitmap of bitmapsRef.current.values()) retire(bitmap);
+        bitmapsRef.current.clear();
+      },
+      { rootMargin: RESIDENT_MARGIN },
+    );
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, [decodeAround, paint]);
+
+  /*
+   * The lite tier can arrive mid-visit (the watchdog): narrow the window then,
+   * rather than only on the next load.
+   */
+  useEffect(() => {
+    const onTierChange = () => {
+      aheadRef.current = decodeAheadFor(
+        window.matchMedia(mobileQuery).matches ? mobile : desktop,
+      );
+      decodeAround();
+    };
+    window.addEventListener(TIER_EVENT, onTierChange);
+    return () => window.removeEventListener(TIER_EVENT, onTierChange);
+  }, [decodeAround, desktop, mobile, mobileQuery]);
 
   /*
    * Canvas sizing, from the canvas's own rendered box rather than the window:

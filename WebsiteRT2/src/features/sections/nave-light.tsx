@@ -5,7 +5,6 @@ import {
   useInView,
   useMotionTemplate,
   useMotionValue,
-  useScroll,
   useTransform,
   type MotionValue,
 } from "framer-motion";
@@ -13,6 +12,7 @@ import { useRef } from "react";
 
 import { useIdleClock } from "@/hooks/use-idle-clock";
 import { useStillScene } from "@/hooks/use-reduced-motion";
+import { useSceneScroll } from "@/hooks/use-scene-scroll";
 import { Container } from "@/components/ui/container";
 import { Eyebrow, Heading, Text } from "@/components/ui/typography";
 import { useHeroUnderHeader } from "@/hooks/use-hero-under-header";
@@ -203,17 +203,14 @@ export function NaveLight({ eyebrow, title, subtitle, label }: NaveLightProps) {
   const shouldReduceMotion = useStillScene();
   const pinned = !shouldReduceMotion;
 
-  const { scrollYProgress } = useScroll({
-    target: outerRef,
-    /*
-     * `pinnedRange()` rather than `["start start", "end end"]`: the same range,
-     * said the one way that does not crash on a block taller than the screen.
-     * See the note on the helper - the string form is handed to a native
-     * `ViewTimeline` with the `contain` range, which is empty here, and
-     * `Element.animate` throws on the offsets it computes from it.
-     */
-    offset: pinnedRange(),
-  });
+  /*
+   * `pinnedRange()` rather than `["start start", "end end"]`: the same range,
+   * said the one way that does not crash on a block taller than the screen.
+   * See the note on the helper - the string form is handed to a native
+   * `ViewTimeline` with the `contain` range, which is empty here, and
+   * `Element.animate` throws on the offsets it computes from it.
+   */
+  const scrollYProgress = useSceneScroll(outerRef, pinnedRange(), pinned);
 
   /*
    * The approach, as its own progress.
@@ -230,10 +227,7 @@ export function NaveLight({ eyebrow, title, subtitle, label }: NaveLightProps) {
    * already there by the time the pin takes over, and the pin is left to do
    * only the thing it is actually for.
    */
-  const { scrollYProgress: arrival } = useScroll({
-    target: outerRef,
-    offset: approachRange(),
-  });
+  const arrival = useSceneScroll(outerRef, approachRange(), pinned);
 
   /*
    * Arrived already, when still. The still version has nothing to bring in,
@@ -363,6 +357,10 @@ export function NaveLight({ eyebrow, title, subtitle, label }: NaveLightProps) {
       ref={outerRef}
       // Hidden altogether in Simple mode - see globals.css.
       data-motion-scene
+      // Pauses the dust off screen. The motes are SVG, which the browser
+      // cannot hand to the GPU: unpaused, all eighteen were restyled on the
+      // main thread every frame of the visit, wherever the reader was.
+      data-sky-asleep={inView ? undefined : ""}
       /*
        * One screen for the stage plus the hold - and the extra height *is* the
        * scroll budget, exactly as it is on the other two stages and on every

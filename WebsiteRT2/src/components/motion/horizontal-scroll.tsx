@@ -3,12 +3,12 @@
 import {
   motion,
   useMotionValueEvent,
-  useScroll,
   useTransform,
 } from "framer-motion";
 import { Children, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { useStillScene } from "@/hooks/use-reduced-motion";
+import { useSceneScroll } from "@/hooks/use-scene-scroll";
 import { pinnedRange } from "@/lib/scroll-offsets";
 import { cn } from "@/lib/utils";
 
@@ -145,17 +145,14 @@ export function HorizontalScroll({
    * block's top meets the top of the viewport to the moment its bottom does -
    * exactly the window in which the child below is pinned.
    */
-  const { scrollYProgress } = useScroll({
-    target: outerRef,
-    /*
-     * `pinnedRange()` rather than `["start start", "end end"]`: the same range,
-     * said the one way that does not crash on a block taller than the screen.
-     * See the note on the helper - the string form is handed to a native
-     * `ViewTimeline` with the `contain` range, which is empty here, and
-     * `Element.animate` throws on the offsets it computes from it.
-     */
-    offset: pinnedRange(),
-  });
+  /*
+   * `pinnedRange()` rather than `["start start", "end end"]`: the same range,
+   * said the one way that does not crash on a block taller than the screen.
+   * See the note on the helper - the string form is handed to a native
+   * `ViewTimeline` with the `contain` range, which is empty here, and
+   * `Element.animate` throws on the offsets it computes from it.
+   */
+  const scrollYProgress = useSceneScroll(outerRef, pinnedRange(), pinned);
 
   const x = useTransform(scrollYProgress, [0, 1], [0, -distance]);
 

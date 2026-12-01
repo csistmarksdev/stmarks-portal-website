@@ -5,7 +5,6 @@ import {
   useInView,
   useMotionTemplate,
   useMotionValue,
-  useScroll,
   useTransform,
   type MotionValue,
 } from "framer-motion";
@@ -16,6 +15,7 @@ import { Eyebrow, Heading, Text } from "@/components/ui/typography";
 import { useHeroUnderHeader } from "@/hooks/use-hero-under-header";
 import { useIdleClock } from "@/hooks/use-idle-clock";
 import { useStillScene } from "@/hooks/use-reduced-motion";
+import { useSceneScroll } from "@/hooks/use-scene-scroll";
 import { approachRange, pinnedRange } from "@/lib/scroll-offsets";
 import { cn } from "@/lib/utils";
 
@@ -100,8 +100,8 @@ export function SermonWave({ eyebrow, title, subtitle, label }: SermonWaveProps)
   const shouldReduceMotion = useStillScene();
   const pinned = !shouldReduceMotion;
 
-  const { scrollYProgress } = useScroll({ target: outerRef, offset: pinnedRange() });
-  const { scrollYProgress: arrival } = useScroll({ target: outerRef, offset: approachRange() });
+  const scrollYProgress = useSceneScroll(outerRef, pinnedRange(), pinned);
+  const arrival = useSceneScroll(outerRef, approachRange(), pinned);
 
   /*
    * Arrived already, when still. The still version has nothing to bring in,

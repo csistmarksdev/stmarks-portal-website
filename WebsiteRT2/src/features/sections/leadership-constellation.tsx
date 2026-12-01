@@ -5,7 +5,6 @@ import {
   useInView,
   useMotionTemplate,
   useMotionValue,
-  useScroll,
   useTransform,
   type MotionValue,
 } from "framer-motion";
@@ -14,6 +13,7 @@ import { useMemo, useRef } from "react";
 
 import { useIdleClock } from "@/hooks/use-idle-clock";
 import { useStillScene } from "@/hooks/use-reduced-motion";
+import { useSceneScroll } from "@/hooks/use-scene-scroll";
 import { useLiturgicalSeason } from "@/components/common/liturgical-season";
 import { Eyebrow, Heading, Text } from "@/components/ui/typography";
 import { useHeroUnderHeader } from "@/hooks/use-hero-under-header";
@@ -428,17 +428,14 @@ export function LeadershipConstellation({
    */
   const pinned = !shouldReduceMotion && figures.length > 0;
 
-  const { scrollYProgress } = useScroll({
-    target: outerRef,
-    /*
-     * `pinnedRange()` rather than `["start start", "end end"]`: the same range,
-     * said the one way that does not crash on a block taller than the screen.
-     * See the note on the helper - the string form is handed to a native
-     * `ViewTimeline` with the `contain` range, which is empty here, and
-     * `Element.animate` throws on the offsets it computes from it.
-     */
-    offset: pinnedRange(),
-  });
+  /*
+   * `pinnedRange()` rather than `["start start", "end end"]`: the same range,
+   * said the one way that does not crash on a block taller than the screen.
+   * See the note on the helper - the string form is handed to a native
+   * `ViewTimeline` with the `contain` range, which is empty here, and
+   * `Element.animate` throws on the offsets it computes from it.
+   */
+  const scrollYProgress = useSceneScroll(outerRef, pinnedRange(), pinned);
 
   /*
    * The approach, as its own progress.
@@ -455,10 +452,7 @@ export function LeadershipConstellation({
    * already there by the time the pin takes over, and the pin is left to do
    * only the thing it is actually for.
    */
-  const { scrollYProgress: arrival } = useScroll({
-    target: outerRef,
-    offset: approachRange(),
-  });
+  const arrival = useSceneScroll(outerRef, approachRange(), pinned);
 
   /*
    * The idle clock, counted in passes. Advanced by elapsed time rather than by
@@ -550,7 +544,7 @@ export function LeadershipConstellation({
       >
         <motion.div
           style={{ opacity: introOpacity, scale: introScale }}
-          className="size-[min(70cqw,70cqh)] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--color-accent-500)_18%,transparent),transparent_70%)] blur-2xl"
+          className="size-[min(70cqw,70cqh)] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--color-accent-500)_18%,transparent),transparent_70%)]"
         />
       </div>
 

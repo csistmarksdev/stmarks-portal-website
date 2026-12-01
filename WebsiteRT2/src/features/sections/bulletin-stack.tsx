@@ -5,7 +5,6 @@ import {
   useInView,
   useMotionTemplate,
   useMotionValue,
-  useScroll,
   useTransform,
   type MotionValue,
 } from "framer-motion";
@@ -13,6 +12,7 @@ import { useRef } from "react";
 
 import { useIdleClock } from "@/hooks/use-idle-clock";
 import { useStillScene } from "@/hooks/use-reduced-motion";
+import { useSceneScroll } from "@/hooks/use-scene-scroll";
 import { Container } from "@/components/ui/container";
 import { Eyebrow, Heading, Text } from "@/components/ui/typography";
 import { useHeroUnderHeader } from "@/hooks/use-hero-under-header";
@@ -152,19 +152,13 @@ export function BulletinStack({
   const shouldReduceMotion = useStillScene();
   const pinned = !shouldReduceMotion;
 
-  const { scrollYProgress } = useScroll({
-    target: outerRef,
-    offset: pinnedRange(),
-  });
+  const scrollYProgress = useSceneScroll(outerRef, pinnedRange(), pinned);
 
   /*
    * The approach, as its own progress - see the note on the other stages. The
    * pile is on the table before the pin starts; the pin only takes from it.
    */
-  const { scrollYProgress: arrival } = useScroll({
-    target: outerRef,
-    offset: approachRange(),
-  });
+  const arrival = useSceneScroll(outerRef, approachRange(), pinned);
 
   /*
    * Arrived already, when still. The still version has nothing to bring in,

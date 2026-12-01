@@ -1,5 +1,6 @@
 /**
- * Ported unchanged from the Delphin Associates site (`lib/hpoe-classifier.ts`),
+ * Ported from the Delphin Associates site (`lib/hpoe-classifier.ts`), unchanged
+ * apart from the Mali and Samsung matchers (each says what it corrects),
  * where it drives HPOE - the Hardware Profiler. This site collapses its four
  * tiers into three (see `hpoeToSiteTier` in `lib/device-tier.ts`):
  *
@@ -302,22 +303,51 @@ function matchQualcomm(r: string, s: HardwareSignals): VendorVerdict | null {
 // ---------------------------------------------------------
 // 6. ARM MALI / IMMORTALIS (MOBILE & ARM DESKTOP)
 // ---------------------------------------------------------
+/*
+ * This site's corrections (the rest of the classifier is as ported):
+ *
+ * - Shader cores are read from either suffix. MediaTek reports "Mali-G68 MC4",
+ *   Samsung's Exynos parts "Mali-G68 MP5"; only "MC" was parsed, so every
+ *   Exynos Mali was judged without its core count.
+ * - The model is parsed as a number rather than matched as `g[7-9]\d`, which
+ *   put every G7x in mid - the full site - including the G71 and G72 of
+ *   2017-18 budget phones (Exynos 9611's "Mali-G72 MP3": Galaxy A50/A51/M31)
+ *   and the four- and five-core G76s (Exynos 980, Helio G90). Those are what
+ *   struggled with the cinematic sections.
+ * - Mali's tile-based GPUs pay heavily for full-screen backdrop blurs and
+ *   overlays, so the entry Valhall parts (G57/G68) need six cores for the
+ *   full site, and the G77/G78 need ten for high.
+ */
 function matchMali(r: string, s: HardwareSignals): VendorVerdict | null {
   if (!/(mali|immortalis)/.test(r)) return null;
   const V = "ARM";
   const type: GPUKind = s.isMobileDevice ? "Mobile" : "Integrated";
 
-  // Immortalis (any), 2025+ "G1-Ultra/Premium" naming, and Valhall flagships.
-  if (/immortalis/.test(r) || /g1[\s-]?(ultra|premium)/.test(r) || /g[7-9][1-9]\d\b/.test(r) || /g7[7-9]\b/.test(r)) {
-    return { vendor: V, architecture: "Mali Valhall / Immortalis Flagship", type, estimatedClass: "High-End", tier: "high" };
+  const model = toInt(r.match(/\bg(\d{2,3})\b/));
+  const cores = toInt(r.match(/\b(?:mp|mc)\s*(\d{1,2})\b/));
+  const high = (architecture: string): VendorVerdict => ({ vendor: V, architecture, type, estimatedClass: "High-End", tier: "high" });
+  const mid = (architecture: string): VendorVerdict => ({ vendor: V, architecture, type, estimatedClass: "Mid-Range", tier: "mid" });
+
+  // Immortalis (any), 2025+ "G1-Ultra/Premium" naming, and the G7xx/G9xx
+  // Valhall and 5th-gen flagships (G710, G715, G720, G725, G925 ...).
+  if (/immortalis/.test(r) || /g1[\s-]?(ultra|premium)/.test(r) || (model >= 700 && model <= 999)) {
+    return high("Mali Valhall / Immortalis Flagship");
   }
-  // Valhall mid-range: G610/G615/G625 (Dimensity 8000-class), and G57/G68
-  // when configured with 4+ shader cores (MC4 and up handle mid-tier fine).
-  const valhallEntryCores = toInt(r.match(/g(?:57|68)\s*mc(\d+)/));
-  if (/g1[\s-]?pro\b/.test(r) || /g[7-9]\d\b/.test(r) || /\bg6[12][05]\b/.test(r) || valhallEntryCores >= 4) {
-    return { vendor: V, architecture: "Mali Valhall / Bifrost Upper", type, estimatedClass: "Mid-Range", tier: "mid" };
+  // G77/G78: flagship with a flagship's core count (Exynos 990 MP11, Exynos
+  // 2100 MP14, Kirin 9000 MP24), upper mid-range otherwise (Dimensity 1200 MC9).
+  if (model === 77 || model === 78) {
+    return cores >= 10 ? high(`Mali-G${model} MP${cores}`) : mid(`Mali-G${model}`);
   }
-  return { vendor: V, architecture: "Legacy Mali / Budget G-Series", type, estimatedClass: "Budget/Legacy", tier: "low" };
+  // Valhall mid-range: G1-Pro, G610/G615/G620/G625 (Dimensity 8000-class).
+  if (/g1[\s-]?pro\b/.test(r) || (model >= 600 && model <= 699)) {
+    return mid("Mali Valhall Mid-Range");
+  }
+  // Bifrost's last flagship, only with a flagship's cores (Exynos 9820 MP12).
+  if (model === 76 && cores >= 10) return mid(`Mali-G76 MP${cores}`);
+  // Entry Valhall with six or more shader cores.
+  if ((model === 57 || model === 68) && cores >= 6) return mid(`Mali-G${model} MC${cores}`);
+
+  return { vendor: V, architecture: `Mali-G${model || "?"}${cores ? ` MP${cores}` : ""} (Budget/Legacy)`, type, estimatedClass: "Budget/Legacy", tier: "low" };
 }
 
 // ---------------------------------------------------------
@@ -339,14 +369,24 @@ function matchSamsung(r: string, s: HardwareSignals): VendorVerdict | null {
   if (!/(xclipse|exynos)/.test(r)) return null;
   const V = "Samsung";
 
+  /*
+   * This site's correction: Xclipse is RDNA, but Exynos phones throttle hard
+   * and Chrome's compositor on them pays dearly for full-screen blurs. Only
+   * the 940-and-up flagships (Exynos 2400 onward) are high; the 920/930
+   * (Exynos 2200/2300) are mid; the 5xx mid-range parts (Exynos 1480/1580,
+   * Galaxy A35/A55/A56) - previously mid, the full site - are low, the lite
+   * site, which is what they could actually carry.
+   */
   const xclipse = r.match(/xclipse\s*(\d{3,4})/);
   if (r.includes("xclipse")) {
     const series = toInt(xclipse);
-    const flagship = series >= 920;
-    return { vendor: V, architecture: `Xclipse ${series || ""} (RDNA${flagship ? " Flagship" : ""})`.replace("  ", " ").trim(), type: "Mobile", estimatedClass: flagship ? "High-End" : "Mid-Range", tier: flagship ? "high" : "mid" };
+    const tier: HPOETier = series >= 940 ? "high" : series >= 900 ? "mid" : "low";
+    const estimatedClass: GPUClassEstimate = tier === "high" ? "High-End" : tier === "mid" ? "Mid-Range" : "Budget/Legacy";
+    return { vendor: V, architecture: `Xclipse ${series || ""} (RDNA)`.replace("  ", " "), type: "Mobile", estimatedClass, tier };
   }
+  // A masked "Exynos" string says nothing about the generation: never high.
   if (s.coreCount >= 8 && s.maxTextureSize >= 8192) {
-    return { vendor: V, architecture: "Exynos Flagship", type: "Mobile", estimatedClass: "High-End", tier: "high" };
+    return { vendor: V, architecture: "Exynos (Masked)", type: "Mobile", estimatedClass: "Mid-Range", tier: "mid" };
   }
   return { vendor: V, architecture: "Exynos Legacy/Masked", type: "Mobile", estimatedClass: "Budget/Legacy", tier: "low" };
 }

@@ -313,7 +313,7 @@ export async function LeadershipSection() {
           <>
             {/*
               Two layouts in the markup, and the stylesheet shows one: the pinned
-              carousel normally, a plain grid in Simple mode (see globals.css).
+              carousel normally, a plain grid in Simple mode and on the lite tier (see globals.css).
               Chosen in CSS rather than here because this is a server component
               and the choice lives on the reader's device - and so it is right on
               the first paint. The hidden one's portraits are lazy, so they are

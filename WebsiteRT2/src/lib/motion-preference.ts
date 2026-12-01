@@ -44,6 +44,8 @@ export const MOTION_STORAGE_KEY = "site-motion";
  *
  * - HPOE's hard limits, which need no GPU (`STATIC_TIER_TEST`);
  * - the GPU verdict HPOE stored on an earlier visit (`site-gpu`, 30 days);
+ * - a demotion the watchdog has made on two separate visits (`site-perf-held`,
+ *   lite for 7 days - see `HELD_STORAGE_KEY`);
  * - a watchdog demotion earlier in this tab (`site-perf`, `sessionStorage`).
  *   Only the tab, as on HPOE, where a demotion lasts one page load: a machine
  *   that was busy for a few seconds once is not a slow machine, and keeping
@@ -62,6 +64,15 @@ export type Tier = (typeof TIERS)[number];
 
 /** `<tier index>|<time measured>`: the watchdog's verdict, in `sessionStorage`. */
 export const PERF_STORAGE_KEY = "site-perf";
+
+/**
+ * `<tier index>|<time held from>`: a device the watchdog has had to demote on
+ * two separate visits (`lib/device-tier`) opens on lite for `HELD_TTL`, rather
+ * than stuttering through five seconds of the full site again every visit
+ * first. Never more than lite: Simple mode is the reader's to choose.
+ */
+export const HELD_STORAGE_KEY = "site-perf-held";
+export const HELD_TTL = 7 * 24 * 60 * 60 * 1000;
 
 /** `<tier index>|<time measured>`: HPOE's GPU verdict (`lib/device-tier`). */
 export const GPU_STORAGE_KEY = "site-gpu";
@@ -120,7 +131,11 @@ export const MOTION_BOOTSTRAP = `try{var r=document.documentElement,s=null,t=Mat
   "localStorage",
   GPU_STORAGE_KEY,
   GPU_VERDICT_TTL,
-)},${STORED_TIER("sessionStorage", PERF_STORAGE_KEY, 864e5)}),f=${FORCED_TIER};try{s=localStorage.getItem(${JSON.stringify(
+)},${STORED_TIER("sessionStorage", PERF_STORAGE_KEY, 864e5)},Math.min(1,${STORED_TIER(
+  "localStorage",
+  HELD_STORAGE_KEY,
+  HELD_TTL,
+)})),f=${FORCED_TIER};try{s=localStorage.getItem(${JSON.stringify(
   MOTION_STORAGE_KEY,
 )})}catch(e){}if(f>=0){t=f;s=null;r.dataset.tierForced=""}r.dataset.tier=${JSON.stringify(
   TIERS,

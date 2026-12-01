@@ -5,7 +5,6 @@ import {
   useInView,
   useMotionTemplate,
   useMotionValue,
-  useScroll,
   useTransform,
   type MotionValue,
 } from "framer-motion";
@@ -14,6 +13,7 @@ import { useRef } from "react";
 
 import { useIdleClock } from "@/hooks/use-idle-clock";
 import { useStillScene } from "@/hooks/use-reduced-motion";
+import { useSceneScroll } from "@/hooks/use-scene-scroll";
 import { Container } from "@/components/ui/container";
 import { Eyebrow, Heading, Text } from "@/components/ui/typography";
 import { useHeroUnderHeader } from "@/hooks/use-hero-under-header";
@@ -290,17 +290,14 @@ export function FellowshipConstellation({
   const shouldReduceMotion = useStillScene();
   const pinned = !shouldReduceMotion;
 
-  const { scrollYProgress } = useScroll({
-    target: outerRef,
-    /*
-     * `pinnedRange()` rather than `["start start", "end end"]`: the same range,
-     * said the one way that does not crash on a block taller than the screen.
-     * See the note on the helper - the string form is handed to a native
-     * `ViewTimeline` with the `contain` range, which is empty here, and
-     * `Element.animate` throws on the offsets it computes from it.
-     */
-    offset: pinnedRange(),
-  });
+  /*
+   * `pinnedRange()` rather than `["start start", "end end"]`: the same range,
+   * said the one way that does not crash on a block taller than the screen.
+   * See the note on the helper - the string form is handed to a native
+   * `ViewTimeline` with the `contain` range, which is empty here, and
+   * `Element.animate` throws on the offsets it computes from it.
+   */
+  const scrollYProgress = useSceneScroll(outerRef, pinnedRange(), pinned);
 
   /*
    * The approach, as its own progress.
@@ -317,10 +314,7 @@ export function FellowshipConstellation({
    * already there by the time the pin takes over, and the pin is left to do
    * only the thing it is actually for.
    */
-  const { scrollYProgress: arrival } = useScroll({
-    target: outerRef,
-    offset: approachRange(),
-  });
+  const arrival = useSceneScroll(outerRef, approachRange(), pinned);
 
   /*
    * Arrived already, when still. The still version has nothing to bring in,
@@ -447,9 +441,15 @@ export function FellowshipConstellation({
             together; the twinkle itself is a CSS animation with a delay per
             star, so a full sky costs one animated element rather than
             thirty-two. See `.constellation-star` in `globals.css`.
+
+            `data-sky-asleep` pauses the twinkle while the stage is off screen.
+            Nothing did before: once the reader had passed the sky, its thirty-
+            two stars kept animating - each a GPU layer - under the fellowship
+            cards and every chapter after them, for the rest of the visit.
           */}
           <motion.div
             aria-hidden
+            data-sky-asleep={inView ? undefined : ""}
             style={{ opacity: dawn }}
             className="pointer-events-none absolute inset-0"
           >
@@ -519,11 +519,20 @@ export function FellowshipConstellation({
               style={{ transform: skyTransform }}
               className="relative size-[min(92cqw,92cqh)]"
             >
-              {/* Sanctuary light behind the completed figure. */}
+              {/*
+                Sanctuary light behind the completed figure.
+
+                No `blur` on it, nor on the ornaments' glows below: each is a
+                radial gradient that already fades to nothing, so a blur only
+                softened an edge that was not there - and inside this square,
+                which drifts and turns on every frame of the pin, the GPU had to
+                re-run all eleven blurs on every one of those frames. That was
+                the lag on arriving at this chapter.
+              */}
               <motion.div
                 aria-hidden
                 style={{ opacity: bloom, scale: bloomScale }}
-                className="pointer-events-none absolute inset-[-18%] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--color-accent-500)_22%,transparent),transparent_68%)] blur-2xl"
+                className="pointer-events-none absolute inset-[-18%] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--color-accent-500)_22%,transparent),transparent_68%)]"
               />
 
               {/*
@@ -727,7 +736,7 @@ function Star({
         {/* The light the ornament takes when the figure reaches it. */}
         <motion.span
           style={{ opacity: joined }}
-          className="pointer-events-none absolute inset-[-55%] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--color-accent-300)_50%,transparent),transparent_70%)] blur-md"
+          className="pointer-events-none absolute inset-[-55%] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--color-accent-300)_50%,transparent),transparent_70%)]"
         />
 
         <Ornament className="relative w-full text-accent-200" />

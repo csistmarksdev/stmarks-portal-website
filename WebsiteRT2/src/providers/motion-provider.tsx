@@ -16,6 +16,8 @@ const SWITCHING_MIN_MS = 1200;
 const SWITCHING_MAX_MS = 2500;
 /** Matches the fade on `html[data-switching-out]::after` in globals.css. */
 const SWITCHING_FADE_MS = 320;
+/** How long after the last scroll event the page counts as at rest. */
+const SCROLL_REST_MS = 150;
 
 /**
  * Tells framer-motion itself about Simple mode.
@@ -32,6 +34,57 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   // Asks the GPU and watches the scrolling frame rate once the page is idle,
   // lowering the device tier if either says so (see `lib/device-tier.ts`).
   useEffect(() => startDeviceTierProbe(), []);
+
+  /*
+   * No hover while the page scrolls (`.scroll-shield`, globals.css).
+   *
+   * With the mouse resting and the page moving under it, every card that
+   * passes beneath the cursor starts its hover - the lift, the photograph's
+   * slow zoom, and a `box-shadow` transition that repaints the whole card on
+   * every frame - and then reverses it as the card moves on. Measured on the
+   * fellowship bento, that was well over half the style work of a wheel
+   * scroll, and the one 130 ms stall in it. Hover returns the moment the page
+   * comes to rest.
+   *
+   * A transparent shield over the content, under the header, shown while the
+   * page moves: the cursor is over the shield, so nothing beneath it is
+   * hovered. Not `pointer-events: none` on `main` - that is inherited, and
+   * switching it restyled the whole page at the start and end of every
+   * scroll. Toggling the shield restyles one element. Wheel events that land
+   * on it still scroll the page.
+   *
+   * The window's own scroll only: an inner carousel's scroll does not reach
+   * `window`, so a sideways wheel inside one is never redirected to the page.
+   * Mouse devices only - a touch screen has no hover to suppress.
+   */
+  useEffect(() => {
+    if (!window.matchMedia("(hover: hover)").matches) return;
+    const shield = document.createElement("div");
+    shield.className = "scroll-shield";
+    shield.setAttribute("aria-hidden", "true");
+    document.body.append(shield);
+
+    let timer = 0;
+    let up = false;
+    const rest = () => {
+      up = false;
+      shield.style.display = "";
+    };
+    const onScroll = () => {
+      if (!up) {
+        up = true;
+        shield.style.display = "block";
+      }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(rest, SCROLL_REST_MS);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(timer);
+      shield.remove();
+    };
+  }, []);
 
   /*
    * Takes down the "Switching to ..." message on the page a mode switch
