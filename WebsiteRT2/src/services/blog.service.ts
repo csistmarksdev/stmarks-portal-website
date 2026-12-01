@@ -43,14 +43,16 @@ export function getBlogPostsByEvent(eventSlug: string): Promise<BlogPost[]> {
 export function getBlogPostsByFellowship(
   fellowshipSlug: FellowshipSlug,
 ): Promise<BlogPost[]> {
+  // Only posts tagged with this fellowship (the post's "Fellowship" in the
+  // Portal). The API filters the same way; checked again here so a post that
+  // is not marked for this fellowship can never reach its page.
   return apiGet<BlogPost[]>("/blog", {
     params: { fellowship: fellowshipSlug },
     tags: TAGS,
-    fallback: () =>
-      BLOG_POSTS.filter((post) => post.fellowshipSlug === fellowshipSlug).sort(
-        newestFirst,
-      ),
-  }).then(clean);
+    fallback: () => [...BLOG_POSTS].sort(newestFirst),
+  }).then((posts) =>
+    clean(posts).filter((post) => post.fellowshipSlug === fellowshipSlug),
+  );
 }
 
 /** Slugs for `generateStaticParams`. */

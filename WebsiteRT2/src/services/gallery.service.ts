@@ -37,17 +37,24 @@ export function getAlbumBySlug(slug: string): Promise<GalleryAlbum | null> {
 export function getAlbumsByFellowship(
   fellowshipSlug: FellowshipSlug,
 ): Promise<GalleryAlbum[]> {
-  // A fellowship's gallery holds its own event albums plus any shared,
-  // churchwide albums (e.g. Christmas) the admin has marked as common.
-  // The API applies the same rule server-side (contract §5.3).
+  /*
+   * A fellowship's gallery holds only the albums tagged with that fellowship
+   * (the album's "Fellowship" in the Portal). Churchwide albums stay in the
+   * main gallery and are no longer repeated on every fellowship's page.
+   *
+   * The API's `?fellowship=` still answers with its own albums *plus* every
+   * churchwide one (contract §5.3), and the legacy import marked all of the
+   * archive churchwide - so every fellowship showed all sixteen albums. The
+   * rule is applied here, on what comes back, so it holds whatever the API
+   * returns. The query is kept: it still narrows the response.
+   */
   return apiGet<GalleryAlbum[]>("/gallery", {
     params: { fellowship: fellowshipSlug },
     tags: TAGS,
-    fallback: () =>
-      GALLERY_ALBUMS.filter(
-        (a) => a.fellowshipSlug === fellowshipSlug || a.shared,
-      ).sort(newestFirst),
-  }).then(clean);
+    fallback: () => [...GALLERY_ALBUMS].sort(newestFirst),
+  }).then((albums) =>
+    clean(albums).filter((album) => album.fellowshipSlug === fellowshipSlug),
+  );
 }
 
 /** Slugs for `generateStaticParams`. */

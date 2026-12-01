@@ -340,8 +340,9 @@ export default async function FellowshipPage({
         </Section>
       ) : null}
 
-      {/* Gallery - this fellowship's own event albums, plus any shared
-          churchwide albums, each opening into its own set of photos. */}
+      {/* Gallery - the albums tagged with this fellowship in the Portal, each
+          opening into its own set of photos. Churchwide albums live in the
+          main gallery only (see `getAlbumsByFellowship`). */}
       {shown.gallery ? (
         <Section spacing="lg">
           <SectionHeading index={sectionIndex("gallery")} title={t("sections.gallery")} />
